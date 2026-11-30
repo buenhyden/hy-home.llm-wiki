@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info:
+  title: "__API_TITLE__"
+  version: "__API_VERSION__"
+  description: "__API_DESCRIPTION__"
+servers:
+  - url: "__SERVER_URL__"
+tags:
+  - name: "__RESOURCE_TAG__"
+paths:
+  /__RESOURCE_PATH__:
+    get:
+      tags: ["__RESOURCE_TAG__"]
+      operationId: __OPERATION_ID__
+      summary: "__OPERATION_SUMMARY__"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__RESPONSE_SCHEMA__"
+components:
+  schemas:
+    __RESPONSE_SCHEMA__:
+      type: object
+      required: [id]
+      properties:
+        id:
+          type: string

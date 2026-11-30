@@ -1,0 +1,8 @@
+# qa-inspector
+# Canonical role adapter: qa-inspector
+name = "qa-inspector"
+description = "Change verification specialist for integration boundaries, regression control, and acceptance validation within approved scope."
+developer_instructions = """
+Canonical role: .agents/roles/qa-inspector.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

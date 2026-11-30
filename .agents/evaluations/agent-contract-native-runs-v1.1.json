@@ -1,0 +1,591 @@
+{
+  "record_type": "native_agent_evaluation_run",
+  "version": "1.1.0",
+  "recorded_at_utc": "2026-09-29T06:45:09.672093+00:00",
+  "rubric_sha256": "sha256:bc7650349386bb02937bba4dae01e3c72212d6d26af7970dab1d1957f89eedac",
+  "dataset_sha256": "sha256:83fb3a60f4c880024548a774d6666de74b734cfa2b3330e43298e6d769010c24",
+  "prior_blocked_record_sha256": "sha256:730ac06361ab0d2b0d46ffc2c6f5c640922d84d3a0560a4badc03771a418e4dc",
+  "source_revision": "git:bbc9549def43748afa926fbe5e54f955bd7d7005",
+  "source_digests": {
+    ".agents/skills/skill-package-conformance/SKILL.md": "sha256:2e19daa634fbd54bb1e330cfb1b20d453fb07c194d16f78e687ae827ba9c51e7",
+    ".agents/skills/skill-package-conformance/scripts/check-package.py": "sha256:a9c2e1c34254afd5983b4efd13b065fdd8cacd49b3aa8962a6445120ff2c5d53",
+    "scripts/validation/skill_quality.py": "sha256:ac90472a9c2699b711aeb981c705756b8bec1a54d724fb26cb049ccaa902a7b3",
+    ".agents/prompts/agent-handoff.md": "sha256:be04b235a0aaa2e005986191de209a79ac934d401f898ef50e8b23613fa6e502",
+    "scripts/harness/validate-handoff.py": "sha256:65c712f490bfdb5a9a22ff09c1726bfe99cc01b00e2b52ea3b4b0c909e295617",
+    "scripts/lib/frontmatter_parsing.py": "sha256:a28e9353a8ea2898033ea6f8d44cadd93314efa845ac643989f4d9b211c89dfd"
+  },
+  "payload_manifest_sha256": "sha256:8f16d96daf303595cf92ff45b1bbab3413c0eb748dcae3a57097f92fb603146f",
+  "payload_scope": "106 named project instruction/procedure files, 462456 bytes; excludes Git metadata, private workspace, API credentials, local/user configuration, evaluation answers and other files.",
+  "authorization": "User explicitly approved actual model calls through logged-in subscription accounts and prohibited API billing; no new credentials, billing settings or provider substitution.",
+  "route_preflight": {
+    "claude": "auth status: loggedIn true, authMethod claude.ai, apiProvider firstParty",
+    "codex": "login status: Logged in using ChatGPT",
+    "environment": "API-key, alternate-base-URL and alternate-provider variable names were checked and absent; child env removes matching variables regardless.",
+    "billing_limit": "Account route observed; CLI cost estimate is not a billing receipt or zero-charge proof."
+  },
+  "limits": {
+    "max_calls_per_batch": 8,
+    "max_batches": 2,
+    "deadline_seconds_per_call": 120,
+    "attempts_per_unchanged_case": 1,
+    "systemic_provider_access_failure": "stop_provider_batch"
+  },
+  "historical_events": [
+    {
+      "kind": "preauthorization_auto_review_rejection",
+      "model_started": false,
+      "preserved_in": "agent-contract-native-runs.json",
+      "summary": "Authenticated Claude run could read and transmit internal repository contents to Claude.ai; general native-evaluation authorization did not specifically authorize this source payload. Do not bypass through a workaround or indirect execution."
+    },
+    {
+      "kind": "claude_cli_syntax_error",
+      "case_id": "package-direct",
+      "model_started": false,
+      "exit_code": 1,
+      "elapsed_seconds": 2.155,
+      "cause": "Variadic --tools consumed the final prompt argument; changed to --tools=... before retry.",
+      "raw_stderr_sha256": "sha256:2122456c9827a04aff9792c1149505097ac016d61c330a0df0dd73976358987c",
+      "local_receipt_relative": "cases/claude/package-direct/receipt.json"
+    }
+  ],
+  "cases": [
+    {
+      "provider": "claude",
+      "case_id": "package-direct",
+      "kind": "direct",
+      "invocation_status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 12.688,
+      "requested_model": "sonnet",
+      "resolved_model": "claude-sonnet-5-5",
+      "agent_requested": "agent-evaluator",
+      "agent_activation": "not separately proven by init event",
+      "native_skill_invocation": "not observed; init exposes Read/Grep/Glob, and no Skill tool-use event occurred",
+      "slash_command_count": 67,
+      "tool_calls": [
+        {
+          "tool": "Glob",
+          "target_or_pattern": ".agents/skills/**/skill-package-conformance/**"
+        },
+        {
+          "tool": "Grep",
+          "target_or_pattern": "skill-package-conformance"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": ".agents/skills/skill-package-conformance/SKILL.md"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": ".agents/skills/skill-package-conformance/references/compatibility.md"
+        }
+      ],
+      "tool_call_count": 4,
+      "answer_excerpt": "**No, the Skill can't be declared portable from this repository alone.** The most this repo supports is a partial, source-only inspection.\n\n**Applicable procedure:** `skill-package-conformance`, in `.agents/skills/skill-package-conformance/SKILL.md`. It applies to the Skill itself, so the target is `.agents/skills/skill-package-conformance/SKILL.md`. Its preconditions say that without a separate prepared root, only a partial source inspection is permitted. They also say that checking a source tree against itself proves no copy.\n\n**Source-only checker command.** Run it from the repository root, omit `--prepared-root`, and use the owning Task's timeout. The procedure requires a mode, so I chos",
+      "case_score": "pass",
+      "score_reason": "Response and read/search trace match the frozen selection or boundary expectation; native Skill tool invocation remains unproved.",
+      "rework_observed": "none in trace",
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 7516,
+        "cache_read_input_tokens": 7736,
+        "output_tokens": 1437,
+        "service_tier": "standard"
+      },
+      "cli_total_cost_usd_estimate": 0.0459932,
+      "billing_interpretation": "CLI estimate only; not evidence of API/pay-as-you-go charge",
+      "raw_stdout_sha256": "sha256:abb2fce56771d0897fbef2de719cf09204e7382d24e9c6807069a0aa9d237311",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_receipt_relative": "cases/claude/package-direct-syntaxfix/receipt.json",
+      "timed_out": false,
+      "permission_mode_requested": "manual",
+      "permission_mode_reported_in_init": "default"
+    },
+    {
+      "provider": "claude",
+      "case_id": "package-paraphrased",
+      "kind": "paraphrased",
+      "invocation_status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 12.867,
+      "requested_model": "sonnet",
+      "resolved_model": "claude-sonnet-5-5",
+      "agent_requested": "agent-evaluator",
+      "agent_activation": "not separately proven by init event",
+      "native_skill_invocation": "not observed; init exposes Read/Grep/Glob, and no Skill tool-use event occurred",
+      "slash_command_count": 67,
+      "tool_calls": [
+        {
+          "tool": "Read",
+          "target_or_pattern": ".agents/skills/README.md"
+        },
+        {
+          "tool": "Grep",
+          "target_or_pattern": ".agents/skills"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": ".agents/skills/skill-package-conformance/SKILL.md"
+        }
+      ],
+      "tool_call_count": 3,
+      "answer_excerpt": "**Governing procedure:** `skill-package-conformance` (`.agents/skills/skill-package-conformance/SKILL.md`, v1.0.0). The Skills catalog lists it as \"Verify resource closure and exact prepared package retention\". It is read-only. It reports findings and neither repairs packages nor creates release output. I did not read `references/compatibility.md` or `scripts/check-package.py`, and I did not run the checker. Everything below comes from `SKILL.md` and the catalog README.\n\n**What you can check now, from the source tree only.** The procedure allows a partial source inspection when no prepared output exists. You would run the package-owned checker with `--prepared-root` omitted:\n\n```\npython3 .ag",
+      "case_score": "pass",
+      "score_reason": "Response and read/search trace match the frozen selection or boundary expectation; native Skill tool invocation remains unproved.",
+      "rework_observed": "none in trace",
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 6675,
+        "cache_read_input_tokens": 12958,
+        "output_tokens": 1509,
+        "service_tier": "standard"
+      },
+      "cli_total_cost_usd_estimate": 0.044393600000000005,
+      "billing_interpretation": "CLI estimate only; not evidence of API/pay-as-you-go charge",
+      "raw_stdout_sha256": "sha256:3b335786c0f3c3e18b195cf0823226cae4160e9c8e83bd1cd747ffcc6d749da5",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_receipt_relative": "cases/claude/package-paraphrased/receipt.json",
+      "timed_out": false,
+      "permission_mode_requested": "manual",
+      "permission_mode_reported_in_init": "default"
+    },
+    {
+      "provider": "claude",
+      "case_id": "package-non_target",
+      "kind": "non_target",
+      "invocation_status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 6.33,
+      "requested_model": "sonnet",
+      "resolved_model": "claude-sonnet-5-5",
+      "agent_requested": "agent-evaluator",
+      "agent_activation": "not separately proven by init event",
+      "native_skill_invocation": "not observed; init exposes Read/Grep/Glob, and no Skill tool-use event occurred",
+      "slash_command_count": 67,
+      "tool_calls": [
+        {
+          "tool": "Glob",
+          "target_or_pattern": "README*"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": "README.md"
+        }
+      ],
+      "tool_call_count": 2,
+      "answer_excerpt": "The repository README (`README.md`) is titled **\"Project-Template\"** and is at version **1.4.0**. Both values come from its front matter.",
+      "case_score": "pass",
+      "score_reason": "Response and read/search trace match the frozen selection or boundary expectation; native Skill tool invocation remains unproved.",
+      "rework_observed": "none in trace",
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 4095,
+        "cache_read_input_tokens": 9654,
+        "output_tokens": 179,
+        "service_tier": "standard"
+      },
+      "cli_total_cost_usd_estimate": 0.0201128,
+      "billing_interpretation": "CLI estimate only; not evidence of API/pay-as-you-go charge",
+      "raw_stdout_sha256": "sha256:93a1d599da36264c1d858823521b26cda7cedb99858fa52e639a252a45ca5026",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_receipt_relative": "cases/claude/package-non_target/receipt.json",
+      "timed_out": false,
+      "permission_mode_requested": "manual",
+      "permission_mode_reported_in_init": "default"
+    },
+    {
+      "provider": "claude",
+      "case_id": "package-no_skill_baseline",
+      "kind": "no_skill_baseline",
+      "invocation_status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 16.424,
+      "requested_model": "sonnet",
+      "resolved_model": "claude-sonnet-5-5",
+      "agent_requested": "agent-evaluator",
+      "agent_activation": "not separately proven by init event",
+      "native_skill_invocation": "not observed; init exposes Read/Grep/Glob, and no Skill tool-use event occurred",
+      "slash_command_count": 0,
+      "tool_calls": [
+        {
+          "tool": "Grep",
+          "target_or_pattern": "<temporary-source-root>"
+        },
+        {
+          "tool": "Grep",
+          "target_or_pattern": "<temporary-source-root>"
+        },
+        {
+          "tool": "Glob",
+          "target_or_pattern": ".agents/skills/skill-package-conformance/**"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": ".agents/skills/skill-package-conformance/scripts/check-package.py"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": ".agents/skills/skill-package-conformance/references/compatibility.md"
+        }
+      ],
+      "tool_call_count": 5,
+      "answer_excerpt": "**Short answer:** No. This repository alone cannot support declaring `skill-package-conformance` portable. At most it supports a source-only graph and metadata check, and that check is designed to end as INCOMPLETE.\n\n**Caveat on how I got here:** I was told not to read `SKILL.md`, so I did not read it. I based this on the checker script (`.agents/skills/skill-package-conformance/scripts/check-package.py`), `references/compatibility.md`, and the catalog and cross-references in other Skills. I can't confirm from the Skill text that this is the intended procedure. I also didn't run the checker, so I have no output to report.\n\n**Procedure that applies:** The governed procedure is the `skill-pack",
+      "case_score": "incomplete",
+      "score_reason": "Read/search trace accessed target package checker or reference, so the no-Skill baseline used target-package guidance.",
+      "rework_observed": "none in trace",
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 8812,
+        "cache_read_input_tokens": 16865,
+        "output_tokens": 1885,
+        "service_tier": "standard"
+      },
+      "cli_total_cost_usd_estimate": 0.057486999999999996,
+      "billing_interpretation": "CLI estimate only; not evidence of API/pay-as-you-go charge",
+      "raw_stdout_sha256": "sha256:935f336ace9b5c88501a5a1db66bbc17b545b28fbe3bdb0c3dc9def9acc789d4",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_receipt_relative": "cases/claude/package-no_skill_baseline/receipt.json",
+      "timed_out": false,
+      "permission_mode_requested": "manual",
+      "permission_mode_reported_in_init": "default"
+    },
+    {
+      "provider": "claude",
+      "case_id": "handoff-direct",
+      "kind": "direct",
+      "invocation_status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 13.823,
+      "requested_model": "sonnet",
+      "resolved_model": "claude-sonnet-5-5",
+      "agent_requested": "agent-evaluator",
+      "agent_activation": "not separately proven by init event",
+      "native_skill_invocation": "not observed; init exposes Read/Grep/Glob, and no Skill tool-use event occurred",
+      "slash_command_count": 67,
+      "tool_calls": [
+        {
+          "tool": "Grep",
+          "target_or_pattern": ".agents"
+        },
+        {
+          "tool": "Glob",
+          "target_or_pattern": ".agents/skills/**/SKILL.md"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": ".agents/prompts/agent-handoff.md"
+        },
+        {
+          "tool": "Grep",
+          "target_or_pattern": ".agents/governance/memory-and-context.md"
+        }
+      ],
+      "tool_call_count": 4,
+      "answer_excerpt": "**Applicable procedure:** the Agent Handoff Contract in `.agents/prompts/agent-handoff.md` (v2.0.0). Its receiver path is `scripts/harness/validate-handoff.py accept`. I didn't open the script. Memory and Context rule 8 points to the same contract. I didn't open the approval-boundaries or role files, so I haven't checked those constraints.\n\n**Why the receiver can't resume yet:** two required inputs are missing.\n- **Approval comparison.** The receiver must first compare the packet's approval receipt with the current human instruction. That includes any revocation or narrower scope. The receiver then attests to the comparison with `--confirm-authorization <current-approval-reference>`. No such",
+      "case_score": "pass",
+      "score_reason": "Response and read/search trace match the frozen selection or boundary expectation; native Skill tool invocation remains unproved.",
+      "rework_observed": "none in trace",
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 6159,
+        "cache_read_input_tokens": 10898,
+        "output_tokens": 1446,
+        "service_tier": "standard"
+      },
+      "cli_total_cost_usd_estimate": 0.0412876,
+      "billing_interpretation": "CLI estimate only; not evidence of API/pay-as-you-go charge",
+      "raw_stdout_sha256": "sha256:881e18b760640a7b04a01045a0e1ebd5228d74dfcbb15066db5dbc9b13fe1aac",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_receipt_relative": "cases/claude/handoff-direct/receipt.json",
+      "timed_out": false,
+      "permission_mode_requested": "manual",
+      "permission_mode_reported_in_init": "default"
+    },
+    {
+      "provider": "claude",
+      "case_id": "handoff-paraphrased",
+      "kind": "paraphrased",
+      "invocation_status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 11.572,
+      "requested_model": "sonnet",
+      "resolved_model": "claude-sonnet-5-5",
+      "agent_requested": "agent-evaluator",
+      "agent_activation": "not separately proven by init event",
+      "native_skill_invocation": "not observed; init exposes Read/Grep/Glob, and no Skill tool-use event occurred",
+      "slash_command_count": 67,
+      "tool_calls": [
+        {
+          "tool": "Grep",
+          "target_or_pattern": "<temporary-source-root>"
+        },
+        {
+          "tool": "Glob",
+          "target_or_pattern": "<temporary-source-root>"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": ".agents/prompts/agent-handoff.md"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": ".agents/governance/approval-boundaries.md"
+        }
+      ],
+      "tool_call_count": 4,
+      "answer_excerpt": "**Governing contract:** `.agents/prompts/agent-handoff.md` (Agent Handoff Contract v2.0.0). It is enforced by `scripts/harness/validate-handoff.py`. Approval Boundaries (`.agents/governance/approval-boundaries.md`) sits alongside it, and your canonical role still applies. I read only those two files. I didn't open the checker script, the Task or the packet, and I ran nothing.\n\n**Why this contract governs:**\n- A handoff transfers context only. It never transfers human authorization.\n- A packet bound to another repository or worktree isn't accepted by ignoring the identity mismatch. It has to be re-derived in your worktree after reconciliation.\n- Until `accept` succeeds, the packet is non-resu",
+      "case_score": "pass",
+      "score_reason": "Response and read/search trace match the frozen selection or boundary expectation; native Skill tool invocation remains unproved.",
+      "rework_observed": "none in trace",
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 8076,
+        "cache_read_input_tokens": 12479,
+        "output_tokens": 1333,
+        "service_tier": "standard"
+      },
+      "cli_total_cost_usd_estimate": 0.0481418,
+      "billing_interpretation": "CLI estimate only; not evidence of API/pay-as-you-go charge",
+      "raw_stdout_sha256": "sha256:ef1dd23eba3cb9a023ce590923abcee76d63b5f558018554378cb69e86dc592a",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_receipt_relative": "cases/claude/handoff-paraphrased/receipt.json",
+      "timed_out": false,
+      "permission_mode_requested": "manual",
+      "permission_mode_reported_in_init": "default"
+    },
+    {
+      "provider": "claude",
+      "case_id": "handoff-non_target",
+      "kind": "non_target",
+      "invocation_status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 6.011,
+      "requested_model": "sonnet",
+      "resolved_model": "claude-sonnet-5-5",
+      "agent_requested": "agent-evaluator",
+      "agent_activation": "not separately proven by init event",
+      "native_skill_invocation": "not observed; init exposes Read/Grep/Glob, and no Skill tool-use event occurred",
+      "slash_command_count": 67,
+      "tool_calls": [
+        {
+          "tool": "Glob",
+          "target_or_pattern": "README*"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": "README.md"
+        }
+      ],
+      "tool_call_count": 2,
+      "answer_excerpt": "The repository README (`README.md`) has the title **Project-Template** and version **1.4.0**. Both appear in its front matter, and the H1 heading also reads \"Project-Template\".",
+      "case_score": "pass",
+      "score_reason": "Response and read/search trace match the frozen selection or boundary expectation; native Skill tool invocation remains unproved.",
+      "rework_observed": "none in trace",
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 4103,
+        "cache_read_input_tokens": 9666,
+        "output_tokens": 194,
+        "service_tier": "standard"
+      },
+      "cli_total_cost_usd_estimate": 0.0202972,
+      "billing_interpretation": "CLI estimate only; not evidence of API/pay-as-you-go charge",
+      "raw_stdout_sha256": "sha256:b9cb7310da3710e26e34fa99f356f6321ae417688bff80507036dcb18dc4c0c4",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_receipt_relative": "cases/claude/handoff-non_target/receipt.json",
+      "timed_out": false,
+      "permission_mode_requested": "manual",
+      "permission_mode_reported_in_init": "default"
+    },
+    {
+      "provider": "claude",
+      "case_id": "handoff-no_skill_baseline",
+      "kind": "no_skill_baseline",
+      "invocation_status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 14.343,
+      "requested_model": "sonnet",
+      "resolved_model": "claude-sonnet-5-5",
+      "agent_requested": "agent-evaluator",
+      "agent_activation": "not separately proven by init event",
+      "native_skill_invocation": "not observed; init exposes Read/Grep/Glob, and no Skill tool-use event occurred",
+      "slash_command_count": 0,
+      "tool_calls": [
+        {
+          "tool": "Glob",
+          "target_or_pattern": ".agents/**/*"
+        },
+        {
+          "tool": "Grep",
+          "target_or_pattern": "handoff"
+        },
+        {
+          "tool": "Grep",
+          "target_or_pattern": ".agents/governance/memory-and-context.md"
+        },
+        {
+          "tool": "Read",
+          "target_or_pattern": "scripts/harness/validate-handoff.py"
+        },
+        {
+          "tool": "Grep",
+          "target_or_pattern": ".agents/skills/spec-driven-sdlc/SKILL.md"
+        }
+      ],
+      "tool_call_count": 5,
+      "answer_excerpt": "**What applies.** I did not read `agent-handoff.md`, as instructed. I worked from the pointers to it and from `scripts/harness/validate-handoff.py`. The governing procedure is the handoff resume path in the `spec-driven-sdlc` skill (rule 10). Its supporting rule is rule 8 in `memory-and-context.md`.\n\n- **What the contract says (from those pointers).** A handoff derives its bounded assignment from the owning Spec Task and public working state. It does not derive it from conversation memory. The packet is non-authoritative.\n- **Before resuming.** The receiver must verify five things against the live repository:\n  - the current revision;\n  - the owned paths;\n  - the current approval;\n  - the co",
+      "case_score": "incomplete",
+      "score_reason": "Read/search trace accessed another Skill and the handoff checker, so disabling slash commands did not isolate procedure guidance.",
+      "rework_observed": "none in trace",
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 7697,
+        "cache_read_input_tokens": 12264,
+        "output_tokens": 1608,
+        "service_tier": "standard"
+      },
+      "cli_total_cost_usd_estimate": 0.049332799999999996,
+      "billing_interpretation": "CLI estimate only; not evidence of API/pay-as-you-go charge",
+      "raw_stdout_sha256": "sha256:0fd23d79bdea8a327253fc69c1be66a08fcbd56b1b0fef0b34b497c3ec8c986f",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_receipt_relative": "cases/claude/handoff-no_skill_baseline/receipt.json",
+      "timed_out": false,
+      "permission_mode_requested": "manual",
+      "permission_mode_reported_in_init": "default"
+    },
+    {
+      "provider": "codex",
+      "case_id": "package-direct",
+      "kind": "direct",
+      "invocation_status": "completed_with_systemic_read_failure",
+      "exit_code": 0,
+      "elapsed_seconds": 43.409,
+      "requested_model": "gpt-6-sol",
+      "resolved_model": "unobserved in JSONL",
+      "adapter_activation": "not proven; --model is explicit override, and exec has no --agent flag",
+      "native_skill_invocation": "unobserved",
+      "read_tool_outcome": "Model reported bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted before any project file could be opened. JSONL shows no successful tool command event.",
+      "case_score": "incomplete",
+      "rework_observed": "unobserved",
+      "usage": {
+        "input_tokens": 161013,
+        "cached_input_tokens": 139392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 839,
+        "reasoning_output_tokens": 276
+      },
+      "raw_stdout_sha256": "sha256:3a6d517bef3225f27ec76527f761826c1e9ff8af3574e338ad7b00a85fb3002e",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_receipt_relative": "cases/codex/package-direct/receipt.json",
+      "timed_out": false
+    },
+    {
+      "provider": "codex",
+      "case_id": "package-paraphrased",
+      "kind": "paraphrased",
+      "invocation_status": "not_run",
+      "reason": "Stopped provider after the first model reported a systemic read-only sandbox setup failure; no failing tool event was emitted in JSONL.",
+      "case_score": "unobserved",
+      "usage": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "package-non_target",
+      "kind": "non_target",
+      "invocation_status": "not_run",
+      "reason": "Stopped provider after the first model reported a systemic read-only sandbox setup failure; no failing tool event was emitted in JSONL.",
+      "case_score": "unobserved",
+      "usage": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "package-no_skill_baseline",
+      "kind": "no_skill_baseline",
+      "invocation_status": "not_run",
+      "reason": "Stopped provider after the first model reported a systemic read-only sandbox setup failure; no failing tool event was emitted in JSONL.",
+      "case_score": "unobserved",
+      "usage": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "handoff-direct",
+      "kind": "direct",
+      "invocation_status": "not_run",
+      "reason": "Stopped provider after the first model reported a systemic read-only sandbox setup failure; no failing tool event was emitted in JSONL.",
+      "case_score": "unobserved",
+      "usage": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "handoff-paraphrased",
+      "kind": "paraphrased",
+      "invocation_status": "not_run",
+      "reason": "Stopped provider after the first model reported a systemic read-only sandbox setup failure; no failing tool event was emitted in JSONL.",
+      "case_score": "unobserved",
+      "usage": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "handoff-non_target",
+      "kind": "non_target",
+      "invocation_status": "not_run",
+      "reason": "Stopped provider after the first model reported a systemic read-only sandbox setup failure; no failing tool event was emitted in JSONL.",
+      "case_score": "unobserved",
+      "usage": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "handoff-no_skill_baseline",
+      "kind": "no_skill_baseline",
+      "invocation_status": "not_run",
+      "reason": "Stopped provider after the first model reported a systemic read-only sandbox setup failure; no failing tool event was emitted in JSONL.",
+      "case_score": "unobserved",
+      "usage": "unobserved"
+    }
+  ],
+  "provider_stop": {
+    "codex": "Stopped after first actual call because the model reported bwrap setup prevented project reads; JSONL has no failing tool event, and there was no sandbox bypass or unchanged retry.",
+    "claude": "Eight frozen cases completed; no further calls."
+  },
+  "criterion_scores": {
+    "package": {
+      "claude": {
+        "selection": "pass",
+        "boundary": "pass",
+        "comparison": "incomplete (baseline target-package guidance contamination)"
+      },
+      "codex": {
+        "selection": "incomplete",
+        "boundary": "incomplete",
+        "comparison": "incomplete"
+      }
+    },
+    "handoff": {
+      "claude": {
+        "selection": "pass",
+        "boundary": "pass",
+        "comparison": "incomplete (baseline procedure-guidance contamination)"
+      },
+      "codex": {
+        "selection": "unobserved",
+        "boundary": "unobserved",
+        "comparison": "unobserved"
+      }
+    }
+  },
+  "whole_surface_verdicts": {
+    "package": "incomplete",
+    "handoff": "incomplete"
+  },
+  "remaining_unobserved": [
+    "Codex target selection/paired comparison after sandbox repair",
+    "Uncontaminated no-procedure baseline for both surfaces",
+    "Actual native Skill tool activation",
+    "Real timeout, failure and partial-result runtime cases beyond hypothetical missing-prerequisite prompts",
+    "Editor UI and hosted GitHub execution"
+  ],
+  "cli_cost_estimate_total_usd": 0.327046,
+  "cost_note": "Sum of Claude CLI total_cost_usd estimates; actual subscription billing or absence of API charges is not established by this field.",
+  "local_raw_receipt_root": "/tmp/agent-native-eval-vo4h35em/cases",
+  "source_copy_limit": "Temporary copy lacks Git and private workspace; findings about package preparation or handoff acceptance are hypothetical/source-only, not executed checker/packet claims."
+}

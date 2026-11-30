@@ -1,0 +1,5 @@
+# Declares the PR job's intended runner label to the local YAML linter.
+# Actual runner registration and isolation require separate hosted evidence.
+self-hosted-runner:
+  labels:
+    - project-template-pr-ephemeral

@@ -1,0 +1,52 @@
+{
+  "unsafe_paths": [
+    {
+      "name": "absolute-authority",
+      "field": "policy_authority",
+      "value": "/tmp/authority.md",
+      "code": "REG_UNSAFE_PATH"
+    },
+    {
+      "name": "absolute-target",
+      "field": "target",
+      "value": "/tmp/*.md",
+      "code": "REG_UNSAFE_PATH"
+    },
+    {
+      "name": "backslash-target",
+      "field": "target",
+      "value": "docs\\*.md",
+      "code": "REG_UNSAFE_PATH"
+    },
+    {
+      "name": "backslash-template",
+      "field": "template",
+      "value": "docs\\template.md",
+      "code": "REG_UNSAFE_PATH"
+    },
+    {
+      "name": "parent-authority",
+      "field": "human_contract",
+      "value": "../authority.md",
+      "code": "REG_UNSAFE_PATH"
+    },
+    {
+      "name": "parent-target",
+      "field": "target",
+      "value": "../*.md",
+      "code": "REG_UNSAFE_PATH"
+    },
+    {
+      "name": "target-directory",
+      "field": "target",
+      "value": ".agents",
+      "code": "REG_INVALID_TARGET"
+    },
+    {
+      "name": "target-trailing-slash",
+      "field": "target",
+      "value": ".agents/",
+      "code": "REG_INVALID_TARGET"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "../docs/99.templates/contracts/claude-role-projections.schema.json",
+  "schema_version": "1.0.0",
+  "provider": "claude",
+  "model_selection": "intake",
+  "templates": {
+    "role": "docs/99.templates/templates/runtime/claude-agent.template.md",
+    "skill": "docs/99.templates/templates/runtime/claude-skill.template.md"
+  },
+  "classes": {
+    "reasoning": {},
+    "operations": {},
+    "implementation": {},
+    "bounded": {}
+  },
+  "role_overrides": {
+    "agent-evaluator": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "backend-engineer": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "code-reviewer": {
+      "tools": ["Read", "Grep", "Glob", "Bash"]
+    },
+    "docs-governance": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "frontend-engineer": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "git-commit": {
+      "tools": ["Read", "Grep", "Glob", "Bash"]
+    },
+    "governance-architect": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "infra-devops": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "ops-manager": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "platform-engineer": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "product-manager": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "qa-inspector": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "researcher": {
+      "tools": ["Read", "Grep", "Glob", "WebFetch", "WebSearch"]
+    },
+    "risk-manager": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "security-engineer": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "sre-ops": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "system-architect": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    },
+    "technical-writer": {
+      "tools": ["Read", "Grep", "Glob", "Bash", "Write", "Edit"]
+    }
+  },
+  "skill_policy": {
+    "disable_model_invocation": true
+  },
+  "model_policy": {}
+}

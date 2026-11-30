@@ -1,0 +1,16 @@
+# Python formatting for this workspace's tooling.
+#
+# `scripts/**` is the workspace's own governance tooling, not a derived
+# project's application stack, so this file is not the stack manifest that
+# `environment-readiness.md` defers to intake. It configures the formatter and
+# nothing else: no lint rule set is selected, and `ruff check` stays dormant in
+# `.pre-commit-config.yaml` until an intake activates a Python profile.
+#
+# `line-length` is the corpus's own shape rather than a preference: of 45,769
+# tracked Python lines, 99% are 88 characters or fewer.
+line-length = 88
+target-version = "py312"
+
+[format]
+quote-style = "double"
+indent-style = "space"

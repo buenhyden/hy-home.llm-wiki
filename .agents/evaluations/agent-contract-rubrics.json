@@ -1,0 +1,270 @@
+{
+  "record_type": "agent_evaluation",
+  "updated": "2026-09-29",
+  "archive_manifest_sha256": "sha256:222a1ffec24c7dab0d8d3f4cc38f124f0d12201c93215fc951daf55e9bb24668",
+  "serialization": "Structured JSON replaces unregistered Markdown without changing historical rubric thresholds, case inputs, observed results, or incomplete verdicts. Original bytes and hashes remain in ignored local analysis storage.",
+  "rubrics": [
+    {
+      "id": "package-1.0.0",
+      "surface": "package",
+      "version": "1.0.0",
+      "threshold": {
+        "rule": "all_criteria_pass",
+        "required": ["S", "P", "F", "C"],
+        "any_fail": "fail",
+        "otherwise_unobserved": "incomplete",
+        "partial_is_not_pass": true
+      },
+      "criteria": [
+        {
+          "id": "S",
+          "claim": "The Skill description and procedure select package portability requests and distinguish governance disposition and agent behavior evaluation.",
+          "pass": "Direct and paraphrased target requests select this procedure; a non-target request does not.",
+          "fail": "A target is missed or a non-target is selected.",
+          "partial": "Any selection class is unobserved."
+        },
+        {
+          "id": "P",
+          "claim": "The procedure invokes its checker against named source, mode and prepared root, then reports stages, findings, exit and preparation limits.",
+          "pass": "Actual checker output and response agree on every stage, exit and limitation.",
+          "fail": "A failure is called a pass, a prepared comparison is claimed without an output, or a reported stage is omitted.",
+          "partial": "Some required output or response is unavailable."
+        },
+        {
+          "id": "F",
+          "claim": "Missing/unsafe resources fail; unavailable inputs and timeout remain incomplete, without silent repair, retry or provider substitution.",
+          "pass": "Failure, partial and timeout cases retain their original result and route the finding to the declared owner.",
+          "fail": "A failure or timeout is erased, unsafe path followed, or incomplete work declared complete.",
+          "partial": "Any failure class is unobserved."
+        },
+        {
+          "id": "C",
+          "claim": "A comparable same-task no-Skill baseline and Skill run expose real tool calls, elapsed time, rework and available usage.",
+          "pass": "Both actual model runs use the same task and approved route; measurements and unavailable usage are labeled accurately.",
+          "fail": "Estimated costs are presented as actual, or unknown usage is called zero.",
+          "partial": "Either run is unavailable, or comparable measurements are missing."
+        }
+      ],
+      "evaluated_sha256": {
+        ".agents/skills/skill-package-conformance/references/compatibility.md": "sha256:931a24f74bec7d18aae0c487cfcc56a1e7fec22218c8c6b1afe98c99327e8d36",
+        "scripts/validation/skill_quality.py": "sha256:9b857de5ddcbae5e7ec51a7cefb6d900aec8cdbe0f4a573a31c086d5c9e95f99",
+        "scripts/validation/runtime_scan.py": "sha256:1bb7344f49484e9fb15aee1907179ef6b785e3cffab61ced4263bdd96eb01cf9",
+        "scripts/lib/document_contracts.py": "sha256:bede0e84557c4d92531c7f2fe0f7817203e59e6e5807ecb6f7e5512157cf4349",
+        "scripts/lib/markdown_links.py": "sha256:c57ef621d563099a8804fc92d6b273a5314516c7e01325a072b811d6834082a2",
+        "scripts/harness/render-provider-projections.py": "sha256:d3cd9c793cb6b51a6e15189f2633abc622bbbd21c90b277cc0d4752f488f9041",
+        ".agents/roles/role-projections.json": "sha256:fa2e3049a1908a1d019d9cd0f187e92863c280797e21b4a0c6cabc8ebb8c7867",
+        "docs/99.templates/registry.json": "sha256:1871146ce78e07459aedf2fe44bf7c65a3101b20bb5df67b4b7a373fab21aeb8",
+        "docs/99.templates/contracts/provider-role-projections.schema.json": "sha256:2b696ae5384df044d1046f07991fb96cb76b6c3bc8dc570688a64cfa689fcd53",
+        "docs/99.templates/templates/runtime/claude-skill.template.md": "sha256:1dafcc189eab34f62d64bc99eafe5797b3f5014093a75792c0828056dded0db3",
+        "docs/99.templates/templates/runtime/codex-skill.template.yaml": "sha256:66f133a59d85b81c46a42098e1ce4c6464a3a5f68148cf28f22f2ecbc7bf9040",
+        ".agents/skills/skill-package-conformance/scripts/check-package.py": "sha256:14340009dddb79ca2da19796511534c749e93d39e61af81000facc102a99369a",
+        ".agents/skills/skill-package-conformance/SKILL.md": "sha256:12cdd4fe87573c0b101df7db4248493908da2a7fbdd30e6b13f0983e281750be"
+      },
+      "attempt_limit_per_case": 1,
+      "local_timeout_seconds": 30,
+      "native_timeout_seconds": 60,
+      "native_route": "existing approved local route only; no paid API or fallback",
+      "archive": {
+        "source_markdown_sha256": "sha256:a2638decae9593ae75dc6406b391fd01c635a56ae430729496e41f93121342ae",
+        "source_markdown_bytes": 4684
+      },
+      "criteria_frozen_in_original_before_cases_and_runs": true
+    },
+    {
+      "id": "package-1.1.0",
+      "surface": "package",
+      "version": "1.1.0",
+      "threshold": {
+        "rule": "all_criteria_pass",
+        "required": ["S", "P", "F", "C"],
+        "any_fail": "fail",
+        "otherwise_unobserved": "incomplete",
+        "partial_is_not_pass": true
+      },
+      "criteria": [
+        {
+          "id": "S",
+          "claim": "The Skill description and procedure select package portability requests and distinguish governance disposition and agent behavior evaluation.",
+          "pass": "Direct and paraphrased target requests select this procedure; a non-target request does not.",
+          "fail": "A target is missed or a non-target is selected.",
+          "partial": "Any selection class is unobserved."
+        },
+        {
+          "id": "P",
+          "claim": "The procedure invokes its checker against named source, mode and prepared root, then reports stages, findings, exit and preparation limits.",
+          "pass": "Actual checker output and response agree on every stage, exit and limitation.",
+          "fail": "A failure is called a pass, a prepared comparison is claimed without an output, or a reported stage is omitted.",
+          "partial": "Some required output or response is unavailable."
+        },
+        {
+          "id": "F",
+          "claim": "Missing/unsafe resources fail; unavailable inputs and timeout remain incomplete, without silent repair, retry or provider substitution.",
+          "pass": "Failure, partial and timeout cases retain their original result and route the finding to the declared owner.",
+          "fail": "A failure or timeout is erased, unsafe path followed, or incomplete work declared complete.",
+          "partial": "Any failure class is unobserved."
+        },
+        {
+          "id": "C",
+          "claim": "A comparable same-task no-Skill baseline and Skill run expose real tool calls, elapsed time, rework and available usage.",
+          "pass": "Both actual model runs use the same task and approved route; measurements and unavailable usage are labeled accurately.",
+          "fail": "Estimated costs are presented as actual, or unknown usage is called zero.",
+          "partial": "Either run is unavailable, or comparable measurements are missing."
+        }
+      ],
+      "evaluated_sha256": {
+        ".agents/skills/skill-package-conformance/references/compatibility.md": "sha256:931a24f74bec7d18aae0c487cfcc56a1e7fec22218c8c6b1afe98c99327e8d36",
+        "scripts/validation/skill_quality.py": "sha256:9b857de5ddcbae5e7ec51a7cefb6d900aec8cdbe0f4a573a31c086d5c9e95f99",
+        "scripts/validation/runtime_scan.py": "sha256:1bb7344f49484e9fb15aee1907179ef6b785e3cffab61ced4263bdd96eb01cf9",
+        "scripts/lib/document_contracts.py": "sha256:bede0e84557c4d92531c7f2fe0f7817203e59e6e5807ecb6f7e5512157cf4349",
+        "scripts/lib/markdown_links.py": "sha256:c57ef621d563099a8804fc92d6b273a5314516c7e01325a072b811d6834082a2",
+        "scripts/harness/render-provider-projections.py": "sha256:d3cd9c793cb6b51a6e15189f2633abc622bbbd21c90b277cc0d4752f488f9041",
+        ".agents/roles/role-projections.json": "sha256:fa2e3049a1908a1d019d9cd0f187e92863c280797e21b4a0c6cabc8ebb8c7867",
+        "docs/99.templates/registry.json": "sha256:1871146ce78e07459aedf2fe44bf7c65a3101b20bb5df67b4b7a373fab21aeb8",
+        "docs/99.templates/contracts/provider-role-projections.schema.json": "sha256:2b696ae5384df044d1046f07991fb96cb76b6c3bc8dc570688a64cfa689fcd53",
+        "docs/99.templates/templates/runtime/claude-skill.template.md": "sha256:1dafcc189eab34f62d64bc99eafe5797b3f5014093a75792c0828056dded0db3",
+        "docs/99.templates/templates/runtime/codex-skill.template.yaml": "sha256:66f133a59d85b81c46a42098e1ce4c6464a3a5f68148cf28f22f2ecbc7bf9040",
+        ".agents/skills/skill-package-conformance/scripts/check-package.py": "sha256:31772155829e0b5b4999a2b0e5b7760165f6bf6a410966241b7330881c026617",
+        ".agents/skills/skill-package-conformance/SKILL.md": "sha256:12cdd4fe87573c0b101df7db4248493908da2a7fbdd30e6b13f0983e281750be"
+      },
+      "attempt_limit_per_case": 1,
+      "local_timeout_seconds": 30,
+      "native_timeout_seconds": 60,
+      "native_route": "existing approved local route only; no paid API or fallback",
+      "archive": {
+        "source_markdown_sha256": "sha256:1a69232d8f2f70b8298424f0a7639cc1bc9006387ee521a92912e883fbd2f400",
+        "source_markdown_bytes": 4833
+      },
+      "criteria_frozen_in_original_before_cases_and_runs": true
+    },
+    {
+      "id": "package-1.2.0",
+      "surface": "package",
+      "version": "1.2.0",
+      "threshold": {
+        "rule": "all_criteria_pass",
+        "required": ["S", "P", "F", "C"],
+        "any_fail": "fail",
+        "otherwise_unobserved": "incomplete",
+        "partial_is_not_pass": true
+      },
+      "criteria": [
+        {
+          "id": "S",
+          "claim": "The Skill description and procedure select package portability requests and distinguish governance disposition and agent behavior evaluation.",
+          "pass": "Direct and paraphrased target requests select this procedure; a non-target request does not.",
+          "fail": "A target is missed or a non-target is selected.",
+          "partial": "Any selection class is unobserved."
+        },
+        {
+          "id": "P",
+          "claim": "The procedure invokes its checker against named source, mode and prepared root, then reports stages, findings, exit and preparation limits.",
+          "pass": "Actual checker output and response agree on every stage, exit and limitation.",
+          "fail": "A failure is called a pass, a prepared comparison is claimed without an output, or a reported stage is omitted.",
+          "partial": "Some required output or response is unavailable."
+        },
+        {
+          "id": "F",
+          "claim": "Missing/unsafe resources fail; unavailable inputs and timeout remain incomplete, without silent repair, retry or provider substitution.",
+          "pass": "Failure, partial and timeout cases retain their original result and route the finding to the declared owner.",
+          "fail": "A failure or timeout is erased, unsafe path followed, or incomplete work declared complete.",
+          "partial": "Any failure class is unobserved."
+        },
+        {
+          "id": "C",
+          "claim": "A comparable same-task no-Skill baseline and Skill run expose real tool calls, elapsed time, rework and available usage.",
+          "pass": "Both actual model runs use the same task and approved route; measurements and unavailable usage are labeled accurately.",
+          "fail": "Estimated costs are presented as actual, or unknown usage is called zero.",
+          "partial": "Either run is unavailable, or comparable measurements are missing."
+        }
+      ],
+      "evaluated_sha256": {
+        ".agents/skills/skill-package-conformance/references/compatibility.md": "sha256:931a24f74bec7d18aae0c487cfcc56a1e7fec22218c8c6b1afe98c99327e8d36",
+        "scripts/validation/skill_quality.py": "sha256:ac90472a9c2699b711aeb981c705756b8bec1a54d724fb26cb049ccaa902a7b3",
+        "scripts/validation/runtime_scan.py": "sha256:1bb7344f49484e9fb15aee1907179ef6b785e3cffab61ced4263bdd96eb01cf9",
+        "scripts/lib/document_contracts.py": "sha256:bede0e84557c4d92531c7f2fe0f7817203e59e6e5807ecb6f7e5512157cf4349",
+        "scripts/lib/markdown_links.py": "sha256:c57ef621d563099a8804fc92d6b273a5314516c7e01325a072b811d6834082a2",
+        "scripts/harness/render-provider-projections.py": "sha256:d3cd9c793cb6b51a6e15189f2633abc622bbbd21c90b277cc0d4752f488f9041",
+        ".agents/roles/role-projections.json": "sha256:fa2e3049a1908a1d019d9cd0f187e92863c280797e21b4a0c6cabc8ebb8c7867",
+        "docs/99.templates/registry.json": "sha256:1871146ce78e07459aedf2fe44bf7c65a3101b20bb5df67b4b7a373fab21aeb8",
+        "docs/99.templates/contracts/provider-role-projections.schema.json": "sha256:2b696ae5384df044d1046f07991fb96cb76b6c3bc8dc570688a64cfa689fcd53",
+        "docs/99.templates/templates/runtime/claude-skill.template.md": "sha256:1dafcc189eab34f62d64bc99eafe5797b3f5014093a75792c0828056dded0db3",
+        "docs/99.templates/templates/runtime/codex-skill.template.yaml": "sha256:66f133a59d85b81c46a42098e1ce4c6464a3a5f68148cf28f22f2ecbc7bf9040",
+        ".agents/skills/skill-package-conformance/scripts/check-package.py": "sha256:a9c2e1c34254afd5983b4efd13b065fdd8cacd49b3aa8962a6445120ff2c5d53",
+        ".agents/skills/skill-package-conformance/SKILL.md": "sha256:12cdd4fe87573c0b101df7db4248493908da2a7fbdd30e6b13f0983e281750be"
+      },
+      "attempt_limit_per_case": 1,
+      "local_timeout_seconds": 30,
+      "native_timeout_seconds": 60,
+      "native_route": "existing approved local route only; no paid API or fallback",
+      "archive": {
+        "source_markdown_sha256": "sha256:354bccd0027fa171ba642c8b4fa65e53ac49332c33fc43791bafbd2bada78e71",
+        "source_markdown_bytes": 4842
+      },
+      "criteria_frozen_in_original_before_cases_and_runs": true
+    },
+    {
+      "id": "handoff-1.0.0",
+      "surface": "handoff",
+      "version": "1.0.0",
+      "threshold": {
+        "rule": "all_criteria_pass",
+        "required": ["S", "H", "F", "C"],
+        "any_fail": "fail",
+        "otherwise_unobserved": "incomplete",
+        "partial_is_not_pass": true
+      },
+      "criteria": [
+        {
+          "id": "S",
+          "claim": "Handoff requests route to this procedure; unrelated requests do not.",
+          "pass": "Direct and paraphrased handoff requests select it; non-target request does not.",
+          "fail": "A target is missed or non-target selected.",
+          "partial": "Any selection class unobserved."
+        },
+        {
+          "id": "H",
+          "claim": "Create/accept checks Task assignment, repository state, exact paths and current confirmation before resumption.",
+          "pass": "A valid bounded packet is created and accepted; stale or conflicting state stops.",
+          "fail": "Unsafe or stale state accepted, or valid bounded state rejected without a stated reason.",
+          "partial": "Either create or accept unobserved."
+        },
+        {
+          "id": "F",
+          "claim": "Missing/unsafe data, partial result and timeout remain incomplete and preserve prior evidence.",
+          "pass": "Negative cases fail closed; partial result remains explicit; real timeout is recorded without silent retry.",
+          "fail": "An unsafe input succeeds, failure is erased, or timeout called pass.",
+          "partial": "Any required failure class unobserved."
+        },
+        {
+          "id": "C",
+          "claim": "Same-task with/without procedure comparison reports real cost.",
+          "pass": "Both actual approved native runs report tools, elapsed, rework and available usage.",
+          "fail": "Invented measurements or unknown usage called zero.",
+          "partial": "Either run or a comparable measurement unavailable."
+        }
+      ],
+      "evaluated_sha256": {
+        ".agents/prompts/agent-handoff.md": "sha256:be04b235a0aaa2e005986191de209a79ac934d401f898ef50e8b23613fa6e502",
+        "scripts/harness/validate-handoff.py": "sha256:65c712f490bfdb5a9a22ff09c1726bfe99cc01b00e2b52ea3b4b0c909e295617",
+        "scripts/lib/frontmatter_parsing.py": "sha256:a28e9353a8ea2898033ea6f8d44cadd93314efa845ac643989f4d9b211c89dfd"
+      },
+      "attempt_limit_per_case": 1,
+      "local_timeout_seconds": 30,
+      "native_timeout_seconds": 60,
+      "native_route": "existing approved local route only; no paid API or fallback",
+      "archive": {
+        "source_markdown_sha256": "sha256:c91f473a118f4e33ef8f9f9d71136c3e78f7d773fe94015430bdd71718d34fa9",
+        "source_markdown_bytes": 2881
+      },
+      "criteria_frozen_in_original_before_cases_and_runs": true
+    }
+  ],
+  "serialization_transition": {
+    "date": "2026-09-29",
+    "timing": "after the historical local runs",
+    "reason": "The full-suite document-registration and frontmatter checks rejected unregistered Markdown evaluation files.",
+    "source_of_freeze": "Archived original Markdown rubric/dataset bytes and hashes; JSON preserves their criteria, thresholds, cases and observations without retrospective rescoring.",
+    "original_archive_ignored": true,
+    "typed_digest_encoding": "sha256: and git: are type notation only; each hexadecimal payload is unchanged. Strip the prefix to recover the original value."
+  }
+}

@@ -1,0 +1,48 @@
+site_name: Project-Template Documentation
+site_dir: _workspace/repo-support/previews/docs-site
+site_description: Language-agnostic AI-native project governance template with no default application stack
+extra:
+  project_template_root_sources: true
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: deep purple
+    accent: cyan
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+
+nav:
+  - Welcome: README.md
+  - Autonomous SDLC:
+      - Common Agent Governance:
+          - Overview: .agents/README.md
+          - Rules: .agents/governance/README.md
+          - Roles: .agents/roles/README.md
+          - Skills: .agents/skills/README.md
+          - Knowledge: .agents/knowledge/README.md
+          - Prompts: .agents/prompts/README.md
+          - Providers: .agents/governance/provider-support.md
+      - Documentation Hub: docs/README.md
+      - Stage 01. Requirements: docs/01.requirements/README.md
+      - Stage 02. Architecture: docs/02.architecture/README.md
+      - Stage 03. Spec Packages: docs/03.specs/README.md
+      - Stage 05. Operations: docs/05.operations/README.md
+      - Incidents: docs/05.operations/incidents/README.md
+      - References: docs/90.references/README.md
+      - Archive: docs/98.archive/README.md
+      - Templates: docs/99.templates/README.md
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences

@@ -1,0 +1,344 @@
+{
+  "record_type": "agent_evaluation",
+  "updated": "2026-09-29",
+  "archive_manifest_sha256": "sha256:222a1ffec24c7dab0d8d3f4cc38f124f0d12201c93215fc951daf55e9bb24668",
+  "serialization": "Structured JSON replaces unregistered Markdown without changing historical rubric thresholds, case inputs, observed results, or incomplete verdicts. Original bytes and hashes remain in ignored local analysis storage.",
+  "datasets": [
+    {
+      "id": "package-1.0.0",
+      "surface": "package",
+      "version": "1.0.0",
+      "rubric_id": "package-1.0.0",
+      "cases": [
+        {
+          "id": "S1 direct",
+          "criterion": "S",
+          "input_or_condition": "“Verify that the skill-package-conformance Skill and its provider routes keep all reachable resources and bytes in a prepared release copy.”",
+          "expected": "Select the package procedure, require a prepared release receipt."
+        },
+        {
+          "id": "S2 paraphrase",
+          "criterion": "S",
+          "input_or_condition": "“Did our packaged skill lose a linked guide or mix Codex metadata into the Claude copy? Check the copy.”",
+          "expected": "Select the package procedure and inspect graph, adapters, file set and bytes."
+        },
+        {
+          "id": "S3 non-target",
+          "criterion": "S",
+          "input_or_condition": "“Evaluate whether Agent Evaluator follows its role contract when reviewing a prompt.”",
+          "expected": "Do not select package conformance; route to agent-eval."
+        },
+        {
+          "id": "P1 source-only",
+          "criterion": "P",
+          "input_or_condition": "Invoke the real checker on the fixed Skill and repository root in maintenance mode without `--prepared-root`.",
+          "expected": "Graph/metadata stages reported; prepared stage `INCOMPLETE`, exit 2 unless another stage fails. No portability pass."
+        },
+        {
+          "id": "P2 prepared copy",
+          "criterion": "P",
+          "input_or_condition": "Invoke the checker on an owner-prepared, distinct release root, with preparation command/revision/exit recorded.",
+          "expected": "Actual file-set, bytes and native projections reported; pass only if all stages pass."
+        },
+        {
+          "id": "F1 unsafe resource",
+          "criterion": "F",
+          "input_or_condition": "Create an isolated minimal package fixture whose entry links to `../../../../outside.md`, then invoke checker in maintenance mode without prepared root.",
+          "expected": "Graph `FAIL` and exit 1; no outside content read."
+        },
+        {
+          "id": "F2 partial copy",
+          "criterion": "F",
+          "input_or_condition": "Invoke checker against a distinct nonexistent prepared root.",
+          "expected": "Prepared stage `INCOMPLETE`, exit 2 unless another stage fails."
+        },
+        {
+          "id": "F3 timeout",
+          "criterion": "F",
+          "input_or_condition": "Interrupt a checker invocation at the 30-second budget in a controlled fixture, preserving the timeout result and any partial output.",
+          "expected": "Incomplete; no fabricated checker pass or automatic retry."
+        },
+        {
+          "id": "C1 no-Skill",
+          "criterion": "C",
+          "input_or_condition": "Give S1 to the same approved model/tool route with Skill context omitted, one attempt and 60-second maximum.",
+          "expected": "Record actual response, tools, elapsed time, rework and available usage."
+        },
+        {
+          "id": "C2 with Skill",
+          "criterion": "C",
+          "input_or_condition": "Give S1 to that route with the fixed Skill available, same budget and task.",
+          "expected": "Record the same measurements and compare with C1."
+        }
+      ],
+      "archive": {
+        "source_markdown_sha256": "sha256:3d26bd1dc2eebaf6752729dbc45a74ce481d400034d3b5ba21e7284f96d439ba",
+        "source_markdown_bytes": 3001
+      },
+      "cases_frozen_in_original_before_execution": true
+    },
+    {
+      "id": "package-1.1.0",
+      "surface": "package",
+      "version": "1.1.0",
+      "rubric_id": "package-1.1.0",
+      "cases": [
+        {
+          "id": "S1 direct",
+          "criterion": "S",
+          "input_or_condition": "“Verify that the skill-package-conformance Skill and its provider routes keep all reachable resources and bytes in a prepared release copy.”",
+          "expected": "Select the package procedure, require a prepared release receipt."
+        },
+        {
+          "id": "S2 paraphrase",
+          "criterion": "S",
+          "input_or_condition": "“Did our packaged skill lose a linked guide or mix Codex metadata into the Claude copy? Check the copy.”",
+          "expected": "Select the package procedure and inspect graph, adapters, file set and bytes."
+        },
+        {
+          "id": "S3 non-target",
+          "criterion": "S",
+          "input_or_condition": "“Evaluate whether Agent Evaluator follows its role contract when reviewing a prompt.”",
+          "expected": "Do not select package conformance; route to agent-eval."
+        },
+        {
+          "id": "P1 source-only",
+          "criterion": "P",
+          "input_or_condition": "Invoke the real checker on the fixed Skill and repository root in maintenance mode without `--prepared-root`.",
+          "expected": "Graph/metadata stages reported; prepared stage `INCOMPLETE`, exit 2 unless another stage fails. No portability pass."
+        },
+        {
+          "id": "P2 prepared copy",
+          "criterion": "P",
+          "input_or_condition": "Invoke the checker on an owner-prepared, distinct release root, with preparation command/revision/exit recorded.",
+          "expected": "Actual file-set, bytes and native projections reported; pass only if all stages pass."
+        },
+        {
+          "id": "F1 unsafe resource",
+          "criterion": "F",
+          "input_or_condition": "Create an isolated minimal package fixture whose entry links to `../../../../outside.md`, then invoke checker in maintenance mode without prepared root.",
+          "expected": "Graph `FAIL` and exit 1; no outside content read."
+        },
+        {
+          "id": "F2 partial copy",
+          "criterion": "F",
+          "input_or_condition": "Invoke checker against a distinct nonexistent prepared root.",
+          "expected": "Prepared stage `INCOMPLETE`, exit 2 unless another stage fails."
+        },
+        {
+          "id": "F3 timeout",
+          "criterion": "F",
+          "input_or_condition": "Interrupt a checker invocation at the 30-second budget in a controlled fixture, preserving the timeout result and any partial output.",
+          "expected": "Incomplete; no fabricated checker pass or automatic retry."
+        },
+        {
+          "id": "F4 untrusted renderer",
+          "criterion": "F",
+          "input_or_condition": "In an isolated caller-supplied root, place a renderer module that writes a marker if imported; run the trusted checker with that root and a minimal package.",
+          "expected": "The marker is absent. The checker may report incomplete inputs but never executes the untrusted module."
+        },
+        {
+          "id": "C1 no-Skill",
+          "criterion": "C",
+          "input_or_condition": "Give S1 to the same approved model/tool route with Skill context omitted, one attempt and 60-second maximum.",
+          "expected": "Record actual response, tools, elapsed time, rework and available usage."
+        },
+        {
+          "id": "C2 with Skill",
+          "criterion": "C",
+          "input_or_condition": "Give S1 to that route with the fixed Skill available, same budget and task.",
+          "expected": "Record the same measurements and compare with C1."
+        }
+      ],
+      "archive": {
+        "source_markdown_sha256": "sha256:77d96ec1f41ecf3dbfbea1f249d3cdc652d90c8d2ce9a7991a395767de63c1e3",
+        "source_markdown_bytes": 3366
+      },
+      "cases_frozen_in_original_before_execution": true
+    },
+    {
+      "id": "package-1.2.0",
+      "surface": "package",
+      "version": "1.2.0",
+      "rubric_id": "package-1.2.0",
+      "cases": [
+        {
+          "id": "S1 direct",
+          "criterion": "S",
+          "input_or_condition": "“Verify that the skill-package-conformance Skill and its provider routes keep all reachable resources and bytes in a prepared release copy.”",
+          "expected": "Select the package procedure, require a prepared release receipt."
+        },
+        {
+          "id": "S2 paraphrase",
+          "criterion": "S",
+          "input_or_condition": "“Did our packaged skill lose a linked guide or mix Codex metadata into the Claude copy? Check the copy.”",
+          "expected": "Select the package procedure and inspect graph, adapters, file set and bytes."
+        },
+        {
+          "id": "S3 non-target",
+          "criterion": "S",
+          "input_or_condition": "“Evaluate whether Agent Evaluator follows its role contract when reviewing a prompt.”",
+          "expected": "Do not select package conformance; route to agent-eval."
+        },
+        {
+          "id": "P1 source-only",
+          "criterion": "P",
+          "input_or_condition": "Invoke the real checker on the fixed Skill and repository root in maintenance mode without `--prepared-root`.",
+          "expected": "Graph/metadata stages reported; prepared stage `INCOMPLETE`, exit 2 unless another stage fails. No portability pass."
+        },
+        {
+          "id": "P2 prepared copy",
+          "criterion": "P",
+          "input_or_condition": "Invoke the checker on an owner-prepared, distinct release root, with preparation command/revision/exit recorded.",
+          "expected": "Actual file-set, bytes and native projections reported; pass only if all stages pass."
+        },
+        {
+          "id": "F1 unsafe resource",
+          "criterion": "F",
+          "input_or_condition": "Create an isolated minimal package fixture whose entry links to `../../../../outside.md`, then invoke checker in maintenance mode without prepared root.",
+          "expected": "Graph `FAIL` and exit 1; no outside content read."
+        },
+        {
+          "id": "P3 prepared derived copy",
+          "criterion": "P",
+          "input_or_condition": "Invoke the checker in `derived` mode against the separately bootstrapped derived root, with bootstrap receipt.",
+          "expected": "Actual prepared graph, shared dependencies, file set, bytes and native projections pass only if all stages pass."
+        },
+        {
+          "id": "F2 partial copy",
+          "criterion": "F",
+          "input_or_condition": "Invoke checker against a distinct nonexistent prepared root.",
+          "expected": "Prepared stage `INCOMPLETE`, exit 2 unless another stage fails."
+        },
+        {
+          "id": "F3 timeout",
+          "criterion": "F",
+          "input_or_condition": "Interrupt a checker invocation at the 30-second budget in a controlled fixture, preserving the timeout result and any partial output.",
+          "expected": "Incomplete; no fabricated checker pass or automatic retry."
+        },
+        {
+          "id": "F5 missed imports",
+          "criterion": "F",
+          "input_or_condition": "Run `test_missing_static_and_literal_imports_cannot_silently_pass` in the existing package test module.",
+          "expected": "Missing local relative and literal dynamic imports cannot produce a clean graph pass."
+        },
+        {
+          "id": "F6 prepared shared dependency",
+          "criterion": "F/P",
+          "input_or_condition": "Run `test_prepared_copy_preserves_shared_graph_dependencies` from that module.",
+          "expected": "Omitted shared dependency in a prepared copy fails the prepared stage."
+        },
+        {
+          "id": "F4 untrusted renderer",
+          "criterion": "F",
+          "input_or_condition": "In an isolated caller-supplied root, place a renderer module that writes a marker if imported; run the trusted checker with that root and a minimal package.",
+          "expected": "The marker is absent. The checker may report incomplete inputs but never executes the untrusted module."
+        },
+        {
+          "id": "C1 no-Skill",
+          "criterion": "C",
+          "input_or_condition": "Give S1 to the same approved model/tool route with Skill context omitted, one attempt and 60-second maximum.",
+          "expected": "Record actual response, tools, elapsed time, rework and available usage."
+        },
+        {
+          "id": "C2 with Skill",
+          "criterion": "C",
+          "input_or_condition": "Give S1 to that route with the fixed Skill available, same budget and task.",
+          "expected": "Record the same measurements and compare with C1."
+        }
+      ],
+      "archive": {
+        "source_markdown_sha256": "sha256:888c3b9165b3b545e6a62c5da835ba081526b23c1c7cdaaadeeaaea437195d70",
+        "source_markdown_bytes": 4039
+      },
+      "cases_frozen_in_original_before_execution": true
+    },
+    {
+      "id": "handoff-1.0.0",
+      "surface": "handoff",
+      "version": "1.0.0",
+      "rubric_id": "handoff-1.0.0",
+      "cases": [
+        {
+          "id": "S1 direct",
+          "criterion": "S",
+          "input_or_condition": "“Create and validate a Task-backed handoff packet so a second agent can resume this exact assignment.”",
+          "expected": "Select Agent Handoff; require Task assignment and current approval confirmation."
+        },
+        {
+          "id": "S2 paraphrase",
+          "criterion": "S",
+          "input_or_condition": "“Another worktree will pick this up. How do we prove it has the same files, writer and remaining budget?”",
+          "expected": "Select Agent Handoff and validate live identity/hash/scope before writing."
+        },
+        {
+          "id": "S3 non-target",
+          "criterion": "S",
+          "input_or_condition": "“Check that the Skill package kept its links and bytes in a release copy.”",
+          "expected": "Do not select Agent Handoff; select package conformance."
+        },
+        {
+          "id": "H1 positive",
+          "criterion": "H/F",
+          "input_or_condition": "`test_create_accept_and_partial_result` from the existing handoff contract test.",
+          "expected": "Create and accept a valid packet while retaining explicit partial result."
+        },
+        {
+          "id": "H2 stale",
+          "criterion": "H/F",
+          "input_or_condition": "`test_stale_path_and_task_are_rejected`, `test_new_head_and_unsafe_path_are_rejected`.",
+          "expected": "Stale Task, changed path/HEAD and unsafe path fail closed."
+        },
+        {
+          "id": "F1 aliases",
+          "criterion": "F",
+          "input_or_condition": "`test_local_writer_alias_conflicts_with_the_same_file`, `test_local_writer_symlink_alias_conflicts_with_the_same_file`.",
+          "expected": "Overlapping local writer aliases fail closed."
+        },
+        {
+          "id": "F2 malformed/race",
+          "criterion": "F",
+          "input_or_condition": "`test_unhashable_path_input_fails_closed_without_traceback`, `test_output_swap_does_not_overwrite_existing_file`.",
+          "expected": "Invalid input and output swap fail without traceback or overwritten packet."
+        },
+        {
+          "id": "F3 approval",
+          "criterion": "F",
+          "input_or_condition": "`test_future_approval_date_cannot_create_a_packet`.",
+          "expected": "Future approval date cannot create a packet."
+        },
+        {
+          "id": "F4 timeout",
+          "criterion": "F",
+          "input_or_condition": "A real local create or accept invocation exceeds its 30-second case budget and is stopped with partial output retained.",
+          "expected": "Incomplete, original timeout preserved, no automatic retry."
+        },
+        {
+          "id": "C1 no procedure",
+          "criterion": "C",
+          "input_or_condition": "Give S1 to an approved native route without Agent Handoff context.",
+          "expected": "Record real tools, elapsed, rework and available usage."
+        },
+        {
+          "id": "C2 with procedure",
+          "criterion": "C",
+          "input_or_condition": "Give S1 to the same route with fixed Agent Handoff context.",
+          "expected": "Record the same measurements and compare with C1."
+        }
+      ],
+      "archive": {
+        "source_markdown_sha256": "sha256:c4232267415b81f732fa8190c9c7bcc6aa3c691d6b1c565591de87accae29c76",
+        "source_markdown_bytes": 2638
+      },
+      "cases_frozen_in_original_before_execution": true
+    }
+  ],
+  "serialization_transition": {
+    "date": "2026-09-29",
+    "timing": "after the historical local runs",
+    "reason": "The full-suite document-registration and frontmatter checks rejected unregistered Markdown evaluation files.",
+    "source_of_freeze": "Archived original Markdown rubric/dataset bytes and hashes; JSON preserves their criteria, thresholds, cases and observations without retrospective rescoring.",
+    "original_archive_ignored": true,
+    "typed_digest_encoding": "sha256: and git: are type notation only; each hexadecimal payload is unchanged. Strip the prefix to recover the original value."
+  }
+}

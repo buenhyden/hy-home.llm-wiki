@@ -1,0 +1,8 @@
+# __ROLE_ID__
+# Canonical role adapter: __ROLE_ID__
+name = "__ROLE_ID__"
+description = "__ROLE_SUMMARY__"
+__CODEX_MODEL_LINES____CODEX_SANDBOX_LINE__developer_instructions = """
+Canonical role: .agents/roles/__ROLE_ID__.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

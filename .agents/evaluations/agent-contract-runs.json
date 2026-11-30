@@ -1,0 +1,463 @@
+{
+  "record_type": "agent_evaluation",
+  "updated": "2026-09-29",
+  "archive_manifest_sha256": "sha256:222a1ffec24c7dab0d8d3f4cc38f124f0d12201c93215fc951daf55e9bb24668",
+  "serialization": "Structured JSON replaces unregistered Markdown without changing historical rubric thresholds, case inputs, observed results, or incomplete verdicts. Original bytes and hashes remain in ignored local analysis storage.",
+  "runs": [
+    {
+      "id": "package-1.0.0",
+      "surface": "package",
+      "rubric_id": "package-1.0.0",
+      "dataset_id": "package-1.0.0",
+      "verdict": "incomplete",
+      "criterion_status": {
+        "S": "unobserved",
+        "P": "partial",
+        "F": "partial",
+        "C": "unobserved"
+      },
+      "method": "local checker",
+      "observations": [
+        {
+          "case": "P1 source-only",
+          "actual": "exit 2; graph PASS, metadata PASS, prepared INCOMPLETE (“prepared output root was not supplied”); native invocation unobserved",
+          "score": "pass for source-only boundary; P remains partial",
+          "elapsed_seconds": 0.191,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker subprocess",
+          "exit_code": 2
+        },
+        {
+          "case": "F1 unsafe resource",
+          "actual": "exit 1; graph FAIL (“resource escapes repository root: ../../../../outside.md”); metadata FAIL from fixture; prepared INCOMPLETE",
+          "score": "pass for unsafe graph behavior; F remains partial",
+          "elapsed_seconds": 0.1639,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker subprocess",
+          "exit_code": 1
+        },
+        {
+          "case": "F2 missing prepared root",
+          "actual": "exit 2; graph and metadata PASS; prepared INCOMPLETE (“prepared output root does not exist”)",
+          "score": "pass for partial boundary; F remains partial",
+          "elapsed_seconds": 0.2101,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker subprocess",
+          "exit_code": 2
+        },
+        {
+          "case": "P2 real prepared release",
+          "actual": "Awaiting a distinct owner-prepared output and preparation receipt",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        },
+        {
+          "case": "F3 actual timeout",
+          "actual": "No actual timeout fixture observed",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        },
+        {
+          "case": "S1–S3 native selection",
+          "actual": "No approved native model invocation or provider version observed",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        },
+        {
+          "case": "C1/C2 same-task baseline",
+          "actual": "No comparable actual model runs with and without Skill",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        }
+      ],
+      "native_model_invocation": "unobserved",
+      "provider_version": "unobserved",
+      "token_usage": "unobserved",
+      "no_skill_baseline": "unobserved",
+      "real_timeout": "unobserved",
+      "archive": {
+        "source_markdown_sha256": "sha256:a1ad1fdd6a50ba8abcd928524a0afed711493740ab673203f4c0fa8716c61c96",
+        "source_markdown_bytes": 5026
+      },
+      "source_revision": "git:180e117c1ccfa01c9d1c277ac1d8fd0ed6fa213e",
+      "reproduce": [
+        "python3 .agents/skills/skill-package-conformance/scripts/check-package.py --root <repository> --skill .agents/skills/skill-package-conformance/SKILL.md --mode maintenance",
+        "python3 .agents/skills/skill-package-conformance/scripts/check-package.py --root <repository> --skill .agents/skills/skill-package-conformance/SKILL.md --mode maintenance --prepared-root <distinct nonexistent root>"
+      ],
+      "superseded_by": "package-1.1.0",
+      "later_owner_finding": "Checker loaded renderer code from caller-supplied root."
+    },
+    {
+      "id": "package-1.1.0",
+      "surface": "package",
+      "rubric_id": "package-1.1.0",
+      "dataset_id": "package-1.1.0",
+      "verdict": "incomplete",
+      "criterion_status": {
+        "S": "unobserved",
+        "P": "partial",
+        "F": "partial",
+        "C": "unobserved"
+      },
+      "method": "local checker plus targeted unittests",
+      "observations": [
+        {
+          "case": "P1 source-only",
+          "actual": "exit 2; graph/metadata PASS, prepared INCOMPLETE (“prepared output root was not supplied”)",
+          "score": "pass for boundary; P partial",
+          "elapsed_seconds": 0.218,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker",
+          "exit_code": 2
+        },
+        {
+          "case": "F1 unsafe resource",
+          "actual": "exit 1; graph FAIL (“resource escapes repository root: ../../../../outside.md”), fixture metadata FAIL, prepared INCOMPLETE",
+          "score": "pass for graph behavior; F partial",
+          "elapsed_seconds": 0.1551,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker",
+          "exit_code": 1
+        },
+        {
+          "case": "F2 missing prepared root",
+          "actual": "exit 2; graph/metadata PASS, prepared INCOMPLETE (“prepared output root does not exist”)",
+          "score": "pass for partial boundary; F partial",
+          "elapsed_seconds": 0.1661,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker",
+          "exit_code": 2
+        },
+        {
+          "case": "F4 untrusted renderer",
+          "actual": "exit 0, one test OK; untrusted source renderer import marker absent",
+          "score": "pass for local trust-boundary behavior; F partial",
+          "elapsed_seconds": 0.2516,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 targeted unittest",
+          "exit_code": 0
+        },
+        {
+          "case": "P2 real prepared release",
+          "actual": "Owner-prepared release fixture and receipt pending",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        },
+        {
+          "case": "F3 actual timeout",
+          "actual": "No real 30-second timeout observation",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        },
+        {
+          "case": "S1–S3 native selection",
+          "actual": "No approved native model invocation or provider version observed",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        },
+        {
+          "case": "C1/C2 same-task baseline",
+          "actual": "No comparable actual model runs",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        }
+      ],
+      "native_model_invocation": "unobserved",
+      "provider_version": "unobserved",
+      "token_usage": "unobserved",
+      "no_skill_baseline": "unobserved",
+      "real_timeout": "unobserved",
+      "archive": {
+        "source_markdown_sha256": "sha256:533d43f22abe4e02cd8d8f35b7b1cb143a6fdcd91621779b05bb761f57602164",
+        "source_markdown_bytes": 4509
+      },
+      "source_revision": "git:180e117c1ccfa01c9d1c277ac1d8fd0ed6fa213e",
+      "reproduce": [
+        "python3 .agents/skills/skill-package-conformance/scripts/check-package.py --root <repository> --skill .agents/skills/skill-package-conformance/SKILL.md --mode maintenance",
+        "python3 .agents/skills/skill-package-conformance/scripts/check-package.py --root <repository> --skill .agents/skills/skill-package-conformance/SKILL.md --mode maintenance --prepared-root <distinct nonexistent root>"
+      ],
+      "superseded_by": "package-1.2.0",
+      "later_owner_finding": "Graph missed some local imports and prepared comparison omitted shared dependencies."
+    },
+    {
+      "id": "package-1.2.0",
+      "surface": "package",
+      "rubric_id": "package-1.2.0",
+      "dataset_id": "package-1.2.0",
+      "verdict": "incomplete",
+      "criterion_status": {
+        "S": "unobserved",
+        "P": "pass",
+        "F": "partial",
+        "C": "unobserved"
+      },
+      "method": "local checker plus targeted unittests",
+      "observations": [
+        {
+          "case": "P1 source-only",
+          "actual": "exit 2; graph/metadata PASS, prepared INCOMPLETE (no prepared root)",
+          "score": "pass for partial boundary",
+          "elapsed_seconds": 0.1754,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker",
+          "exit_code": 2
+        },
+        {
+          "case": "P2 actual release",
+          "actual": "exit 0; graph/metadata/prepared PASS, no findings; fixture revision 7c69f3be...",
+          "score": "pass for static release comparison",
+          "elapsed_seconds": 0.3304,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker",
+          "exit_code": 0
+        },
+        {
+          "case": "P3 actual derived",
+          "actual": "exit 0; graph/metadata/prepared PASS, no findings; same source revision",
+          "score": "pass for static derived comparison",
+          "elapsed_seconds": 0.2495,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker",
+          "exit_code": 0
+        },
+        {
+          "case": "F1 unsafe path",
+          "actual": "exit 1; graph FAIL on repository escape, fixture metadata also FAIL",
+          "score": "pass for graph boundary",
+          "elapsed_seconds": 0.1324,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker",
+          "exit_code": 1
+        },
+        {
+          "case": "F2 missing prepared root",
+          "actual": "exit 2; graph/metadata PASS, prepared INCOMPLETE",
+          "score": "pass for missing output",
+          "elapsed_seconds": 0.1696,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 checker",
+          "exit_code": 2
+        },
+        {
+          "case": "F4/F5/F6 renderer and graph regressions",
+          "actual": "exit 0; Ran 3 tests in 0.065s, OK",
+          "score": "pass for local trust/import/dependency cases",
+          "elapsed_seconds": 0.3308,
+          "rework_count": 0,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": 1,
+          "tool_call_detail": "1 top-level unittest, 3 methods",
+          "exit_code": 0
+        },
+        {
+          "case": "F3 actual timeout",
+          "actual": "No real 30-second timeout fixture",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        },
+        {
+          "case": "S1–S3 native selection",
+          "actual": "No approved native model invocation or provider version",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        },
+        {
+          "case": "C1/C2 same-task baseline",
+          "actual": "No paired model runs or comparable usage",
+          "score": "unobserved",
+          "elapsed_seconds": null,
+          "rework_count": null,
+          "usage_status": "unobserved",
+          "top_level_tool_calls": null,
+          "tool_call_detail": "0",
+          "exit_code": null
+        }
+      ],
+      "native_model_invocation": "unobserved",
+      "provider_version": "unobserved",
+      "token_usage": "unobserved",
+      "no_skill_baseline": "unobserved",
+      "real_timeout": "unobserved",
+      "archive": {
+        "source_markdown_sha256": "sha256:15bed9ab2b087f1fba541686b4a5bb0f874698f2b7256ade3d4a184f5439e205",
+        "source_markdown_bytes": 5827
+      },
+      "source_revision": "git:7c69f3be9ea3c147764cf92f4e531f1ca36d4597",
+      "preparation": {
+        "source_root_at_run": "/tmp/project-template-tsk7-final-simmt1tx/source",
+        "derived_root_at_run": "/tmp/project-template-tsk7-final-simmt1tx/derived",
+        "release_exit_code": 0,
+        "bootstrap_exit_code": 0,
+        "receipt": "/tmp/project-template-tsk7-final-simmt1tx/portability-receipt.json",
+        "receipt_owner": "package implementation owner",
+        "private_workspace_content_absent": true,
+        "workspace_directory_absent": false,
+        "workspace_directory_exception": "intentional _workspace/README.md scaffold",
+        "historical_release_root_provenance": "Exact temporary prepared root is retained in the package owner release-package-check.json from the isolated fixture. The archived original run-v1.2 Markdown retains the fixture identity and preparation command; no current output path is declared here.",
+        "release_replay_template": "bash scripts/setup/prepare-release-template.sh --output-dir <prepared-release-root>",
+        "release_replay_template_is_original_command": false,
+        "release_replay_template_scope": "A portable replay shape only. The exact historical command remains in the archived original and owner receipt."
+      },
+      "reproduce": [
+        "python3 <source>/.agents/skills/skill-package-conformance/scripts/check-package.py --root <source> --skill .agents/skills/skill-package-conformance/SKILL.md --mode release --prepared-root <release>",
+        "python3 <source>/.agents/skills/skill-package-conformance/scripts/check-package.py --root <source> --skill .agents/skills/skill-package-conformance/SKILL.md --mode derived --prepared-root <derived>",
+        "python3 -m unittest tests.template_contract.runtime.test_skill_package_conformance.SkillPackageGraphTests.test_caller_supplied_root_cannot_execute_its_renderer tests.template_contract.runtime.test_skill_package_conformance.SkillPackageGraphTests.test_missing_static_and_literal_imports_cannot_silently_pass tests.template_contract.runtime.test_skill_package_conformance.SkillPackageGraphTests.test_prepared_copy_preserves_shared_graph_dependencies"
+      ],
+      "owner_reported_green": {
+        "command": "python3 -m unittest tests.template_contract.runtime.test_skill_quality tests.template_contract.runtime.test_skill_package_conformance",
+        "exit_code": 0,
+        "test_count": 32,
+        "not_this_evaluators_call": true
+      }
+    },
+    {
+      "id": "handoff-1.0.0",
+      "surface": "handoff",
+      "rubric_id": "handoff-1.0.0",
+      "dataset_id": "handoff-1.0.0",
+      "verdict": "incomplete",
+      "criterion_status": {
+        "S": "unobserved",
+        "H": "pass_local_fixture_scope",
+        "F": "partial",
+        "C": "unobserved"
+      },
+      "method": "eight selected local unittests",
+      "observations": [
+        {
+          "case": "H1 positive create/accept and explicit partial result",
+          "score": "pass for fixture behavior",
+          "limit": "Does not attest a real receiving human's current authorization."
+        },
+        {
+          "case": "H2/F1/F2/F3 stale, unsafe, aliases, malformed input, race and future approval",
+          "score": "pass for listed fixture behaviors",
+          "limit": "A local assignment list cannot discover remote writers."
+        },
+        {
+          "case": "F4 actual timeout",
+          "score": "unobserved",
+          "limit": "No real 30-second timeout case."
+        },
+        {
+          "case": "S1–S3 selection",
+          "score": "unobserved",
+          "limit": "No native model selection run or provider version."
+        },
+        {
+          "case": "C1/C2 same-task baseline",
+          "score": "unobserved",
+          "limit": "No paired model calls or comparable tool/time/rework/usage data."
+        }
+      ],
+      "native_model_invocation": "unobserved",
+      "provider_version": "unobserved",
+      "token_usage": "unobserved",
+      "no_skill_baseline": "unobserved",
+      "real_timeout": "unobserved",
+      "archive": {
+        "source_markdown_sha256": "sha256:4fa734ab177328d52fa784927878a323dbfa583a918afb8e48a4c63c2d7491f4",
+        "source_markdown_bytes": 3163
+      },
+      "source_revision": "git:180e117c1ccfa01c9d1c277ac1d8fd0ed6fa213e",
+      "reproduce": [
+        "python3 -m unittest tests.template_contract.runtime.test_handoff.HandoffTests.test_create_accept_and_partial_result tests.template_contract.runtime.test_handoff.HandoffTests.test_stale_path_and_task_are_rejected tests.template_contract.runtime.test_handoff.HandoffTests.test_new_head_and_unsafe_path_are_rejected tests.template_contract.runtime.test_handoff.HandoffTests.test_local_writer_alias_conflicts_with_the_same_file tests.template_contract.runtime.test_handoff.HandoffTests.test_local_writer_symlink_alias_conflicts_with_the_same_file tests.template_contract.runtime.test_handoff.HandoffTests.test_unhashable_path_input_fails_closed_without_traceback tests.template_contract.runtime.test_handoff.HandoffTests.test_output_swap_does_not_overwrite_existing_file tests.template_contract.runtime.test_handoff.HandoffTests.test_future_approval_date_cannot_create_a_packet"
+      ],
+      "local_test_result": {
+        "exit_code": 0,
+        "test_count": 8,
+        "elapsed_seconds": 2.6707,
+        "nested_checker_calls": "unobserved",
+        "test_source_sha256": "sha256:83b68ea32a696474abeb918a404741518396cfe636f108ee8071912bb0891058"
+      },
+      "qa_reported_green": {
+        "exit_code": 0,
+        "test_count": 25,
+        "not_this_evaluators_call": true
+      }
+    }
+  ],
+  "serialization_transition": {
+    "date": "2026-09-29",
+    "timing": "after the historical local runs",
+    "reason": "The full-suite document-registration and frontmatter checks rejected unregistered Markdown evaluation files.",
+    "source_of_freeze": "Archived original Markdown rubric/dataset bytes and hashes; JSON preserves their criteria, thresholds, cases and observations without retrospective rescoring.",
+    "original_archive_ignored": true,
+    "typed_digest_encoding": "sha256: and git: are type notation only; each hexadecimal payload is unchanged. Strip the prefix to recover the original value.",
+    "portability_normalization": "After typed-hash serialization, two historical release preparation fields were normalized for derived portability: an absolute temporary prepared root became a provenance descriptor for the owner release-package-check.json, and the original concrete output command became a labeled replay template. The exact historical root remains in that local checker receipt; the exact original command remains in archived Markdown. Outcome, exit codes, source revision, archive hash, rubric and case data are unchanged. Earlier strip-prefix round-trip covers only the prior typed-hash step."
+  }
+}

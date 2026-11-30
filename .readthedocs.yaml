@@ -1,0 +1,23 @@
+# Read the Docs configuration file
+# See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
+
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.12"
+  jobs:
+    post_install:
+      - python -m pip install mkdocs-material
+    build:
+      html:
+        - bash scripts/ws.sh docs build
+        - >-
+          python -c 'import os, shutil, yaml; from pathlib import Path;
+          config = yaml.safe_load(Path("mkdocs.yml").read_text());
+          shutil.copytree(config.get("site_dir", "site"),
+          os.path.join(os.environ["READTHEDOCS_OUTPUT"], "html"), dirs_exist_ok=True)'
+
+mkdocs:
+  configuration: mkdocs.yml

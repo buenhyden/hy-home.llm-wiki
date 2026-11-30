@@ -1,0 +1,4643 @@
+{
+  "schema_version": "3.0.0",
+  "policy_authority": ".agents/governance/documentation-protocol.md",
+  "human_contract": "docs/99.templates/README.md",
+  "family_contracts": {
+    "archive": "docs/99.templates/README.md",
+    "common": "docs/99.templates/README.md",
+    "governance": "docs/99.templates/README.md",
+    "operation": "docs/99.templates/README.md",
+    "reference": "docs/99.templates/README.md",
+    "sdlc": "docs/99.templates/README.md"
+  },
+  "canonical_key_order": [
+    "name",
+    "description",
+    "title",
+    "version",
+    "type",
+    "status",
+    "owner",
+    "updated",
+    "layer",
+    "artifact_id",
+    "spec_id",
+    "component",
+    "initial_authorization",
+    "cancellation_reason",
+    "cancellation_approval",
+    "acceptance_disposition",
+    "resolved_at",
+    "resolution_evidence",
+    "decision",
+    "rationale",
+    "supersedes",
+    "superseded_by"
+  ],
+  "forbidden_keys": {
+    "profile_id": "Redundant authored classifier; use type.",
+    "artifact_type": "Redundant authored classifier; use type.",
+    "document_type": "Redundant authored classifier; use type.",
+    "category": "unsupported duplicate identity key",
+    "doc_type": "unsupported duplicate identity key",
+    "domain": "unsupported duplicate identity key",
+    "free-form type": "forbidden unregistered identity value",
+    "kind": "unsupported duplicate identity key",
+    "links": "forbidden body-routing metadata key",
+    "methodology": "forbidden policy-duplication metadata key",
+    "profile": "retired classifier key merged into type"
+  },
+  "template_defaults": {
+    "version": "0.1.0",
+    "owner": "{{OWNER}}",
+    "updated": "{{UPDATED_DATE}}"
+  },
+  "types": [
+    "archive",
+    "common",
+    "governance",
+    "operation",
+    "reference",
+    "sdlc"
+  ],
+  "profiles": [
+    {
+      "id": "common:readme-root",
+      "type": "common",
+      "profile": "readme-root",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "layer"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Structure",
+        "Working Agreement",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-root.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{REPOSITORY_NAME}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "common:readme-docs-hub",
+      "type": "common",
+      "profile": "readme-docs-hub",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "layer"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Structure",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-docs-hub.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{DOCUMENTATION_HUB_TITLE}}",
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "common:readme-template-stage",
+      "type": "common",
+      "profile": "readme-template-stage",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/99.templates/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Stage Flow",
+        "Registry-Owned Contracts",
+        "Family Responsibilities",
+        "Validation and Failure Behavior",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-docs-stage.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{LAYER}}",
+          "{{OWNER}}",
+          "{{STAGE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "common:readme-template-package",
+      "type": "common",
+      "profile": "readme-template-package",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/99.templates/templates/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-package.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{LAYER}}",
+          "{{OWNER}}",
+          "{{PACKAGE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:readme-docs-stage",
+      "type": "governance",
+      "profile": "readme-docs-stage",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Stage Flow",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-docs-stage.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{LAYER}}",
+          "{{OWNER}}",
+          "{{STAGE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:readme-runtime-governance",
+      "type": "governance",
+      "profile": "readme-runtime-governance",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/governance/README.md",
+        ".agents/knowledge/README.md",
+        ".agents/prompts/README.md",
+        ".agents/roles/README.md",
+        ".agents/skills/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "layer"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Authority Boundary",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-runtime-governance.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{RUNTIME_AREA_NAME}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:readme-repository-surface",
+      "type": "governance",
+      "profile": "readme-repository-surface",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".claude/README.md",
+        ".codex/README.md",
+        "_workspace/README.md",
+        ".agents/evaluations/README.md",
+        "tests/application/README.md",
+        "tests/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "layer"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Authority Boundary",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-repository-surface.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{REPOSITORY_SURFACE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:readme-scripts-surface",
+      "type": "governance",
+      "profile": "readme-scripts-surface",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "scripts/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "layer"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Authority Boundary",
+        "Script Inventory",
+        "Direct Commands",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [
+        "Active Workspace Commands",
+        "Remediation Workflow",
+        "Usage"
+      ],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-repository-surface.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{REPOSITORY_SURFACE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:readme-github-surface",
+      "type": "governance",
+      "profile": "readme-github-surface",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".github/repository-surface.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "layer"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Authority Boundary",
+        "Workflow Inventory",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [
+        "Governance Rules",
+        "Evidence Boundary",
+        "GitHub Governance Change Boundary"
+      ],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-repository-surface.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{REPOSITORY_SURFACE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:rule",
+      "type": "governance",
+      "profile": "rule",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/governance/bootstrap.md",
+        ".agents/governance/budget-and-context.md",
+        ".agents/governance/ci-cd-workflow.md",
+        ".agents/governance/design-system.md",
+        ".agents/governance/documentation-protocol.md",
+        ".agents/governance/environment-readiness.md",
+        ".agents/governance/formatting-and-linting.md",
+        ".agents/governance/git-workflow.md",
+        ".agents/governance/github-repository-governance.md",
+        ".agents/governance/harness-library.md",
+        ".agents/governance/memory-and-context.md",
+        ".agents/governance/model-policy.md",
+        ".agents/governance/project-initialization-intake.md",
+        ".agents/governance/quality-standards.md",
+        ".agents/governance/role-activation.md",
+        ".agents/governance/standards.md",
+        ".agents/governance/template-document-lifecycle.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Scope",
+        "Rules",
+        "Exceptions",
+        "Verification",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/governance/rule.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{RULE_TITLE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:contract",
+      "type": "governance",
+      "profile": "contract",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/governance/sdlc.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Authority Boundary",
+        "Contract",
+        "Failure Behavior",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/governance/contract.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{CONTRACT_TITLE}}",
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:provider",
+      "type": "governance",
+      "profile": "provider",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/governance/provider-support.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Runtime Surface",
+        "Provider Mapping",
+        "Gaps and Fallbacks",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/governance/provider.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{PROVIDER_TITLE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:role",
+      "type": "governance",
+      "profile": "role",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/roles/agent-evaluator.md",
+        ".agents/roles/backend-engineer.md",
+        ".agents/roles/code-reviewer.md",
+        ".agents/roles/docs-governance.md",
+        ".agents/roles/frontend-engineer.md",
+        ".agents/roles/git-commit.md",
+        ".agents/roles/governance-architect.md",
+        ".agents/roles/infra-devops.md",
+        ".agents/roles/ops-manager.md",
+        ".agents/roles/platform-engineer.md",
+        ".agents/roles/product-manager.md",
+        ".agents/roles/qa-inspector.md",
+        ".agents/roles/researcher.md",
+        ".agents/roles/risk-manager.md",
+        ".agents/roles/security-engineer.md",
+        ".agents/roles/sre-ops.md",
+        ".agents/roles/system-architect.md",
+        ".agents/roles/technical-writer.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Mission",
+        "Inputs",
+        "Outputs",
+        "Allowed Changes",
+        "Prohibited Changes",
+        "Hard Stops",
+        "Handoffs"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/governance/role.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{ROLE_TITLE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:control",
+      "type": "governance",
+      "profile": "control",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/governance/approval-boundaries.md",
+        ".agents/governance/data-handling.md",
+        ".agents/governance/postflight.md",
+        ".agents/governance/preflight.md",
+        ".agents/governance/role-routing.md",
+        ".agents/governance/sdlc-gates.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Control",
+        "Enforcement",
+        "Evidence",
+        "Exceptions",
+        "Verification",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/governance/control.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{CONTROL_TITLE}}",
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:skill",
+      "type": "governance",
+      "profile": "skill",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/skills/*/SKILL.md"
+      ],
+      "required_keys": [
+        "name",
+        "description",
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Preconditions",
+        "Procedure",
+        "Verification",
+        "Failure Behavior",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/governance/skill.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{SKILL_TITLE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}",
+          "{{SKILL_NAME}}",
+          "{{SKILL_DESCRIPTION}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place",
+      "frontmatter": {
+        "mode": "agent-skill"
+      }
+    },
+    {
+      "id": "governance:skill-reference",
+      "type": "governance",
+      "profile": "skill-reference",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/skills/*/references/*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Reference",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/governance/skill-reference.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:claude-agent",
+      "type": "governance",
+      "profile": "claude-agent",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "native",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".claude/agents/*.md"
+      ],
+      "required_keys": [],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "title",
+        "version",
+        "owner",
+        "layer",
+        "status",
+        "updated",
+        "type"
+      ],
+      "scalar_formats": {},
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/runtime/claude-agent.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "__CLAUDE_MODEL_ALIAS__",
+          "__CLAUDE_OPTIONAL_LINES__",
+          "__ROLE_ID__",
+          "__ROLE_SUMMARY__"
+        ],
+        "reject_authoring_comments": true
+      },
+      "frontmatter": {
+        "mode": "absent"
+      },
+      "exception_class": "native-format",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:codex-agent",
+      "type": "governance",
+      "profile": "codex-agent",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "native",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".codex/agents/*.toml"
+      ],
+      "required_keys": [],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "title",
+        "version",
+        "owner",
+        "layer",
+        "status",
+        "updated",
+        "type"
+      ],
+      "scalar_formats": {},
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/runtime/codex-agent.template.toml",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "__CODEX_MODEL_DEFAULT__",
+          "__CODEX_SANDBOX_LINE__",
+          "__REASONING_EFFORT__",
+          "__ROLE_ID__",
+          "__ROLE_SUMMARY__"
+        ],
+        "reject_authoring_comments": true
+      },
+      "frontmatter": {
+        "mode": "absent"
+      },
+      "exception_class": "native-format",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "sdlc:requirement",
+      "type": "sdlc",
+      "profile": "requirement",
+      "layer": "requirements",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "package",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {
+          "artifact_id": "REQ"
+        }
+      },
+      "targets": [
+        "docs/01.requirements/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/superseded/01.requirements/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/retired/01.requirements/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "approved",
+        "superseded",
+        "retired"
+      ],
+      "current_allowed_statuses": ["approved"],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "approved"
+        ],
+        "approved": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Problem and Goals",
+        "Stakeholders / Personas / Use Cases",
+        "Scope and Non-goals",
+        "Functional Requirements",
+        "Non-functional Requirements",
+        "Interface Requirements",
+        "Constraints and Assumptions",
+        "Acceptance Criteria",
+        "Traceability",
+        "Related Documents"
+      ],
+      "optional_sections": [
+        "Success Metrics",
+        "Risks"
+      ],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/requirements/requirement-package.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ACTION}}",
+          "{{APPROVED_TARGET}}",
+          "{{ARTIFACT_ID}}",
+          "{{CONSUMER}}",
+          "{{CURRENT_ARCHITECTURE_OR_SPEC_OWNER}}",
+          "{{INSTRUMENT_OR_REVIEW}}",
+          "{{INTERFACE_REQUIREMENT}}",
+          "{{NON_GOAL}}",
+          "{{OBSERVABLE_PRODUCT_BEHAVIOR}}",
+          "{{OBSERVABLE_RESULT}}",
+          "{{OWNER}}",
+          "{{PRECONDITION}}",
+          "{{PROBLEM_EVIDENCE}}",
+          "{{QUALITY_CONSTRAINT}}",
+          "{{REQUIREMENT_PACKAGE_TITLE}}",
+          "{{SCOPE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "sdlc:requirement",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "sdlc:readme-docs-stage",
+      "type": "sdlc",
+      "profile": "readme-docs-stage",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/01.requirements/README.md",
+        "docs/02.architecture/README.md",
+        "docs/03.specs/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Stage Flow",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-docs-stage.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{LAYER}}",
+          "{{OWNER}}",
+          "{{STAGE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "sdlc:architecture-description",
+      "type": "sdlc",
+      "profile": "architecture-description",
+      "layer": "architecture",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {
+          "artifact_id": "AD"
+        }
+      },
+      "targets": [
+        "docs/02.architecture/descriptions/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/superseded/02.architecture/descriptions/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/retired/02.architecture/descriptions/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "active",
+        "superseded",
+        "retired"
+      ],
+      "current_allowed_statuses": ["active"],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "active"
+        ],
+        "active": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Goals and Quality Requirements",
+        "Context and Scope",
+        "Solution Strategy",
+        "Building Block View",
+        "Quality Scenarios",
+        "Requirement Disposition",
+        "Related Documents"
+      ],
+      "optional_sections": [
+        "Constraints",
+        "Runtime View",
+        "Deployment View",
+        "Cross-cutting Concepts",
+        "Related Decisions",
+        "Risks and Technical Debt",
+        "Glossary"
+      ],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/architecture/description.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARCHITECTURE_DESCRIPTION_TITLE}}",
+          "{{ARTIFACT_ID}}",
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "sdlc:architecture-description",
+        "bidirectional": true
+      },
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "sdlc:architecture-decision",
+      "type": "sdlc",
+      "profile": "architecture-decision",
+      "layer": "architecture",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {
+          "artifact_id": "ADR"
+        }
+      },
+      "targets": [
+        "docs/02.architecture/decisions/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/superseded/02.architecture/decisions/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/retired/02.architecture/decisions/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "initial_authorization",
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "initial_authorization": "stable-task-id",
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "proposed",
+        "accepted",
+        "rejected",
+        "superseded",
+        "retired"
+      ],
+      "authorized_initial_statuses": ["accepted"],
+      "current_allowed_statuses": ["accepted"],
+      "transitions": {
+        "proposed": [
+          "accepted",
+          "rejected"
+        ],
+        "accepted": [
+          "superseded",
+          "retired"
+        ],
+        "rejected": [],
+        "superseded": [],
+        "retired": []
+      },
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "sdlc:architecture-decision",
+        "bidirectional": true
+      },
+      "required_sections": [
+        "Context",
+        "Decision",
+        "Consequences",
+        "Related Documents"
+      ],
+      "optional_sections": [
+        "Decision Drivers",
+        "Options Considered",
+        "Rationale",
+        "Confirmation",
+        "Supersession"
+      ],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/architecture/decision.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARCHITECTURE_DECISION_TITLE}}",
+          "{{ARTIFACT_ID}}",
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "sdlc:spec",
+      "type": "sdlc",
+      "profile": "spec",
+      "layer": "specs",
+      "lifecycle_class": "execution",
+      "stable_identity": {
+        "kind": "package",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {
+          "artifact_id": "SPEC"
+        }
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/spec.md",
+        "docs/98.archive/completed/[0-9][0-9][0-9][0-9]-*/spec.md",
+        "docs/98.archive/retired/[0-9][0-9][0-9][0-9]-*/spec.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "initial_authorization",
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "initial_authorization": "stable-task-id",
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "approved",
+        "in-progress",
+        "blocked",
+        "completed",
+        "cancelled",
+        "superseded"
+      ],
+      "authorized_initial_statuses": ["in-progress", "completed"],
+      "current_allowed_statuses": ["approved", "in-progress"],
+      "transitions": {
+        "draft": [
+          "in-review",
+          "cancelled"
+        ],
+        "in-review": [
+          "approved",
+          "cancelled",
+          "superseded"
+        ],
+        "approved": [
+          "in-progress",
+          "cancelled",
+          "superseded"
+        ],
+        "in-progress": [
+          "blocked",
+          "completed",
+          "cancelled",
+          "superseded"
+        ],
+        "blocked": ["in-progress", "cancelled"],
+        "completed": [],
+        "cancelled": [],
+        "superseded": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Scope",
+        "Contracts",
+        "Technical Approach",
+        "Acceptance Contract",
+        "Data and Interfaces",
+        "Failure Modes",
+        "Acceptance Criteria",
+        "Verification",
+        "Traceability",
+        "Related Documents"
+      ],
+      "optional_sections": ["Document Impact"],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/spec.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ACCEPTANCE_ID}}",
+          "{{ARCHITECTURE_ID}}",
+          "{{ARTIFACT_ID}}",
+          "{{DETECTION_SIGNAL}}",
+          "{{FAILURE_MODE}}",
+          "{{NAMED_COMMAND_OR_REVIEW}}",
+          "{{OBSERVABLE_RESULT}}",
+          "{{OWNER}}",
+          "{{REQUIREMENT_ID}}",
+          "{{SAFE_RESPONSE}}",
+          "{{SPEC_PACKAGE_TITLE}}",
+          "{{TEST_LOCATION_OR_EVIDENCE_PATH}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}",
+          "{{VERIFICATION_ID}}",
+          "{{VERIFICATION_METHOD}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "sdlc:spec",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "sdlc:plan",
+      "type": "sdlc",
+      "profile": "plan",
+      "layer": "specs",
+      "lifecycle_class": "execution",
+      "stable_identity": {
+        "kind": "component",
+        "keys": [
+          "artifact_id",
+          "spec_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {
+          "spec_id": "SPEC"
+        },
+        "identity_forms": {
+          "artifact_id": "{spec_id}-PLAN-0001"
+        }
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/plan.md",
+        "docs/98.archive/completed/[0-9][0-9][0-9][0-9]-*/plan.md",
+        "docs/98.archive/retired/[0-9][0-9][0-9][0-9]-*/plan.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id",
+        "spec_id"
+      ],
+      "optional_keys": ["initial_authorization"],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "initial_authorization": "stable-task-id",
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "ready",
+        "in-progress",
+        "blocked",
+        "completed",
+        "cancelled"
+      ],
+      "authorized_initial_statuses": ["in-progress", "completed"],
+      "transitions": {
+        "draft": [
+          "ready",
+          "cancelled"
+        ],
+        "ready": [
+          "in-progress",
+          "cancelled"
+        ],
+        "in-progress": [
+          "blocked",
+          "completed",
+          "cancelled"
+        ],
+        "blocked": ["in-progress", "cancelled"],
+        "completed": [],
+        "cancelled": []
+      },
+      "required_sections": [
+        "Global Constraints",
+        "Purpose",
+        "Scope",
+        "Dependencies",
+        "Work Units",
+        "Verification",
+        "Risks and Rollback",
+        "Review and Handoff",
+        "Promotion",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/plan.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ACCEPTANCE_EVIDENCE}}",
+          "{{ARTIFACT_ID}}",
+          "{{CURRENT_AUTHORITY_PATH}}",
+          "{{DEPENDENCY}}",
+          "{{DURABLE_CONTRACT}}",
+          "{{MITIGATION}}",
+          "{{OWNER}}",
+          "{{PLACE_INSIDE_THAT_DOCUMENT}}",
+          "{{REQUIRED_STATE}}",
+          "{{RISK}}",
+          "{{SPEC_ID}}",
+          "{{SPEC_PACKAGE_PLAN_TITLE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}",
+          "{{WORK_UNIT}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "sdlc:task",
+      "type": "sdlc",
+      "profile": "task",
+      "layer": "specs",
+      "lifecycle_class": "execution",
+      "stable_identity": {
+        "kind": "component",
+        "keys": [
+          "artifact_id",
+          "spec_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {
+          "spec_id": "SPEC"
+        },
+        "identity_forms": {
+          "artifact_id": "{spec_id}-TSK-{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/tasks/tsk-[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/completed/[0-9][0-9][0-9][0-9]-*/tasks/tsk-[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/retired/[0-9][0-9][0-9][0-9]-*/tasks/tsk-[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id",
+        "spec_id"
+      ],
+      "optional_keys": ["initial_authorization", "cancellation_reason", "cancellation_approval", "acceptance_disposition"],
+      "required_keys_by_status": {"cancelled": ["cancellation_reason", "cancellation_approval", "acceptance_disposition"]},
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "initial_authorization": "stable-task-id",
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "ready",
+        "in-progress",
+        "blocked",
+        "completed",
+        "cancelled"
+      ],
+      "authorized_initial_statuses": ["in-progress", "completed"],
+      "transitions": {
+        "draft": [
+          "ready",
+          "cancelled"
+        ],
+        "ready": [
+          "in-progress",
+          "cancelled"
+        ],
+        "in-progress": [
+          "blocked",
+          "completed",
+          "cancelled"
+        ],
+        "blocked": [
+          "ready",
+          "in-progress",
+          "cancelled"
+        ],
+        "completed": [],
+        "cancelled": []
+      },
+      "required_sections": [
+        "Objective",
+        "Authorization and Inputs",
+        "Changes",
+        "Acceptance Criteria",
+        "Verification Evidence",
+        "Review and Completion",
+        "Related Documents"
+      ],
+      "optional_sections": ["Archive Decisions", "Archive Authorization", "Lifecycle Authorizations"],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/task.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ACCEPTANCE_CONDITION}}",
+          "{{ARTIFACT_ID}}",
+          "{{CHANGE}}",
+          "{{CHANGE_KIND}}",
+          "{{EVIDENCE}}",
+          "{{EXECUTABLE_TASK_TITLE}}",
+          "{{INPUT}}",
+          "{{OWNER}}",
+          "{{SPEC_ID}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "sdlc:openapi",
+      "type": "sdlc",
+      "profile": "openapi",
+      "lifecycle_class": "execution",
+      "stable_identity": {
+        "kind": "native",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/contracts/openapi.yaml",
+        "docs/98.archive/completed/[0-9][0-9][0-9][0-9]-*/contracts/openapi.yaml",
+        "docs/98.archive/retired/[0-9][0-9][0-9][0-9]-*/contracts/openapi.yaml"
+      ],
+      "required_keys": [],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "title",
+        "version",
+        "owner",
+        "layer",
+        "status",
+        "updated",
+        "type"
+      ],
+      "scalar_formats": {},
+      "allowed_statuses": [
+        "draft",
+        "approved",
+        "active",
+        "completed",
+        "cancelled"
+      ],
+      "transitions": {
+        "draft": [
+          "approved",
+          "cancelled"
+        ],
+        "approved": [
+          "active",
+          "cancelled"
+        ],
+        "active": [
+          "completed",
+          "cancelled"
+        ],
+        "completed": [],
+        "cancelled": []
+      },
+      "required_sections": [],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/contracts/openapi.template.yaml",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "__API_DESCRIPTION__",
+          "__API_TITLE__",
+          "__API_VERSION__",
+          "__OPERATION_ID__",
+          "__OPERATION_SUMMARY__",
+          "__RESOURCE_PATH__",
+          "__RESOURCE_TAG__",
+          "__RESPONSE_SCHEMA__",
+          "__SERVER_URL__"
+        ],
+        "reject_authoring_comments": true
+      },
+      "frontmatter": {
+        "mode": "absent"
+      },
+      "exception_class": "native-format",
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "sdlc:graphql-schema",
+      "type": "sdlc",
+      "profile": "graphql-schema",
+      "lifecycle_class": "execution",
+      "stable_identity": {
+        "kind": "native",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/contracts/schema.graphql",
+        "docs/98.archive/completed/[0-9][0-9][0-9][0-9]-*/contracts/schema.graphql",
+        "docs/98.archive/retired/[0-9][0-9][0-9][0-9]-*/contracts/schema.graphql"
+      ],
+      "required_keys": [],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "title",
+        "version",
+        "owner",
+        "layer",
+        "status",
+        "updated",
+        "type"
+      ],
+      "scalar_formats": {},
+      "allowed_statuses": [
+        "draft",
+        "approved",
+        "active",
+        "completed",
+        "cancelled"
+      ],
+      "transitions": {
+        "draft": [
+          "approved",
+          "cancelled"
+        ],
+        "approved": [
+          "active",
+          "cancelled"
+        ],
+        "active": [
+          "completed",
+          "cancelled"
+        ],
+        "completed": [],
+        "cancelled": []
+      },
+      "required_sections": [],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/contracts/schema.template.graphql",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "__QUERY_FIELD__",
+          "__QUERY_TYPE__",
+          "__RESOURCE_TYPE__"
+        ],
+        "reject_authoring_comments": true
+      },
+      "frontmatter": {
+        "mode": "absent"
+      },
+      "exception_class": "native-format",
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "sdlc:proto-service",
+      "type": "sdlc",
+      "profile": "proto-service",
+      "lifecycle_class": "execution",
+      "stable_identity": {
+        "kind": "native",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/contracts/service.proto",
+        "docs/98.archive/completed/[0-9][0-9][0-9][0-9]-*/contracts/service.proto",
+        "docs/98.archive/retired/[0-9][0-9][0-9][0-9]-*/contracts/service.proto"
+      ],
+      "required_keys": [],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "title",
+        "version",
+        "owner",
+        "layer",
+        "status",
+        "updated",
+        "type"
+      ],
+      "scalar_formats": {},
+      "allowed_statuses": [
+        "draft",
+        "approved",
+        "active",
+        "completed",
+        "cancelled"
+      ],
+      "transitions": {
+        "draft": [
+          "approved",
+          "cancelled"
+        ],
+        "approved": [
+          "active",
+          "cancelled"
+        ],
+        "active": [
+          "completed",
+          "cancelled"
+        ],
+        "completed": [],
+        "cancelled": []
+      },
+      "required_sections": [],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/contracts/service.template.proto",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "__METHOD_NAME__",
+          "__PACKAGE_NAME__",
+          "__REQUEST_MESSAGE__",
+          "__RESPONSE_MESSAGE__",
+          "__SERVICE_NAME__"
+        ],
+        "reject_authoring_comments": true
+      },
+      "frontmatter": {
+        "mode": "absent"
+      },
+      "exception_class": "native-format",
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "operation:readme-docs-stage",
+      "type": "operation",
+      "profile": "readme-docs-stage",
+      "layer": "operations",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/05.operations/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Stage Flow",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-docs-stage.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{LAYER}}",
+          "{{OWNER}}",
+          "{{STAGE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "operation:readme-package",
+      "type": "operation",
+      "profile": "readme-package",
+      "layer": "operations",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/05.operations/incidents/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-package.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{LAYER}}",
+          "{{OWNER}}",
+          "{{PACKAGE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "operation:guide",
+      "type": "operation",
+      "profile": "guide",
+      "layer": "operations",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {
+          "artifact_id": "GDE"
+        }
+      },
+      "targets": [
+        "docs/05.operations/guides/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/superseded/05.operations/guides/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/retired/05.operations/guides/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "active",
+        "superseded",
+        "retired"
+      ],
+      "current_allowed_statuses": ["active"],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "active"
+        ],
+        "active": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Reader Intent",
+        "Audience and Prerequisites",
+        "Procedure",
+        "Verification",
+        "Troubleshooting",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/operations/guide.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{AUDIENCE}}",
+          "{{EXPECTED_RESULT}}",
+          "{{GUIDE_TITLE}}",
+          "{{OWNER}}",
+          "{{PREREQUISITE}}",
+          "{{PROCEDURE_STEP}}",
+          "{{SYMPTOM}}",
+          "{{TITLE}}",
+          "{{TROUBLESHOOTING_ACTION}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "operation:guide",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "operation:policy",
+      "type": "operation",
+      "profile": "policy",
+      "layer": "operations",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {
+          "artifact_id": "POL"
+        }
+      },
+      "targets": [
+        "docs/05.operations/policies/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/superseded/05.operations/policies/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/retired/05.operations/policies/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "active",
+        "superseded",
+        "retired"
+      ],
+      "current_allowed_statuses": ["active"],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "active"
+        ],
+        "active": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Scope",
+        "Policy Rules",
+        "Controls and Exceptions",
+        "Compliance and Verification",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/operations/policy.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{APPROVAL_PATH}}",
+          "{{ARTIFACT_ID}}",
+          "{{CONTROL}}",
+          "{{EVIDENCE}}",
+          "{{EXCEPTION}}",
+          "{{OWNER}}",
+          "{{POLICY_TITLE}}",
+          "{{RULE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "operation:policy",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "operation:runbook",
+      "type": "operation",
+      "profile": "runbook",
+      "layer": "operations",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {
+          "artifact_id": "RUN"
+        }
+      },
+      "targets": [
+        "docs/05.operations/runbooks/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/superseded/05.operations/runbooks/[0-9][0-9][0-9][0-9]-*.md",
+        "docs/98.archive/retired/05.operations/runbooks/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "active",
+        "superseded",
+        "retired"
+      ],
+      "current_allowed_statuses": ["active"],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "active"
+        ],
+        "active": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Preconditions",
+        "Procedure",
+        "Verification",
+        "Rollback and Recovery",
+        "Escalation",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/operations/runbook.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{ESCALATION_CONDITION}}",
+          "{{ESCALATION_TARGET}}",
+          "{{EXPECTED_RESULT}}",
+          "{{OWNER}}",
+          "{{PRECONDITION}}",
+          "{{PROCEDURE_STEP}}",
+          "{{RECOVERY_STEP}}",
+          "{{RUNBOOK_TITLE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "operation:runbook",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "operation:incident",
+      "type": "operation",
+      "profile": "incident",
+      "layer": "operations",
+      "lifecycle_class": "execution",
+      "stable_identity": {
+        "kind": "package",
+        "keys": [
+          "artifact_id",
+          "component"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "inc-{year_directory}-{directory_number}"
+        }
+      },
+      "targets": [
+        "docs/05.operations/incidents/[0-9][0-9][0-9][0-9]/inc-[0-9][0-9][0-9][0-9]-*/incident.md",
+        "docs/98.archive/resolved/05.operations/incidents/[0-9][0-9][0-9][0-9]/inc-[0-9][0-9][0-9][0-9]-*/incident.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id",
+        "component"
+      ],
+      "optional_keys": ["resolved_at", "resolution_evidence"],
+      "required_keys_by_status": {"resolved": ["resolved_at", "resolution_evidence"]},
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver",
+        "resolved_at": "iso8601-offset-datetime"
+      },
+      "allowed_statuses": [
+        "open",
+        "investigating",
+        "mitigated",
+        "resolved"
+      ],
+      "transitions": {
+        "open": [
+          "investigating"
+        ],
+        "investigating": [
+          "mitigated"
+        ],
+        "mitigated": [
+          "resolved"
+        ],
+        "resolved": []
+      },
+      "required_sections": [
+        "Incident Summary",
+        "Impact",
+        "Timeline",
+        "Command and Roles",
+        "Response and Recovery",
+        "Evidence",
+        "Follow-up",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/operations/incident.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CONFIRMED_FACT}}",
+          "{{CURRENT_STATE}}",
+          "{{IMPACT}}",
+          "{{INCIDENT_RECORD_TITLE}}",
+          "{{OWNER}}",
+          "{{RESPONSE_ACTION}}",
+          "{{TIMESTAMP}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "operation:postmortem",
+      "type": "operation",
+      "profile": "postmortem",
+      "layer": "operations",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "package",
+        "keys": [
+          "artifact_id",
+          "component"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "inc-{year_directory}-{directory_number}-PM"
+        }
+      },
+      "targets": [
+        "docs/05.operations/incidents/[0-9][0-9][0-9][0-9]/inc-[0-9][0-9][0-9][0-9]-*/postmortem.md",
+        "docs/98.archive/resolved/05.operations/incidents/[0-9][0-9][0-9][0-9]/inc-[0-9][0-9][0-9][0-9]-*/postmortem.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id",
+        "component"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "published"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "published"
+        ],
+        "published": []
+      },
+      "required_sections": [
+        "Postmortem Summary",
+        "Root Cause and Contributing Factors",
+        "Learning and Corrective Actions",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/operations/postmortem.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CORRECTIVE_ACTION}}",
+          "{{DUE_DATE}}",
+          "{{OWNER}}",
+          "{{POSTMORTEM_TITLE}}",
+          "{{TITLE}}",
+          "{{TRACKING_ID}}",
+          "{{UPDATED_DATE}}",
+          "{{VERIFICATION}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "reference:readme-docs-stage",
+      "type": "reference",
+      "profile": "readme-docs-stage",
+      "layer": "references",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/90.references/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Stage Flow",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-docs-stage.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{LAYER}}",
+          "{{OWNER}}",
+          "{{STAGE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "git-history-only"
+    },
+    {
+      "id": "reference:audit-pack",
+      "type": "reference",
+      "profile": "audit-pack",
+      "layer": "references",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "package",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {
+          "artifact_id": "AUD"
+        }
+      },
+      "targets": [
+        "docs/90.references/audits/[0-9][0-9][0-9][0-9]-*/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "published",
+        "superseded",
+        "retired"
+      ],
+      "current_allowed_statuses": ["published"],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "published"
+        ],
+        "published": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/references/audit-pack.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{AUDIT_PACK_TITLE}}",
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "reference:audit-pack",
+        "bidirectional": true
+      },
+      "retention_mode": "git-history-only"
+    },
+    {
+      "id": "reference:research-pack",
+      "type": "reference",
+      "profile": "research-pack",
+      "layer": "references",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "package",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {
+          "artifact_id": "RES"
+        }
+      },
+      "targets": [
+        "docs/90.references/research/[0-9][0-9][0-9][0-9]-*/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "published",
+        "superseded",
+        "retired"
+      ],
+      "current_allowed_statuses": ["published"],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "published"
+        ],
+        "published": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/references/research-pack.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{OWNER}}",
+          "{{RESEARCH_PACK_TITLE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "reference:research-pack",
+        "bidirectional": true
+      },
+      "retention_mode": "git-history-only"
+    },
+    {
+      "id": "reference:data-pack",
+      "type": "reference",
+      "profile": "data-pack",
+      "layer": "references",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "package",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {
+          "artifact_id": "DATA"
+        }
+      },
+      "targets": [
+        "docs/90.references/data/[0-9][0-9][0-9][0-9]-*/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver",
+        "supersedes": "stable-artifact-id",
+        "superseded_by": "stable-artifact-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "published",
+        "superseded",
+        "retired"
+      ],
+      "current_allowed_statuses": ["published"],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "published"
+        ],
+        "published": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/references/data-pack.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{DATA_PACK_TITLE}}",
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "reference:data-pack",
+        "bidirectional": true
+      },
+      "retention_mode": "git-history-only"
+    },
+    {
+      "id": "reference:audit",
+      "type": "reference",
+      "profile": "audit",
+      "layer": "references",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "component",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "AUD-{directory_number}-m{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/90.references/audits/[0-9][0-9][0-9][0-9]-*/m[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "published",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "published"
+        ],
+        "published": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Scope and Criteria",
+        "Observed Evidence",
+        "Findings and Gaps",
+        "Remediation",
+        "Verification State",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/references/audit.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{AUDIT_TITLE}}",
+          "{{CRITERION}}",
+          "{{EVIDENCE}}",
+          "{{FINDING_OR_GAP}}",
+          "{{OWNER}}",
+          "{{REMEDIATION}}",
+          "{{SEVERITY}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}",
+          "{{VERIFICATION_STATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "git-history-only"
+    },
+    {
+      "id": "reference:research",
+      "type": "reference",
+      "profile": "research",
+      "layer": "references",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "component",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "RES-{directory_number}-m{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/90.references/research/[0-9][0-9][0-9][0-9]-*/m[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "published",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "published"
+        ],
+        "published": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Research Questions",
+        "Method",
+        "Sources",
+        "Claim-Source Matrix",
+        "Findings",
+        "Limitations",
+        "Recommendations",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/references/research.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CLAIM}}",
+          "{{FINDING}}",
+          "{{LIMITATION}}",
+          "{{METHOD}}",
+          "{{OWNER}}",
+          "{{QUESTION}}",
+          "{{RECOMMENDATION}}",
+          "{{RESEARCH_TITLE}}",
+          "{{SOURCE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "git-history-only"
+    },
+    {
+      "id": "reference:data",
+      "type": "reference",
+      "profile": "data",
+      "layer": "references",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "component",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "DATA-{directory_number}-m{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/90.references/data/[0-9][0-9][0-9][0-9]-*/m[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "published",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "published"
+        ],
+        "published": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Dataset Scope",
+        "Provenance",
+        "Generation and Refresh",
+        "Schema",
+        "Repository Facts",
+        "Staleness Boundaries",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/references/data.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{DATA_REFERENCE_TITLE}}",
+          "{{FACT}}",
+          "{{FIELD}}",
+          "{{GENERATION_COMMAND}}",
+          "{{OWNER}}",
+          "{{PROVENANCE}}",
+          "{{REFRESH_TRIGGER}}",
+          "{{STALENESS_BOUNDARY}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "git-history-only"
+    },
+    {
+      "id": "reference:readme-package",
+      "type": "reference",
+      "profile": "readme-package",
+      "layer": "references",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/90.references/audits/README.md",
+        "docs/90.references/data/README.md",
+        "docs/90.references/research/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-package.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{LAYER}}",
+          "{{OWNER}}",
+          "{{PACKAGE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "git-history-only"
+    },
+    {
+      "id": "archive:readme-catalog",
+      "type": "archive",
+      "profile": "readme-catalog",
+      "layer": "archive",
+      "lifecycle_class": "archive",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/98.archive/README.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Overview",
+        "Audience",
+        "Scope",
+        "Working Agreement",
+        "Documents",
+        "Related Documents"
+      ],
+      "optional_sections": [
+        "Retention Envelopes",
+        "Retention Assessments"
+      ],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/common/readme-package.template.md",
+      "readme": {
+        "documents_table": true,
+        "index": true,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{LAYER}}",
+          "{{OWNER}}",
+          "{{PACKAGE_NAME}}",
+          "{{TITLE}}",
+          "{{TYPE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "archive:tombstone",
+      "type": "archive",
+      "profile": "tombstone",
+      "layer": "archive",
+      "lifecycle_class": "archive",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "tomb-{retired_prefix}-{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/98.archive/tombstones/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "sealed"
+      ],
+      "transitions": {
+        "sealed": []
+      },
+      "required_sections": [
+        "Disposition"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/archive/tombstone.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CURRENT_ROUTE_OR_NONE}}",
+          "{{OWNER}}",
+          "{{REASON}}",
+          "{{RETIRED_ROUTE}}",
+          "{{TITLE}}",
+          "{{TOMBSTONE_TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "sealed-record"
+    },
+    {
+      "id": "archive:migration",
+      "type": "archive",
+      "profile": "migration",
+      "layer": "archive",
+      "lifecycle_class": "archive",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "MIG-{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/98.archive/migrations/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "sealed"
+      ],
+      "transitions": {
+        "sealed": []
+      },
+      "required_sections": [
+        "Disposition"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/archive/migration.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CURRENT_OWNER_ROUTE}}",
+          "{{MIGRATED_SCOPE}}",
+          "{{MIGRATION_TITLE}}",
+          "{{OWNER}}",
+          "{{REASON}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "sealed-record"
+    },
+    {
+      "id": "sdlc:data-model",
+      "type": "sdlc",
+      "profile": "data-model",
+      "layer": "specs",
+      "lifecycle_class": "execution",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/contracts/data-model.md",
+        "docs/98.archive/completed/[0-9][0-9][0-9][0-9]-*/contracts/data-model.md",
+        "docs/98.archive/retired/[0-9][0-9][0-9][0-9]-*/contracts/data-model.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "approved",
+        "active",
+        "completed",
+        "cancelled"
+      ],
+      "transitions": {
+        "draft": [
+          "approved",
+          "cancelled"
+        ],
+        "approved": [
+          "active",
+          "cancelled"
+        ],
+        "active": [
+          "completed",
+          "cancelled"
+        ],
+        "completed": [],
+        "cancelled": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Scope",
+        "Entities",
+        "Relationships",
+        "Constraints",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/contracts/data-model.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{DATA_MODEL_TITLE}}",
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "move-frozen-body"
+    },
+    {
+      "id": "governance:claude-skill",
+      "type": "governance",
+      "profile": "claude-skill",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "native",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".claude/skills/*/SKILL.md"
+      ],
+      "required_keys": [],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "title",
+        "version",
+        "owner",
+        "layer",
+        "status",
+        "updated",
+        "type"
+      ],
+      "scalar_formats": {},
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/runtime/claude-skill.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "__SKILL_NAME__",
+          "__SKILL_DESCRIPTION_JSON__"
+        ],
+        "reject_authoring_comments": true
+      },
+      "frontmatter": {
+        "mode": "absent"
+      },
+      "exception_class": "native-format",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:codex-skill",
+      "type": "governance",
+      "profile": "codex-skill",
+      "lifecycle_class": "evidence",
+      "stable_identity": {
+        "kind": "native",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/skills/*/agents/openai.yaml"
+      ],
+      "required_keys": [],
+      "optional_keys": [],
+      "forbidden_keys": [
+        "title",
+        "version",
+        "owner",
+        "layer",
+        "status",
+        "updated",
+        "type"
+      ],
+      "scalar_formats": {},
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/runtime/codex-skill.template.yaml",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [],
+        "reject_authoring_comments": true
+      },
+      "frontmatter": {
+        "mode": "absent"
+      },
+      "exception_class": "native-format",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:knowledge",
+      "type": "governance",
+      "profile": "knowledge",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/knowledge/glossary.md",
+        ".agents/knowledge/project-map.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Scope",
+        "Entries",
+        "Maintenance",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/governance/knowledge.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{KNOWLEDGE_TITLE}}",
+          "{{OWNER}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    },
+    {
+      "id": "governance:prompt",
+      "type": "governance",
+      "profile": "prompt",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "path",
+        "keys": [],
+        "path_number_source": "none",
+        "prefixes": {}
+      },
+      "targets": [
+        ".agents/prompts/agent-handoff.md",
+        ".agents/prompts/commit-message.md",
+        ".agents/prompts/scoped-task.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated"
+      ],
+      "optional_keys": [],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date"
+      },
+      "allowed_statuses": [
+        "draft",
+        "review",
+        "active",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "review"
+        ],
+        "review": [
+          "active"
+        ],
+        "active": [
+          "retired"
+        ],
+        "retired": []
+      },
+      "required_sections": [
+        "Purpose",
+        "Scope",
+        "Inputs",
+        "Output Contract",
+        "References",
+        "Failure Behavior",
+        "Related Documents"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/governance/prompt.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{OWNER}}",
+          "{{PROMPT_TITLE}}",
+          "{{TITLE}}",
+          "{{UPDATED_DATE}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place"
+    }
+  ],
+  "lifecycle_controls": {
+    "authority": {
+      "decision_profiles": [
+        "sdlc:architecture-decision"
+      ],
+      "decision_statuses": [
+        "proposed",
+        "accepted",
+        "rejected",
+        "superseded",
+        "retired"
+      ]
+    },
+    "authorization": {
+      "task_profile": "sdlc:task",
+      "heading": "Lifecycle Authorizations",
+      "columns": ["Artifact", "Path", "Approving instruction", "Authority", "Evidence"],
+      "key": "initial_authorization"
+    },
+    "previous_generation": {
+      "schema_version": "2.0.0",
+      "cutover": "first-archive-controls-commit",
+      "aliases": [
+        {"profile_id": "sdlc:requirement", "from": "review", "to": "in-review"},
+        {"profile_id": "sdlc:architecture-description", "from": "review", "to": "in-review"},
+        {"profile_id": "sdlc:spec", "from": "review", "to": "in-review"},
+        {"profile_id": "sdlc:spec", "from": "active", "to": "in-progress"},
+        {"profile_id": "sdlc:plan", "from": "approved", "to": "ready"},
+        {"profile_id": "sdlc:plan", "from": "active", "to": "in-progress"},
+        {"profile_id": "operation:guide", "from": "review", "to": "in-review"},
+        {"profile_id": "operation:policy", "from": "review", "to": "in-review"},
+        {"profile_id": "operation:runbook", "from": "review", "to": "in-review"},
+        {"profile_id": "operation:incident", "from": "detected", "to": "open"},
+        {"profile_id": "operation:postmortem", "from": "review", "to": "in-review"},
+        {"profile_id": "reference:audit-pack", "from": "review", "to": "in-review"},
+        {"profile_id": "reference:research-pack", "from": "review", "to": "in-review"},
+        {"profile_id": "reference:data-pack", "from": "review", "to": "in-review"},
+        {"profile_id": "reference:audit", "from": "review", "to": "in-review"},
+        {"profile_id": "reference:research", "from": "review", "to": "in-review"},
+        {"profile_id": "reference:data", "from": "review", "to": "in-review"}
+      ]
+    },
+    "profiles": [
+      {
+        "profile_id": "sdlc:requirement",
+        "wip_statuses": [
+          "draft",
+          "in-review"
+        ],
+        "identity": "scope",
+        "limit": 1
+      },
+      {
+        "profile_id": "sdlc:architecture-description",
+        "wip_statuses": [
+          "draft",
+          "in-review"
+        ],
+        "identity": "scope",
+        "limit": 1
+      },
+      {
+        "profile_id": "sdlc:spec",
+        "wip_statuses": [
+          "draft",
+          "in-review",
+          "approved",
+          "in-progress",
+          "blocked"
+        ],
+        "identity": "spec",
+        "limit": 1
+      },
+      {
+        "profile_id": "sdlc:plan",
+        "wip_statuses": [
+          "draft",
+          "ready",
+          "in-progress",
+          "blocked"
+        ],
+        "identity": "spec",
+        "limit": 1
+      },
+      {
+        "profile_id": "sdlc:task",
+        "wip_statuses": [
+          "in-progress",
+          "blocked"
+        ],
+        "identity": "owner",
+        "limit": 1
+      }
+    ]
+  },
+  "topology_controls": {
+    "active_roots": [
+      ".agents",
+      "docs/01.requirements",
+      "docs/02.architecture",
+      "docs/03.specs",
+      "docs/05.operations",
+      "docs/90.references",
+      "docs/98.archive",
+      "docs/99.templates"
+    ],
+    "forbid_date_paths": true,
+    "date_path_exceptions": [
+      "docs/05.operations/incidents",
+      "docs/98.archive/resolved/05.operations/incidents"
+    ]
+  },
+  "identity_controls": {
+    "declaration_key": "artifact_id",
+    "component_keys": [
+      "spec_id"
+    ],
+    "excluded_roots": [
+      ".agents",
+      "docs/99.templates"
+    ],
+    "uniqueness_scope": "component-owner",
+    "path_identity_match": true,
+    "issued_high_water": {
+      "AD": 1,
+      "ADR": 28,
+      "AUD": 8,
+      "GDE": 3,
+      "POL": 3,
+      "REQ": 1,
+      "RES": 5,
+      "RUN": 3,
+      "SPEC": 147,
+      "DATA": 1
+    }
+  },
+  "archive_controls": {
+    "assessment": {
+      "catalog_profile": "archive:readme-catalog",
+      "heading": "Retention Assessments",
+      "columns": [
+        "Retained path",
+        "Assessment",
+        "Availability",
+        "Current owner or replacement",
+        "Decision",
+        "Reason",
+        "Assessed",
+        "Hold"
+      ],
+      "absence_token": "none",
+      "unique_key": "normalized-retained-unit",
+      "assessed_values": ["usable", "superseded", "withdrawn", "invalidated"],
+      "availability_values": ["retained", "git-history-only"],
+      "no_row": {"assessment": "unreviewed", "availability": "retained"},
+      "date_format": "calendar-date",
+      "required_row_fields": ["decision", "reason"],
+      "successor_status": "superseded",
+      "removal_availability": "git-history-only"
+    },
+    "authorization": {
+      "task_profile": "sdlc:task",
+      "heading": "Archive Decisions",
+      "columns": ["Unit", "Action", "Before", "After", "Authorization reference", "Authority", "Reason"],
+      "actions": ["assess", "reinstate-assessment", "release-hold", "remove-body"],
+      "reference_format": "full-commit:path",
+      "approval_section": "Archive Authorization",
+      "approval_fields": ["Unit", "Action", "Before", "After", "Actor", "Scope", "Approving instruction", "Authority"]
+    },
+    "citation": {
+      "root_index": "docs/98.archive/README.md",
+      "route_profiles": ["archive:tombstone", "archive:migration"],
+      "incident_source_profiles": ["operation:incident", "operation:postmortem"],
+      "blocked_assessments": ["withdrawn", "invalidated"],
+      "blocked_availability": ["git-history-only"],
+      "ordinary_target_classes": ["completed", "resolved"],
+      "incident_target_classes": ["completed", "superseded", "retired", "resolved"],
+      "require_current_owner": true,
+      "require_incident_context": true
+    },
+    "source": {
+      "current": "object-id-envelope",
+      "legacy": "ancestry-pre-envelope",
+      "capture_heading": "Retention Envelopes",
+      "exception_paths": [
+        "docs/98.archive/superseded/02.architecture/decisions/0014-current-authority-and-archive-boundary.md",
+        "docs/98.archive/completed/0075-agent-workspace-engineering-research-refresh",
+        "docs/98.archive/completed/0076-unified-document-contract-model"
+      ]
+    }
+  }
+}

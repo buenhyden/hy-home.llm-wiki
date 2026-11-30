@@ -1,0 +1,1067 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-template.local/99.templates/contracts/document-profile.schema.json",
+  "title": "Stage 99 document Registry and profile contract",
+  "description": "Closed structural schema for the Stage 99 Registry top level and each profile object. Cross-field graph, path, identity, topology, and filesystem invariants remain enforced by the fail-closed Registry loader.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_authority",
+    "human_contract",
+    "family_contracts",
+    "canonical_key_order",
+    "forbidden_keys",
+    "template_defaults",
+    "types",
+    "profiles",
+    "lifecycle_controls",
+    "topology_controls",
+    "identity_controls"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "2.0.0",
+        "3.0.0",
+        "4.0.0",
+        "6.0.0"
+      ]
+    },
+    "policy_authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "human_contract": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family_contracts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "canonical_key_order": {
+      "type": "array",
+      "items": {
+        "$ref": "document-frontmatter.schema.json#/$defs/frontmatter_key"
+      },
+      "uniqueItems": true
+    },
+    "forbidden_keys": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "template_defaults": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "document-frontmatter.schema.json#/$defs/frontmatter_key"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z-]*$"
+      },
+      "uniqueItems": true
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/profile"
+      }
+    },
+    "lifecycle_controls": {
+      "type": "object",
+      "properties": {
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "task_profile",
+            "heading",
+            "columns",
+            "key"
+          ],
+          "properties": {
+            "task_profile": {
+              "const": "sdlc:task"
+            },
+            "heading": {
+              "const": "Lifecycle Authorizations"
+            },
+            "columns": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "key": {
+              "const": "initial_authorization"
+            }
+          }
+        },
+        "previous_generation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "cutover",
+            "aliases"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "2.0.0"
+            },
+            "cutover": {
+              "const": "first-archive-controls-commit"
+            },
+            "aliases": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "profile_id",
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "profile_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "from": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "to": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decision_profiles",
+            "decision_statuses"
+          ],
+          "properties": {
+            "decision_profiles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "decision_statuses": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "profile_id",
+              "wip_statuses",
+              "identity",
+              "limit"
+            ],
+            "properties": {
+              "profile_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "wip_statuses": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "identity": {
+                "enum": [
+                  "scope",
+                  "spec",
+                  "owner"
+                ]
+              },
+              "limit": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "document_contract_cutover": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "cutover",
+            "transitions"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "3.0.0"
+            },
+            "cutover": {
+              "const": "first-common-document-contract-commit"
+            },
+            "transitions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "profile_id",
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "profile_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "from": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "to": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "spec_plan_authority_adoption": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from_schema_version",
+            "cutover"
+          ],
+          "properties": {
+            "from_schema_version": {
+              "const": "4.0.0"
+            },
+            "cutover": {
+              "const": "first-spec-plan-authority-only-commit"
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "authority",
+        "profiles"
+      ]
+    },
+    "topology_controls": {
+      "type": "object"
+    },
+    "identity_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declaration_key",
+        "component_keys",
+        "excluded_roots",
+        "uniqueness_scope",
+        "path_identity_match",
+        "issued_high_water"
+      ],
+      "properties": {
+        "declaration_key": {
+          "const": "artifact_id"
+        },
+        "component_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "excluded_roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "uniqueness_scope": {
+          "const": "component-owner"
+        },
+        "path_identity_match": {
+          "const": true
+        },
+        "issued_high_water": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[A-Z]+$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "archive_controls": {
+      "$ref": "#/$defs/archive_controls"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "pattern": "^[3-9][0-9]*\\."
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "archive_controls"
+        ],
+        "properties": {
+          "lifecycle_controls": {
+            "required": [
+              "authorization",
+              "previous_generation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "2.0.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lifecycle_controls": {
+            "required": [],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "authorization"
+                  ]
+                },
+                {
+                  "required": [
+                    "previous_generation"
+                  ]
+                },
+                {
+                  "required": [
+                    "document_contract_cutover"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "3.0.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lifecycle_controls": {
+            "required": [
+              "authorization",
+              "previous_generation"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "document_contract_cutover"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "4.0.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lifecycle_controls": {
+            "required": [
+              "authorization",
+              "previous_generation",
+              "document_contract_cutover"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "archive_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment",
+        "authorization",
+        "citation",
+        "source"
+      ],
+      "properties": {
+        "assessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "catalog_profile",
+            "heading",
+            "columns",
+            "absence_token",
+            "unique_key",
+            "assessed_values",
+            "availability_values",
+            "no_row",
+            "date_format",
+            "required_row_fields",
+            "successor_status",
+            "removal_availability"
+          ],
+          "properties": {
+            "catalog_profile": {
+              "const": "archive:readme-catalog"
+            },
+            "heading": {
+              "const": "Retention Assessments"
+            },
+            "columns": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "absence_token": {
+              "const": "none"
+            },
+            "unique_key": {
+              "const": "normalized-retained-unit"
+            },
+            "assessed_values": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "availability_values": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "no_row": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "assessment",
+                "availability"
+              ],
+              "properties": {
+                "assessment": {
+                  "const": "unreviewed"
+                },
+                "availability": {
+                  "const": "retained"
+                }
+              }
+            },
+            "date_format": {
+              "const": "calendar-date"
+            },
+            "required_row_fields": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "successor_status": {
+              "const": "superseded"
+            },
+            "removal_availability": {
+              "const": "git-history-only"
+            }
+          }
+        },
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "task_profile",
+            "heading",
+            "columns",
+            "actions",
+            "reference_format",
+            "approval_section",
+            "approval_fields"
+          ],
+          "properties": {
+            "task_profile": {
+              "const": "sdlc:task"
+            },
+            "heading": {
+              "const": "Archive Decisions"
+            },
+            "columns": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "actions": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "reference_format": {
+              "const": "full-commit:path"
+            },
+            "approval_section": {
+              "const": "Archive Authorization"
+            },
+            "approval_fields": {
+              "$ref": "#/$defs/nonempty_string_array"
+            }
+          }
+        },
+        "citation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "root_index",
+            "route_profiles",
+            "incident_source_profiles",
+            "blocked_assessments",
+            "blocked_availability",
+            "ordinary_target_classes",
+            "incident_target_classes",
+            "require_current_owner",
+            "require_incident_context"
+          ],
+          "properties": {
+            "root_index": {
+              "const": "docs/98.archive/README.md"
+            },
+            "route_profiles": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "incident_source_profiles": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "blocked_assessments": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "blocked_availability": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "ordinary_target_classes": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "incident_target_classes": {
+              "$ref": "#/$defs/nonempty_string_array"
+            },
+            "require_current_owner": {
+              "const": true
+            },
+            "require_incident_context": {
+              "const": true
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "current",
+            "legacy",
+            "capture_heading",
+            "exception_paths"
+          ],
+          "properties": {
+            "current": {
+              "const": "object-id-envelope"
+            },
+            "legacy": {
+              "const": "ancestry-pre-envelope"
+            },
+            "capture_heading": {
+              "const": "Retention Envelopes"
+            },
+            "exception_paths": {
+              "$ref": "#/$defs/nonempty_string_array"
+            }
+          }
+        }
+      }
+    },
+    "nonempty_string_array": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "profile",
+        "lifecycle_class",
+        "retention_mode",
+        "stable_identity",
+        "targets",
+        "required_keys",
+        "optional_keys",
+        "forbidden_keys",
+        "scalar_formats",
+        "allowed_statuses",
+        "transitions",
+        "required_sections",
+        "optional_sections",
+        "forbidden_sections",
+        "template",
+        "readme",
+        "placeholders",
+        "exception_class"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+:[a-z0-9-]+$",
+          "description": "Stable profile identity as <type>:<profile>."
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "profile": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "authored_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*/[a-z][a-z-]*$"
+        },
+        "layer": {
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*$",
+          "description": "Exact `layer` value a governed document of this profile declares. Present only when the profile requires the key AND every target shares one value; a profile spanning stages that name different areas requires the key without pinning it."
+        },
+        "lifecycle_class": {
+          "type": "string",
+          "enum": [
+            "authority",
+            "execution",
+            "evidence",
+            "archive"
+          ],
+          "description": "Profile-owned lifecycle purpose used by the shared identity resolver."
+        },
+        "prose_language": {
+          "type": "string",
+          "enum": [
+            "ko-first",
+            "ko-preferred",
+            "owner-defined",
+            "native"
+          ],
+          "description": "Profile-declared authored prose route. Current profiles declare it explicitly; historical generations retain their prior language contract."
+        },
+        "retention_mode": {
+          "type": "string",
+          "enum": [
+            "git-history-only",
+            "move-frozen-body",
+            "retain-in-place",
+            "sealed-record"
+          ],
+          "description": "Disposition policy applied when the profile reaches a terminal or superseded state."
+        },
+        "stable_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "keys",
+            "path_number_source",
+            "prefixes"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "keys": {
+                    "contains": {
+                      "const": "artifact_id"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "prefixes": {
+                        "required": [
+                          "artifact_id"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "identity_forms": {
+                        "required": [
+                          "artifact_id"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "identity_forms"
+                    ]
+                  }
+                ]
+              },
+              "else": {
+                "properties": {
+                  "prefixes": {
+                    "not": {
+                      "required": [
+                        "artifact_id"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "keys": {
+                    "contains": {
+                      "const": "spec_id"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "prefixes": {
+                    "required": [
+                      "spec_id"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "prefixes": {
+                    "not": {
+                      "required": [
+                        "spec_id"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "path",
+                "package",
+                "artifact",
+                "component",
+                "native"
+              ]
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "$ref": "document-frontmatter.schema.json#/$defs/stable_identity_key"
+              },
+              "uniqueItems": true
+            },
+            "path_number_source": {
+              "type": "string",
+              "enum": [
+                "none",
+                "directory",
+                "filename"
+              ]
+            },
+            "prefixes": {
+              "type": "object",
+              "description": "Exact uppercase prefix for each numeric identity key. The component discriminator is not a numeric identity; path/native identities use an empty object.",
+              "propertyNames": {
+                "enum": [
+                  "artifact_id",
+                  "spec_id"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Z]+$"
+              }
+            },
+            "identity_forms": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "artifact_id",
+                  "spec_id"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "supersession": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "identity_key",
+            "superseded_status",
+            "superseded_by_key",
+            "supersedes_key",
+            "target_profile",
+            "bidirectional"
+          ],
+          "properties": {
+            "identity_key": {
+              "$ref": "document-frontmatter.schema.json#/$defs/stable_identity_key"
+            },
+            "superseded_status": {
+              "type": "string"
+            },
+            "superseded_by_key": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "supersedes_key": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "target_profile": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+:[a-z0-9-]+$"
+            },
+            "bidirectional": {
+              "const": true
+            }
+          }
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "required_keys": {
+          "description": "Common profile requirements; sdlc:task status is optional here and conditionally required or forbidden by the shared effective Task parser.",
+          "type": "array",
+          "items": {
+            "$ref": "document-frontmatter.schema.json#/$defs/frontmatter_key"
+          },
+          "uniqueItems": true
+        },
+        "required_keys_by_status": {
+          "type": "object",
+          "description": "Additional Frontmatter keys required only while a document has the named registered status.",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "document-frontmatter.schema.json#/$defs/frontmatter_key"
+            },
+            "uniqueItems": true
+          }
+        },
+        "optional_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "document-frontmatter.schema.json#/$defs/frontmatter_key"
+          },
+          "uniqueItems": true
+        },
+        "forbidden_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "document-frontmatter.schema.json#/$defs/frontmatter_key"
+          },
+          "uniqueItems": true
+        },
+        "scalar_formats": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "allowed_statuses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "transitions": {
+          "type": "object",
+          "description": "Status graph. Every key must be an allowed status and every destination too; the loader asserts that closure.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required_sections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "section_rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ordered",
+            "substantive"
+          ],
+          "properties": {
+            "ordered": {
+              "type": "boolean"
+            },
+            "substantive": {
+              "type": "boolean"
+            }
+          },
+          "description": "Optional current-profile controls for required H2 order and visible substantive content. Omitted historical profiles retain their source-edition semantics."
+        },
+        "authorized_initial_statuses": {
+          "$ref": "#/$defs/nonempty_string_array"
+        },
+        "current_allowed_statuses": {
+          "$ref": "#/$defs/nonempty_string_array"
+        },
+        "optional_sections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "forbidden_sections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "template": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "readme": {
+          "type": "object",
+          "description": "README index behavior. When documents_table is true, the README's Documents table lists exactly one row for each tracked direct child of its directory and no row below that level; a child directory is one row.",
+          "properties": {
+            "documents_table": {
+              "type": "boolean"
+            },
+            "index": {
+              "type": "boolean"
+            },
+            "related_section": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "placeholders": {
+          "type": "object"
+        },
+        "exception_class": {
+          "type": "string"
+        },
+        "frontmatter": {
+          "description": "Serialization selection: absent for native-format profiles, agent-skill only for the governed Skill profile.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "absent",
+                "agent-skill"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

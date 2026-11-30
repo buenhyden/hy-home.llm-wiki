@@ -1,0 +1,15 @@
+# Output form for the surface audit that agent-instruction-surface produces.
+# Owned by that Skill and used by nothing else.
+#
+# Every key is required. A key omitted is an unasked question, and a report that
+# silently drops one reads exactly like a report whose answer was "none".
+# Where a field is a judgement rather than a command result, say so in the value
+# rather than presenting it as an observation.
+surface_audit:
+  canonical_roles: sorted filename set
+  claude_adapters: sorted filename set
+  codex_adapters: sorted filename set
+  set_differences: list or none
+  duplicated_policy_bodies: list or none
+  unapproved_executable_integrations: list or none
+  unsupported_provider_claims: list or none

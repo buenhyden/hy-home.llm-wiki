@@ -1,0 +1,54 @@
+name: CI Failure Diagnostics
+
+on:
+  workflow_run:
+    workflows:
+      - "Template CI / 템플릿 정합성 검증"
+      - "Security CI"
+    types: [completed]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.id || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  on-failure:
+    runs-on: [self-hosted, Linux, X64, project-template-pr-ephemeral]
+    timeout-minutes: 15
+    permissions: {}
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    steps:
+      - name: Collect failed run metadata
+        env:
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p _workspace/diagnostics/ci
+          metadata_file="_workspace/diagnostics/ci/failed-run-metadata.txt"
+          {
+            printf 'run_id=%s\n' "${RUN_ID}"
+            printf 'event=%s\n' "${EVENT}"
+            printf 'head_sha=%s\n' "${HEAD_SHA}"
+            printf 'head_branch=%s\n' "${HEAD_BRANCH}"
+            printf 'conclusion=%s\n' "${CONCLUSION}"
+            printf 'url=%s\n' "${RUN_URL}"
+          } > "${metadata_file}"
+
+      - name: Report Diagnostics Disposition
+        run: |
+          echo "Collected CI failure diagnostics for workflow run ${{ github.event.workflow_run.id }}."
+          echo "Policy: diagnostics only; this job dispatches no agent and changes no protected branch."
+          echo "Review the retained ci-failure-diagnostics artifact to continue triage."
+
+      - name: Retain Collected Diagnostics
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ci-failure-diagnostics
+          path: _workspace/diagnostics/ci/
+          if-no-files-found: error
+          retention-days: 7

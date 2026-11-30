@@ -1,0 +1,46 @@
+{
+  "$schema": "../docs/99.templates/contracts/codex-role-projections.schema.json",
+  "schema_version": "1.0.0",
+  "provider": "codex",
+  "model_selection": "intake",
+  "templates": {
+    "role": "docs/99.templates/templates/runtime/codex-agent.template.toml",
+    "skill": "docs/99.templates/templates/runtime/codex-skill.template.yaml"
+  },
+  "classes": {
+    "reasoning": {},
+    "operations": {},
+    "implementation": {},
+    "bounded": {}
+  },
+  "role_overrides": {
+    "agent-evaluator": {},
+    "backend-engineer": {},
+    "code-reviewer": {
+      "sandbox_mode": "read-only"
+    },
+    "docs-governance": {},
+    "frontend-engineer": {},
+    "git-commit": {
+      "sandbox_mode": "read-only"
+    },
+    "governance-architect": {},
+    "infra-devops": {},
+    "ops-manager": {},
+    "platform-engineer": {},
+    "product-manager": {},
+    "qa-inspector": {},
+    "researcher": {
+      "sandbox_mode": "read-only"
+    },
+    "risk-manager": {},
+    "security-engineer": {},
+    "sre-ops": {},
+    "system-architect": {},
+    "technical-writer": {}
+  },
+  "skill_policy": {
+    "allow_implicit_invocation": false
+  },
+  "model_policy": {}
+}

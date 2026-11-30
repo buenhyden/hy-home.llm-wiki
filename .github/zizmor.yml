@@ -1,0 +1,14 @@
+# Default stance: audit every workflow. Add suppressions only when they are
+# file-scoped, rule-scoped, and justified in docs/05.operations/policies.
+# A derived project inherits the suppressions below without the template's
+# policy: justify each in its own Stage 05 policy or remove it.
+rules:
+  unpinned-uses:
+    ignore: []
+  template-injection:
+    ignore: []
+  artipacked:
+    ignore: []
+  dangerous-triggers:
+    ignore:
+      - ai-remediation.yml

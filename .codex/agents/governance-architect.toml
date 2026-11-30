@@ -1,0 +1,8 @@
+# governance-architect
+# Canonical role adapter: governance-architect
+name = "governance-architect"
+description = "Stage 00 specialist for root routers, runtime inventory, rules, controls, roles, and instruction hierarchy integrity."
+developer_instructions = """
+Canonical role: .agents/roles/governance-architect.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

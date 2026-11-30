@@ -1,0 +1,291 @@
+minimum_pre_commit_version: '3.7.0'
+fail_fast: false
+default_stages: [pre-commit]
+# A bare `pre-commit install` installs only the `pre-commit` hook type. This
+# file stages hooks at three, so without this list the message check and the
+# pre-push checks are declared here and never installed by the documented
+# activation step. Every stage used below belongs in this list.
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+# This list is ANDed with every hook's own filter and cannot be overridden per
+# hook, so an entry here silently turns a check into "no files to check". It
+# names build and cache trees only. `.git/` does not belong here: pre-commit
+# takes its files from `git ls-files`, which never lists it, and the one time a
+# `.git/` path is passed is the commit-msg stage, where excluding it disarmed
+# message validation on every commit.
+exclude: >-
+  (?x)^(
+    \.history($|/)|
+    \.mypy_cache($|/)|
+    \.pytest_cache($|/)|
+    \.ruff_cache($|/)|
+    \.sisyphus($|/)|
+    \.venv($|/)|
+    coverage($|/)|
+    dist($|/)|
+    graphify-out($|/)|
+    node_modules($|/)|
+    storybook-static($|/)
+  )
+
+repos:
+  # --- 1. 파일 시스템 및 기본 형식 검사 ---
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=5000]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-json
+        # A fixture named `*.invalid.json` is invalid on purpose; its owning
+        # test reads it. Every other fixture must still parse.
+        exclude: '^tests/template_contract/fixtures/.*\.invalid\.json$'
+      - id: debug-statements
+      - id: end-of-file-fixer
+        stages: [manual]
+        exclude: '^docs/98\.archive/(completed|superseded|retired|resolved)/'
+      - id: mixed-line-ending
+        stages: [manual]
+        exclude: '^docs/98\.archive/(completed|superseded|retired|resolved)/'
+      - id: trailing-whitespace
+        stages: [manual]
+        exclude: '^docs/98\.archive/(completed|superseded|retired|resolved)/'
+
+  # --- 2. Linting (YAML, Markdown, Shell) ---
+  - repo: https://github.com/adrienverge/yamllint.git
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        files: '\.(yaml|yml)$'
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    # The quality workflows install this linter on PATH for the validation
+    # profile, which invokes the binary directly. Both pins lint the same
+    # tracked Markdown, so they name one version;
+    # `test_ci_quality_declarations.py` fails when they diverge.
+    rev: v0.23.0
+    hooks:
+      - id: markdownlint-cli2
+        require_serial: true
+        files: '\.(md|mdx)$'
+        # Thin router/provider overlay markdown is excluded in .markdownlint-cli2.yaml.
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        args: ['--severity=warning', '--rcfile=.shellcheckrc']
+        files: '\.(sh|bash)$'
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.8.3
+    hooks:
+      - id: prettier
+        stages: [manual]
+        exclude: '^docs/98\.archive/(completed|superseded|retired|resolved)/'
+        types_or: [json, javascript, ts]
+
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.37.2
+    hooks:
+      - id: check-dependabot
+        files: '^\.github/dependabot\.yml$'
+      - id: check-readthedocs
+        # The repository carries `.readthedocs.yaml`; both spellings are matched
+        # so the hook validates the file that exists rather than a name it does not.
+        files: '^\.readthedocs\.ya?ml$'
+
+  # --- 2b. 코드 스타일 (Ruff) ---
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.6
+    hooks:
+      # The formatter owns the shape of this workspace's Python tooling; its
+      # settings are in `.ruff.toml`. `ruff-check` stays dormant below: adopting
+      # a lint rule set is a separate change with its own corpus to answer for.
+      - id: ruff-format
+        stages: [manual]
+        exclude: '^docs/98\.archive/(completed|superseded|retired|resolved)/'
+      # - id: ruff-check
+      #   args: [--fix]
+
+  # --- 4. 보안 감사 (Security) ---
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        args: ['-c', 'bandit.yaml']
+        additional_dependencies: ['bandit[toml]']
+        files: '\.py$'
+        stages: [pre-push]
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args:
+          - '--baseline'
+          - '.secrets.baseline'
+        exclude: '^(uv\.lock|\.secrets\.baseline|\.gitleaks\.toml|\.env\.example)$'
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+        args: ['--config=.gitleaks.toml']
+
+  # --- 5. 인프라 및 도커 검사 (Infrastructure) ---
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.24.1
+    hooks:
+      - id: zizmor
+        files: '^\.github/workflows/.*\.(yaml|yml)$'
+
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.14.0
+    hooks:
+      - id: hadolint-docker
+        files: '(^|/)(Dockerfile|Dockerfile\.[^/]+)$'
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint # GitHub Actions 워크플로우 검사
+        files: '^\.github/workflows/.*\.(yaml|yml)$'
+
+  # --- 6. 문서 및 정합성 검사 (Content) ---
+  - repo: local
+    hooks:
+      - id: validate-docs-schema
+        name: Validate Documentation Schema and Governance
+        entry: python3 scripts/validation/cli.py --profile changed --base HEAD --stage commit
+        language: system
+        pass_filenames: false
+        # This hook passes no filenames, so without `always_run` the global
+        # exclusion above can empty its file list and pre-commit skips it. A
+        # commit staging only `.claude/**` or `.codex/**` then reached no local
+        # check at all, reproduced on 2026-09-06 in an isolated clone. The
+        # commit-stage selection reads the final index tree and its staged
+        # config; every commit needs a fresh candidate-bound selection.
+        always_run: true
+
+      - id: verify-application
+        name: Verify Application (Lint, Typecheck & Test)
+        entry: >-
+          bash -eu -o pipefail -c '
+            source scripts/lib/stack-discovery.sh
+            mapfile -t package_manifests < <(
+              stack_discovery_find_package_manifests "$(pwd)"
+            );
+            for manifest in "${package_manifests[@]}"; do
+              d="${manifest%/package.json}"
+              d="${d#./}"
+
+              install_cmd=""
+              run_prefix=""
+              package_manager="$(stack_discovery_package_manager_for_dir "$d" || true)"
+              if [ "$package_manager" = "npm" ]; then
+                if ! command -v npm >/dev/null 2>&1; then
+                  echo "[$d] npm is required for package-lock verification."
+                  exit 1
+                fi
+                install_cmd="npm ci"
+                run_prefix="npm run"
+              elif [ "$package_manager" = "pnpm" ]; then
+                if ! command -v corepack >/dev/null 2>&1; then
+                  echo "[$d] corepack is required for pnpm verification."
+                  exit 1
+                fi
+                install_cmd="corepack pnpm install --frozen-lockfile"
+                run_prefix="corepack pnpm"
+              elif [ "$package_manager" = "yarn" ]; then
+                if ! command -v corepack >/dev/null 2>&1; then
+                  echo "[$d] corepack is required for yarn verification."
+                  exit 1
+                fi
+                install_cmd="corepack yarn install --immutable"
+                run_prefix="corepack yarn"
+              else
+                echo "[$d] package.json present but no supported lockfile; skipping install-based verification."
+                continue
+              fi
+
+              # Ask the shared reader rather than searching the manifest text.
+              # A whole-file match cannot tell a script from a dependency or a
+              # package name, so a dependency called "lint" made this run
+              # "npm run lint" against a package that declares no such script.
+              declares() {
+                presence="$(
+                  stack_discovery_package_script_presence "$d/package.json" "$1"
+                )" || {
+                  echo "[$d] package manifest could not be read."
+                  exit 1
+                }
+                [ "$presence" = true ]
+              }
+
+              has_lint=0
+              has_typecheck=0
+              has_test=0
+              declares lint && has_lint=1 || true
+              declares typecheck && has_typecheck=1 || true
+              declares test && has_test=1 || true
+
+              if [ "$has_lint" -eq 0 ] && [ "$has_typecheck" -eq 0 ] && [ "$has_test" -eq 0 ]; then
+                echo "[$d] no lint/typecheck/test scripts declared; skipping."
+                continue
+              fi
+
+              echo "[$d] Running verification..."
+              (
+                cd "$d"
+                if [ "${CI:-false}" = "true" ]; then
+                  eval "$install_cmd"
+                elif [ ! -d node_modules ]; then
+                  echo "[$d] node_modules is required for local application verification."
+                  exit 1
+                fi
+
+                if [ "$has_lint" -eq 1 ]; then
+                  eval "$run_prefix lint"
+                fi
+
+                if [ "$has_typecheck" -eq 1 ]; then
+                  eval "$run_prefix typecheck"
+                fi
+
+                # One site measures a run. The `test-coverage` job installs
+                # and runs `test:coverage`, and `check-coverage.sh` enforces
+                # the report it writes. Running that script here produced the
+                # same measurement on the same commit a second time and threw
+                # the result away, because only the coverage job report is
+                # read. A package that declares `test:coverage` and no `test`
+                # is measured there, once, rather than tested twice here.
+                if [ "$has_test" -eq 1 ]; then
+                  eval "$run_prefix test"
+                fi
+              )
+            done'
+        language: system
+        pass_filenames: false
+        stages: [manual]
+
+  # --- 7. 커밋 및 메시지 (Release) ---
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.15.1
+    hooks:
+      - id: commitizen
+        # `.cz.toml` owns the complete first-line grammar. Keep the
+        # commit-only abort and narrowed automated-prefix exceptions here.
+        args: [--allow-abort, --commit-msg-file]
+        stages: [commit-msg]
+
+  - repo: local
+    hooks:
+      - id: commit-message-exceptions
+        name: Validate Generated Git Commit Message Exceptions
+        entry: python3 scripts/validation/commit_message_exceptions.py
+        language: system
+        stages: [commit-msg]
+        always_run: true

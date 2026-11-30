@@ -1,0 +1,170 @@
+name: Template CI / 템플릿 정합성 검증
+
+on:
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pre-commit:
+    name: Pre-commit Checks / 정적 분석 및 포맷팅
+    runs-on: [self-hosted, Linux, X64, project-template-pr-ephemeral]
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    outputs:
+      application_required: ${{ steps.impact_plan.outputs.application_required }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Materialize full checkout
+        run: |
+          set -euo pipefail
+          git sparse-checkout disable
+          if [ "$(git config --bool --get core.sparseCheckout 2>/dev/null || true)" = true ]; then
+            echo "Full checkout still has sparse mode enabled." >&2
+            exit 1
+          fi
+          test -f scripts/ws.sh || { echo "Missing workspace validation entrypoint." >&2; exit 1; }
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+
+      - name: Plan and run PR purpose checks
+        id: impact_plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'PR base SHA is required.' >&2; exit 1; }
+          candidate_sha="$(git rev-parse --verify 'HEAD^{commit}')"
+          python3 scripts/validation/plan_contract.py \
+            --execute \
+            --plan "$RUNNER_TEMP/impact-plan.json" \
+            --base "$BASE_SHA" --stage pr --candidate "$candidate_sha" \
+            --github-output "$GITHUB_OUTPUT" \
+            --installer .github/checks/install-validation-toolchain.sh
+
+      - name: Prepare active application toolchain
+        id: application_tools
+        if: ${{ steps.impact_plan.outputs.application_required == 'true' }}
+        run: bash .github/checks/install-stack-toolchain.sh application
+
+      - name: Run derived application verifier
+        id: application_validation
+        if: ${{ steps.impact_plan.outputs.application_required == 'true' }}
+        run: pre-commit run verify-application --hook-stage manual --all-files
+
+      - name: Summarize PR verification
+        if: ${{ always() }}
+        env:
+          CONTROLLER_RESULT: ${{ steps.impact_plan.outcome }}
+          APPLICATION_TOOLS_RESULT: ${{ steps.application_tools.outcome }}
+          APPLICATION_RESULT: ${{ steps.application_validation.outcome }}
+          APPLICATION_REQUIRED: ${{ steps.impact_plan.outputs.application_required }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'PR plan, selected tools, and checks: %s\n' "$CONTROLLER_RESULT"
+            case "$APPLICATION_REQUIRED" in
+              true) printf 'Application tools: %s\nApplication verifier: %s\n' "$APPLICATION_TOOLS_RESULT" "$APPLICATION_RESULT" ;;
+              false) printf 'Application verifier: N/A (no applicable active stack)\n' ;;
+              *) printf 'Application applicability: unavailable\n' ;;
+            esac
+          } >> "$GITHUB_STEP_SUMMARY"
+          [[ "$CONTROLLER_RESULT" == success ]] || exit 1
+          if [[ "$APPLICATION_REQUIRED" == true ]]; then
+            [[ "$APPLICATION_TOOLS_RESULT" == success && "$APPLICATION_RESULT" == success ]] || exit 1
+          else
+            [[ "$APPLICATION_REQUIRED" == false ]] || exit 1
+          fi
+
+  test-coverage:
+    name: Test Coverage / project threshold
+    runs-on: [self-hosted, Linux, X64, project-template-pr-ephemeral]
+    timeout-minutes: 20
+    needs: pre-commit
+    if: ${{ always() }}
+    permissions:
+      contents: read
+    steps:
+      - name: Record document-only coverage N/A
+        if: ${{ always() }}
+        env:
+          APPLICATION_REQUIRED: ${{ needs.pre-commit.outputs.application_required }}
+          PR_RESULT: ${{ needs.pre-commit.result }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_RESULT" == success ]] || { echo 'PR verification did not succeed; coverage is unavailable.' >&2; exit 1; }
+          case "$APPLICATION_REQUIRED" in
+            true) ;;
+            false) echo 'Coverage N/A: no applicable active application stack.' >> "$GITHUB_STEP_SUMMARY" ;;
+            *) echo 'Application impact output is missing or invalid.' >&2; exit 1 ;;
+          esac
+
+      - name: Checkout Repository
+        if: ${{ needs.pre-commit.outputs.application_required == 'true' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Materialize full checkout
+        if: ${{ needs.pre-commit.outputs.application_required == 'true' }}
+        run: |
+          set -euo pipefail
+          git sparse-checkout disable
+          if [ "$(git config --bool --get core.sparseCheckout 2>/dev/null || true)" = true ]; then
+            echo "Full checkout still has sparse mode enabled." >&2
+            exit 1
+          fi
+          test -f .github/checks/install-stack-toolchain.sh || {
+            echo "Missing stack toolchain installer." >&2
+            exit 1
+          }
+          test -f .github/checks/check-coverage.sh || {
+            echo "Missing coverage check." >&2
+            exit 1
+          }
+
+      - name: Prepare active coverage toolchain
+        if: ${{ needs.pre-commit.outputs.application_required == 'true' }}
+        run: bash .github/checks/install-stack-toolchain.sh coverage
+
+      - name: Produce conditional stack coverage when available
+        id: coverage_producer
+        if: ${{ needs.pre-commit.outputs.application_required == 'true' }}
+        run: bash .github/checks/prepare-coverage.sh "${COVERAGE_FILE:-coverage/coverage.xml}"
+
+      - name: Enforce project coverage threshold
+        id: coverage_threshold
+        if: ${{ needs.pre-commit.outputs.application_required == 'true' }}
+        env:
+          COVERAGE_THRESHOLD: ${{ vars.COVERAGE_THRESHOLD }}
+        run: bash .github/checks/check-coverage.sh "${COVERAGE_FILE:-coverage/coverage.xml}"
+
+      - name: Summarize coverage evidence
+        if: ${{ always() }}
+        env:
+          PR_RESULT: ${{ needs.pre-commit.result }}
+          APPLICATION_REQUIRED: ${{ needs.pre-commit.outputs.application_required }}
+          PRODUCER_RESULT: ${{ steps.coverage_producer.outcome }}
+          THRESHOLD_RESULT: ${{ steps.coverage_threshold.outcome }}
+        run: |
+          set -euo pipefail
+          printf 'PR validation prerequisite: %s\n' "$PR_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$PR_RESULT" == success ]] || exit 1
+          if [[ "$APPLICATION_REQUIRED" == true ]]; then
+            printf 'Coverage producer: %s\nCoverage threshold: %s\n' "$PRODUCER_RESULT" "$THRESHOLD_RESULT" >> "$GITHUB_STEP_SUMMARY"
+            [[ "$PRODUCER_RESULT" == success && "$THRESHOLD_RESULT" == success ]] || exit 1
+          else
+            printf 'Coverage evidence: N/A when no active application stack; PR result must succeed.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi

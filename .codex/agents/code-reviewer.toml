@@ -1,0 +1,9 @@
+# code-reviewer
+# Canonical role adapter: code-reviewer
+name = "code-reviewer"
+description = "Read-only pre-merge reviewer for correctness, security, performance, governance compliance, and active-runtime policy alignment."
+sandbox_mode = "read-only"
+developer_instructions = """
+Canonical role: .agents/roles/code-reviewer.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

@@ -1,0 +1,44 @@
+exclude_dirs:
+  - .git
+  - .venv
+  - .claude
+  - node_modules
+  - dist
+  - coverage
+  - docs
+  - .mypy_cache
+  - .history
+  - .vscode
+  # The contract suite executes fixed, in-repo source strings to assert Python
+  # evaluation order, so `exec` and `eval` are what those tests measure rather
+  # than a way into them. Nothing here ships or reads untrusted input. Secret
+  # scanning still covers this tree through gitleaks and detect-secrets, which
+  # exclude nothing.
+  - tests
+
+skips:
+  # assert_used: assertions are the test suite's own vocabulary.
+  - B101
+  # blacklist(subprocess import): this workspace's validators exist to run
+  # external tools, so importing subprocess is the design, not a finding.
+  - B404
+  # subprocess_without_shell_equals_true: this flags the safe call form. Every
+  # call site here passes a fixed argv sequence built from repository
+  # configuration, never from user input, and B602 (shell=True) stays enabled
+  # so the genuinely dangerous form is still reported.
+  - B603
+  # start_process_with_partial_path: this asks for absolute executable paths.
+  # This workspace resolves tools through PATH on purpose and owns a
+  # `path-portability` validation member that rejects absolute host paths, so
+  # honouring B607 would break the contract the repository already enforces.
+  - B607
+  # B105 reports string constants that look like embedded credentials. Every
+  # hit here is either a detection pattern -- the expressions this workspace
+  # uses to find forge tokens and credential-shaped assignments -- or a tool
+  # name such as `pre-commit`. None is a credential. Real ones are covered by
+  # gitleaks and detect-secrets, which exclude nothing.
+  #
+  # This comment names the rule by number rather than by its full title,
+  # because spelling that title made the secret scanners flag this file: the
+  # same false positive the skip exists for.
+  - B105

@@ -1,0 +1,201 @@
+name: Versioned Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Prepare a reviewed changelog PR or publish its merged release
+        required: true
+        type: choice
+        options: [prepare, publish]
+      version:
+        description: Exact SemVer version such as v1.2.3 or v1.2.3-rc.1
+        required: true
+        type: string
+      main_oid:
+        description: Full main commit SHA (before notes PR for prepare; merged notes commit for publish)
+        required: true
+        type: string
+      spec_path:
+        description: Governing Spec Package path for the prepared PR
+        required: true
+        type: string
+
+concurrency:
+  group: versioned-release-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  version-release:
+    name: Prepare or publish versioned release
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Verify trusted dispatch
+        env:
+          DISPATCH_REF: ${{ github.ref }}
+          DISPATCH_SHA: ${{ github.sha }}
+          MAIN_OID: ${{ inputs.main_oid }}
+          RELEASE_MODE: ${{ inputs.mode }}
+          SPEC_PATH: ${{ inputs.spec_path }}
+        run: |
+          set -euo pipefail
+          [[ "$DISPATCH_REF" == refs/heads/main ]] || { echo 'Dispatch must select main.' >&2; exit 1; }
+          [[ "$MAIN_OID" =~ ^[0-9a-f]{40}$ ]] || { echo 'A full lowercase main SHA is required.' >&2; exit 1; }
+          [[ "$DISPATCH_SHA" == "$MAIN_OID" ]] || { echo 'Dispatch SHA differs from fixed main input.' >&2; exit 1; }
+          [[ "$RELEASE_MODE" == prepare || "$RELEASE_MODE" == publish ]] || exit 1
+          [[ "$SPEC_PATH" =~ ^docs/03\.specs/[0-9]{4}-[A-Za-z0-9._-]+$ ]] || {
+            echo 'A canonical governing Spec Package path is required.' >&2
+            exit 1
+          }
+
+      - name: Checkout trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Materialize full checkout
+        run: |
+          set -euo pipefail
+          git sparse-checkout disable
+          [[ "$(git config --bool --get core.sparseCheckout 2>/dev/null || true)" != true ]]
+          test -f scripts/setup/versioned-release.py
+          test -f .github/PULL_REQUEST_TEMPLATE.md
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+
+      - name: Verify exact main checkout for publication
+        if: ${{ inputs.mode == 'publish' }}
+        env:
+          MAIN_OID: ${{ inputs.main_oid }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse --verify 'HEAD^{commit}')" == "$MAIN_OID" ]] || {
+            echo 'The publication checkout differs from the selected main commit.' >&2
+            exit 1
+          }
+
+      - name: Install publication lint and format tools
+        if: ${{ inputs.mode == 'publish' }}
+        run: bash .github/checks/install-validation-toolchain.sh --lint-format
+
+      - name: Check lint and format before publication
+        if: ${{ inputs.mode == 'publish' }}
+        run: |
+          set -euo pipefail
+          BASE_SHA="$(git rev-parse --verify 'HEAD^')"
+          bash scripts/ws.sh validate --profile lint-format --base "$BASE_SHA"
+
+      - name: Generate exact changelog on main
+        if: ${{ inputs.mode == 'prepare' }}
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          MAIN_OID: ${{ inputs.main_oid }}
+        run: python3 scripts/setup/versioned-release.py prepare --version "$RELEASE_VERSION" --main-oid "$MAIN_OID"
+
+      - name: Install normal commit hooks
+        if: ${{ inputs.mode == 'prepare' }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install pre-commit==4.6.2
+          pre-commit install
+          for hook in pre-commit commit-msg pre-push; do
+            test -x "$(git rev-parse --git-path "hooks/$hook")" || exit 1
+          done
+
+      - name: Commit reviewed changelog candidate
+        if: ${{ inputs.mode == 'prepare' }}
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          MAIN_OID: ${{ inputs.main_oid }}
+        run: |
+          set -euo pipefail
+          git checkout -b "release/notes-${RELEASE_VERSION}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- CHANGELOG.md
+          git diff --cached --quiet && { echo 'No changelog change to review.' >&2; exit 1; }
+          git commit -m "docs(release): Prepare changelog for ${RELEASE_VERSION}" \
+            -m "Generated from exact main ${MAIN_OID} and the prior version tag range."
+
+      - name: Validate committed changelog candidate
+        if: ${{ inputs.mode == 'prepare' }}
+        run: |
+          set -euo pipefail
+          python3 scripts/validation/runtime.py doc-governance
+          python3 scripts/validation/workspace.py template-distribution --strict
+
+      - name: Publish changelog review branch
+        if: ${{ inputs.mode == 'prepare' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          MAIN_OID: ${{ inputs.main_oid }}
+          SPEC_PATH: ${{ inputs.spec_path }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?GitHub token is required for PR publication}"
+          branch="release/notes-${RELEASE_VERSION}"
+          remote_main="$(git ls-remote origin refs/heads/main | cut -f1)"
+          [[ "$remote_main" == "$MAIN_OID" ]] || { echo 'Remote main moved before branch publication.' >&2; exit 1; }
+          remote_ref="refs/remotes/origin/${branch}"
+          if git ls-remote --exit-code --heads origin "refs/heads/${branch}" >/dev/null; then
+            git fetch origin "refs/heads/${branch}:${remote_ref}"
+            if [[ "$(git rev-parse 'HEAD^{tree}')" != "$(git rev-parse "${remote_ref}^{tree}")" ]]; then
+              git merge-base --is-ancestor "$remote_ref" HEAD || {
+                echo 'Generated changelog branch diverged; manual reconciliation required.' >&2
+                exit 1
+              }
+              publish_required=true
+            else
+              read -r _ remote_parent _ < <(git rev-list --parents -n 1 "$remote_ref")
+              [[ "$remote_parent" == "$MAIN_OID" ]] || {
+                echo 'Existing release branch has the same tree from a different source commit.' >&2
+                exit 1
+              }
+              publish_required=false
+            fi
+          else
+            status=$?
+            [[ "$status" -eq 2 ]] || exit "$status"
+            publish_required=true
+          fi
+          if [[ "$publish_required" == true ]]; then
+            gh auth setup-git
+            git push origin "HEAD:refs/heads/${branch}"
+          fi
+          pr_body="${RUNNER_TEMP}/versioned-release-pr.md"
+          python3 scripts/setup/render-release-pr-body.py \
+            --template .github/PULL_REQUEST_TEMPLATE.md \
+            --output "$pr_body" \
+            --spec-path "$SPEC_PATH" \
+            --summary "Add the ${RELEASE_VERSION} changelog generated from exact main ${MAIN_OID} before tagging." \
+            --verification 'Normal pre-commit and commit-msg hooks — generated candidate' \
+            --verification 'Document governance and strict distribution — committed candidate' \
+            --risk 'The changelog determines the release notes published after this PR is reviewed and merged.' \
+            --rollback 'Close the PR before merge or use a reviewed corrective PR after merge.'
+          existing_pr="$(gh pr list --base main --head "$branch" --state open --json number --jq '.[0].number // empty')"
+          if [[ -n "$existing_pr" ]]; then
+            gh pr edit "$existing_pr" --title "docs(release): Prepare changelog for ${RELEASE_VERSION}" --body-file "$pr_body"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "docs(release): Prepare changelog for ${RELEASE_VERSION}" --body-file "$pr_body"
+          fi
+
+      - name: Publish verified release
+        if: ${{ inputs.mode == 'publish' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          MAIN_OID: ${{ inputs.main_oid }}
+        run: |
+          : "${GH_TOKEN:?GitHub token is required for release publication}"
+          python3 scripts/setup/versioned-release.py publish --version "$RELEASE_VERSION" --main-oid "$MAIN_OID"

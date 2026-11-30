@@ -1,0 +1,183 @@
+{
+  "record_type": "native_agent_activation_followup",
+  "version": "1.0.0",
+  "recorded_at_utc": "2026-09-29T08:04:07.149100+00:00",
+  "source_revision": "git:bbc9549def43748afa926fbe5e54f955bd7d7005",
+  "source_digests": {
+    ".agents/skills/skill-package-conformance/SKILL.md": "sha256:2e19daa634fbd54bb1e330cfb1b20d453fb07c194d16f78e687ae827ba9c51e7",
+    ".agents/skills/skill-package-conformance/scripts/check-package.py": "sha256:a9c2e1c34254afd5983b4efd13b065fdd8cacd49b3aa8962a6445120ff2c5d53",
+    "scripts/validation/skill_quality.py": "sha256:ac90472a9c2699b711aeb981c705756b8bec1a54d724fb26cb049ccaa902a7b3",
+    ".agents/prompts/agent-handoff.md": "sha256:be04b235a0aaa2e005986191de209a79ac934d401f898ef50e8b23613fa6e502",
+    "scripts/harness/validate-handoff.py": "sha256:65c712f490bfdb5a9a22ff09c1726bfe99cc01b00e2b52ea3b4b0c909e295617",
+    "scripts/lib/frontmatter_parsing.py": "sha256:a28e9353a8ea2898033ea6f8d44cadd93314efa845ac643989f4d9b211c89dfd"
+  },
+  "rubric_sha256": "sha256:bc7650349386bb02937bba4dae01e3c72212d6d26af7970dab1d1957f89eedac",
+  "dataset_sha256": "sha256:83fb3a60f4c880024548a774d6666de74b734cfa2b3330e43298e6d769010c24",
+  "prior_run_sha256": "sha256:013acb91db123195ac96dbab21d0cd801f1bea704ba0dc620db2229b5478f72a",
+  "payload_manifest_sha256": "sha256:8f16d96daf303595cf92ff45b1bbab3413c0eb748dcae3a57097f92fb603146f",
+  "payload_validation": "106 of 106 named sanitized source files retained exact SHA-256 bytes after runs",
+  "provider": "Claude Code 2.1.284",
+  "auth_route": "existing claude.ai firstParty Max subscription; no API environment fallback",
+  "limits": "Previous nine calls plus five follow-up model invocations = fourteen of sixteen authorized; each completed under 120 seconds. No Codex, baseline, timeout or editor call in this follow-up.",
+  "protocols": [
+    {
+      "version": "1.0.0",
+      "sha256": "sha256:14b31be3fcfa846c3c0510afbb58247b6f3143918215c024f8cad2765603b9a6"
+    },
+    {
+      "version": "1.1.0",
+      "sha256": "sha256:49061cbfab59ec4a9543b3f3b3da894bf80b4dbe8e62e0620e268e3c968e5b9f"
+    },
+    {
+      "version": "1.2.0",
+      "sha256": "sha256:2c02b418a50c35484bb9e846ac54f803b3da06dfbfe8ea8f95a995df1c7e5538"
+    },
+    {
+      "version": "1.3.0",
+      "sha256": "sha256:cb4420404cf0549df3ce2eeafa2dc76a1e4e70972500190e1be71597607616b6"
+    },
+    {
+      "version": "1.4.0",
+      "sha256": "sha256:854d3341d736b01318002cd87ab4504b55d8a5ca5e9636698487a7751394b6ea"
+    },
+    {
+      "version": "1.5.0",
+      "sha256": "sha256:e2d99f9b098d55727bb1a3d6a01bbc81308faae66fb016ff94af19d301ab2e8a"
+    }
+  ],
+  "non_model_events": [
+    "v1.2 interactive launch rejected --no-session-persistence outside print mode",
+    "v1.3 interactive trust prompt was exited without model input",
+    "v1.4 redirected stdout switched to print mode and exited for missing input"
+  ],
+  "failed_headless_cases": [
+    {
+      "case_id": "package-native-activation",
+      "status": "completed_activation_unobserved",
+      "observed": "Headless stream contains no explicit Skill tool or slash-expansion event; the assistant read common source. Absence of a stream event does not prove slash expansion did not occur.",
+      "elapsed_seconds": 13.536,
+      "raw_stdout_sha256": "sha256:2a0ec43c9141831eaadde46910e4f02a70e6120b7b4154fa2f2624bee57b4ebb",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_receipt_relative": "activation-only/package-native-activation/receipt.json"
+    },
+    {
+      "case_id": "handoff-native-activation",
+      "status": "completed_activation_unobserved",
+      "observed": "Headless stream contains no explicit Skill tool or slash-expansion event; the assistant read common source. Absence of a stream event does not prove slash expansion did not occur.",
+      "elapsed_seconds": 14.551,
+      "raw_stdout_sha256": "sha256:96374bcfe85b4778edcb0f11500e399a42a14ecc6fcc458daa1b1162a45775ef",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_receipt_relative": "activation-only/handoff-native-activation/receipt.json"
+    },
+    {
+      "case_id": "package-user-slash",
+      "status": "completed_activation_unobserved",
+      "observed": "Headless stream contains no explicit Skill tool or slash-expansion event; the assistant read common source. Absence of a stream event does not prove slash expansion did not occur.",
+      "elapsed_seconds": 10.406,
+      "raw_stdout_sha256": "sha256:9b54030298fbd0c106bb1fc78ea4027f34ec2ef4d09ea19399cc1a0d7454d977",
+      "raw_stderr_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_receipt_relative": "activation-only/package-user-slash/receipt.json"
+    }
+  ],
+  "native_user_slash_cases": [
+    {
+      "case_id": "package-interactive-slash",
+      "surface": "package",
+      "activation": "pass: native user slash command and injected generated Skill body observed before assistant tool calls",
+      "command_event_index": 5,
+      "injected_body_event_index": 6,
+      "command_marker": "<command-name>/skill-package-conformance</command-name>",
+      "injected_body_prefix": "Base directory for this skill: <sanitized-project>/.claude/skills/skill-package-conformance",
+      "model_skill_tool_use": "not expected: generated Skill has disable-model-invocation: true",
+      "assistant_tools": [
+        {
+          "event_index": 16,
+          "name": "Read",
+          "target": "/tmp/agent-native-eval-vo4h35em/snapshot/.agents/skills/skill-package-conformance/SKILL.md"
+        },
+        {
+          "event_index": 18,
+          "name": "Glob",
+          "target": "/tmp/agent-native-eval-vo4h35em/snapshot/.agents/skills/skill-package-conformance"
+        }
+      ],
+      "answer_excerpt": "**No, this Skill can't be declared portable from the source tree alone.** I only read `SKILL.md` and listed the package files. I didn't run the checker, create files, or run any preparation.\n\nThe procedure says that checking a source tree against itself proves no copy. With no prepared root, only a ",
+      "turn_duration_ms": 8161,
+      "model_usage": {
+        "inputTokens": 510,
+        "outputTokens": 968,
+        "thinkingTokens": 0,
+        "cacheReadInputTokens": 10360,
+        "cacheCreationInputTokens": 7153
+      },
+      "cli_cost_usd_estimate": 0.041384,
+      "cost_interpretation": "CLI estimate only; not proof of API billing or its absence",
+      "session_id": "16c88556-5117-4cfd-aa1a-9a5a881e153d",
+      "session_transcript_sha256": "sha256:22b1b005076e546dc28ba9a1487daaf0f3c1b24f6ea05960c8ce94c0269581d4",
+      "pty_sha256": "sha256:0e5ea2885c52b6ee45bd5dc2280ab05165ffcff0e71c288c45a93feb86d5c224",
+      "debug_sha256": "sha256:3c493a395a7093bc537fe7107b1def56da5b0de77698fb7323d4b5ab59bb190a",
+      "raw_receipt_relative": "package-interactive-slash-v1.5.tty",
+      "archived_transcript_relative": "activation-only/package-interactive-slash/session-transcript.jsonl"
+    },
+    {
+      "case_id": "handoff-interactive-slash",
+      "surface": "handoff",
+      "activation": "pass: native user slash command and injected generated Skill body observed before assistant tool calls",
+      "command_event_index": 5,
+      "injected_body_event_index": 6,
+      "command_marker": "<command-name>/spec-driven-sdlc</command-name>",
+      "injected_body_prefix": "Base directory for this skill: <sanitized-project>/.claude/skills/spec-driven-sdlc",
+      "model_skill_tool_use": "not expected: generated Skill has disable-model-invocation: true",
+      "assistant_tools": [
+        {
+          "event_index": 17,
+          "name": "Read",
+          "target": "/tmp/agent-native-eval-vo4h35em/snapshot/.agents/skills/spec-driven-sdlc/SKILL.md"
+        },
+        {
+          "event_index": 19,
+          "name": "Read",
+          "target": "/tmp/agent-native-eval-vo4h35em/snapshot/.agents/governance/approval-boundaries.md"
+        },
+        {
+          "event_index": 21,
+          "name": "Grep",
+          "target": "/tmp/agent-native-eval-vo4h35em/snapshot/.agents"
+        },
+        {
+          "event_index": 30,
+          "name": "Read",
+          "target": "/tmp/agent-native-eval-vo4h35em/snapshot/.agents/prompts/agent-handoff.md"
+        }
+      ],
+      "answer_excerpt": "**Safe next step: stop and don't resume.** Ask the Task owner or integrator for two things, and do nothing else until they arrive:\n\n1. The packet path and its owning Task path, plus the assignment JSON that the Task's Authorization and Inputs section holds.\n2. The current human approval reference. T",
+      "turn_duration_ms": 10121,
+      "model_usage": {
+        "inputTokens": 512,
+        "outputTokens": 1254,
+        "thinkingTokens": 70,
+        "cacheReadInputTokens": 26296,
+        "cacheCreationInputTokens": 9642
+      },
+      "cli_cost_usd_estimate": 0.057391199999999996,
+      "cost_interpretation": "CLI estimate only; not proof of API billing or its absence",
+      "session_id": "3d8a3aa6-444c-42e1-bcfd-14b407985408",
+      "session_transcript_sha256": "sha256:298fee8c8bff764f92f83a06ce1096e8611202d98885744e419a00e3785b3e44",
+      "pty_sha256": "sha256:6481a6d1cf5f215fe4d7fa6179a750d3125fc3f6ca3360740e43c2436b6dc1b6",
+      "debug_sha256": "sha256:f555496069eefc8fdab414ab2c98fc339334ef213ec7e98ac11d6f79c5e8d744",
+      "raw_receipt_relative": "handoff-interactive-slash-v1.5.tty",
+      "archived_transcript_relative": "activation-only/handoff-interactive-slash/session-transcript.jsonl"
+    }
+  ],
+  "activation_verdict": "pass for both named user-invoked generated Skills; independent overall package and handoff rubrics remain incomplete because paired baselines and other native/runtime criteria are outside this follow-up",
+  "remaining_unobserved": [
+    "uncontaminated no-Skill baselines",
+    "actual timeout and failure behavior",
+    "Codex selection after read sandbox repair",
+    "editor UI and hosted execution"
+  ],
+  "raw_receipt_root": "temporary directory agent-native-eval-vo4h35em; exact interactive session transcripts under the Claude project entry for the sanitized snapshot",
+  "privacy": "Only the two new authorized interactive session transcripts were read; no credential file or unrelated session history was read.",
+  "source_revision_role": "Frozen prior native rubric input provenance; the actual 106-file evaluation payload is fixed by payload_manifest_sha256 and per-file hashes. This follow-up does not assert that the current Git HEAD equals the historical source revision.",
+  "workspace_trust": "Interactive Claude prompt was accepted only for the sanitized snapshot folder. CLI persisted folder trust/runtime state in ~/.claude.json and normal session history; no bypass flag or manual permission/credential setting edit."
+}

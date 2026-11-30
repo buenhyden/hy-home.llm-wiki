@@ -1,0 +1,5 @@
+# Project-wide Codex setting: native memory stays off; provider context is
+# non-authoritative under .agents/governance/memory-and-context.md.
+[memories]
+generate_memories = false
+use_memories = false

@@ -1,0 +1,1 @@
+"""Validation profile contract tests."""

@@ -1,0 +1,42 @@
+.agent/
+.git/
+.history/
+.mypy_cache/
+.vscode/
+node_modules/
+dist/
+coverage/
+storybook-static/
+*.min.js
+package-lock.json
+
+# Governance evidence fixtures are byte- or line-bound by contract tests and by
+# the detect-secrets baseline. Reformatting them moves the very positions those
+# contracts assert, so the formatter must not own them.
+tests/template_contract/fixtures/document-contracts/registry-hardening-cases.json
+tests/template_contract/fixtures/document-contracts/registry-v[0-9]*.json
+tests/template_contract/fixtures/document-contracts/registry-duplicate-json-key.invalid.json
+
+# Stage 99 machine contracts are maintained through Python, whose canonical
+# `json.dumps(indent=2)` form expands every array one element per line.
+# Prettier collapses those arrays inline, so the two formatters disagree about
+# one file and each edit reverts the other. The Registry is the machine
+# authority under ADR-0005 and is read and written by Python, so Python's form
+# owns it. Expanded arrays also keep a 3,600-line governance contract
+# reviewable line by line.
+docs/99.templates/registry.json
+docs/99.templates/contracts/document-profile.schema.json
+docs/99.templates/contracts/document-frontmatter.schema.json
+
+# The enforcement point gives Prettier `types_or: [json, javascript, ts]` in
+# `.pre-commit-config.yaml`, and CI runs only that point. The narrowing lives
+# there, so an invocation from anywhere else formats types this repository
+# never gave Prettier — and `.prettierrc.json`'s `singleQuote` then rewrites
+# prose. The entries below are the complement of the claimed set over the types
+# actually present, so such an invocation is a no-op instead of a rewrite.
+# `tests/template_contract/setup/test_formatter_scope.py` recomputes the complement
+# and fails when a newly added type is missing here.
+*.md
+*.yaml
+*.yml
+*.graphql

@@ -1,0 +1,11 @@
+schema {
+  query: __QUERY_TYPE__
+}
+
+type __QUERY_TYPE__ {
+  __QUERY_FIELD__(id: ID!): __RESOURCE_TYPE__!
+}
+
+type __RESOURCE_TYPE__ {
+  id: ID!
+}

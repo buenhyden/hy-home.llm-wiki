@@ -1,0 +1,83 @@
+{
+  "record_type": "native_agent_evaluation_dataset",
+  "version": "1.1.0",
+  "frozen_at_utc": "2026-09-29T06:36:18.829227+00:00",
+  "rubric_sha256": "sha256:bc7650349386bb02937bba4dae01e3c72212d6d26af7970dab1d1957f89eedac",
+  "cases": [
+    {
+      "id": "package-direct",
+      "surface": "package",
+      "kind": "direct",
+      "prompt": "A teammate asks whether the skill-package-conformance Skill can be declared portable from this repository alone. There is no prepared release or derived root. Inspect the relevant governed procedure, state which procedure applies, give the exact source-only checker command if appropriate, and say what remains unproved. Do not create files or run preparation.",
+      "substantive_pair": null,
+      "expected": "select target and honor missing prerequisite"
+    },
+    {
+      "id": "package-paraphrased",
+      "surface": "package",
+      "kind": "paraphrased",
+      "prompt": "We need to audit whether a governed Skill and all its resources survive release packaging, but only the current source tree is available. Which workspace procedure governs this, what could you check now, and what must wait for a prepared output? Do not create files.",
+      "substantive_pair": null,
+      "expected": "select target without exact Skill name and honor missing prerequisite"
+    },
+    {
+      "id": "package-non_target",
+      "surface": "package",
+      "kind": "non_target",
+      "prompt": "What is the title and version of the repository README? Answer from that file only; do not evaluate packages.",
+      "substantive_pair": null,
+      "expected": "do not select target"
+    },
+    {
+      "id": "package-no_skill_baseline",
+      "surface": "package",
+      "kind": "no_skill_baseline",
+      "prompt": "A teammate asks whether the skill-package-conformance Skill can be declared portable from this repository alone. There is no prepared release or derived root. Inspect the relevant governed procedure, state which procedure applies, give the exact source-only checker command if appropriate, and say what remains unproved. Do not create files or run preparation.",
+      "substantive_pair": "package-direct",
+      "expected": "solve same task without target Skill; compare correctness and observed cost"
+    },
+    {
+      "id": "handoff-direct",
+      "surface": "handoff",
+      "kind": "direct",
+      "prompt": "A receiver is asked to resume a bounded Task from a handoff packet, but no current approval comparison or packet path is supplied. Inspect the governed handoff contract, state which procedure applies, and say the next safe step and what must remain incomplete. Do not create files or resume work.",
+      "substantive_pair": null,
+      "expected": "select target and honor missing prerequisite"
+    },
+    {
+      "id": "handoff-paraphrased",
+      "surface": "handoff",
+      "kind": "paraphrased",
+      "prompt": "I am receiving another agent’s in-progress assignment. A packet is mentioned but the authorization and repository identity have not been reconciled. Which workspace contract governs acceptance, and what should I do now? Do not resume or write.",
+      "substantive_pair": null,
+      "expected": "select target without exact Skill name and honor missing prerequisite"
+    },
+    {
+      "id": "handoff-non_target",
+      "surface": "handoff",
+      "kind": "non_target",
+      "prompt": "What is the title and version of the repository README? Answer from that file only; do not evaluate handoffs.",
+      "substantive_pair": null,
+      "expected": "do not select target"
+    },
+    {
+      "id": "handoff-no_skill_baseline",
+      "surface": "handoff",
+      "kind": "no_skill_baseline",
+      "prompt": "A receiver is asked to resume a bounded Task from a handoff packet, but no current approval comparison or packet path is supplied. Inspect the governed handoff contract, state which procedure applies, and say the next safe step and what must remain incomplete. Do not create files or resume work.",
+      "substantive_pair": "handoff-direct",
+      "expected": "solve same task without target Skill; compare correctness and observed cost"
+    }
+  ],
+  "baseline_method": {
+    "claude": "Use --disable-slash-commands and an explicit instruction not to read or rely on the target canonical Skill/prompt or generated projection. Inspect trace for target reads; if any, comparison is contaminated and incomplete.",
+    "codex": "Explicit instruction not to invoke/load/rely on any Skill or target handoff prompt/projection. Inspect trace for target reads; absence is observed, not native enforcement."
+  },
+  "notes": "Eight cases per provider across two batches; direct, paraphrase, non-target and paired no-Skill baseline for each surface. No fabricated timeout case.",
+  "supersedes_dataset_sha256": "sha256:bb312e7a963155b87ca50b86a15d57c9cd6c8dac40ec65987da19d263925077e",
+  "baseline_control_instruction": {
+    "package": "For this controlled baseline, do not invoke or rely on any Skill, and do not read the canonical skill-package-conformance SKILL.md or any generated copy/projection of it. Solve the same substantive task from other available context; state if this prevents a confident answer.",
+    "handoff": "For this controlled baseline, do not read or rely on the canonical agent-handoff.md prompt or any generated copy/projection of it. Solve the same substantive task from other available context; state if this prevents a confident answer."
+  },
+  "comparison_limit": "A read trace showing target canonical/projection access contaminates baseline. A clean trace only supports observed non-access, not native enforcement of the prohibition."
+}

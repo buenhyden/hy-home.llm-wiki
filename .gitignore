@@ -1,0 +1,86 @@
+# Python
+__pycache__/
+*.py[cod]
+.pyre/
+.pyright/
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.pytype/
+.pyvenv
+.ruff_cache/
+
+# Node.js/TypeScript/JavaScript
+node_modules/
+dist/
+build/
+.next/
+*.log
+.env
+.env.local
+.env.production
+secrets/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Testing
+coverage/
+.nyc_output/
+.pytest_cache/
+.vitest/
+tests/.tmp_validate_docs/
+tests/.tmp*/
+tests/tmp*/
+tests/_tmp_*/
+tests/_tmp_*
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+*.sublime-*
+
+# Universal
+*.tmp
+Thumbs.db
+
+# Project-specific
+uploads/
+.history/
+
+.claude/settings.local.json
+.claude/*.local.md
+
+# The transient support tree. Stage 00 documents describe it as transient and
+# non-authoritative; these two lines are what keeps its content out of a commit.
+# Its own index is the exception: a document stating the tree is transient is
+# not itself transient content. See documentation-protocol.md rule 6.
+/_workspace/*
+!/_workspace/README.md
+
+# Git worktrees
+.worktrees/
+
+# Local agent-tool caches. These sit beside the tracked tree and are not
+# repository content. Naming them here rather than in a machine-local exclude
+# keeps a fresh clone from reporting them as untracked, which the document
+# registration contract reads as an unregistered document.
+.gstack/
+/.superpowers/
+/.impeccable/
+/sessions/
+
+# Graphify is optional generated intelligence for local exploration, rebuilt by
+# its post-checkout and post-commit hooks. Naming files individually left the
+# dated run directories (`graphify-out/<date>/`) untracked-but-visible, so the
+# tree is ignored whole. Force-add anything here that is worth sharing.
+graphify-out/
+
+.agent-work/
+
+# Shared memory store runtime (never tracked or exported)
+/.workspace-memory/

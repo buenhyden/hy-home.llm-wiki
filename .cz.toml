@@ -1,0 +1,68 @@
+[tool.commitizen]
+name = "cz_customize"
+version_provider = "scm"
+allowed_prefixes = ["Merge", "Revert"]
+
+[tool.commitizen.customize]
+schema = "<type>(<scope>): <subject>"
+example = "feat(auth): Add login guard"
+info_path = ".gitmessage"
+
+message_template = """{{change_type}}{% if scope %}({{scope}}){% endif %}: {{subject}}{% if body %}\n\n{{body}}{% endif %}{% if footer %}\n\n{{footer}}{% endif %}"""
+
+schema_pattern = '''^(?i:feat|fix|refactor|style|docs|test|build|ci|perf|revert|chore|release|deps)(?:\([^\s()\r\n](?:[^()\r\n]*[^\s()\r\n])?\))?!?: [^\s\r\n](?:[^\r\n]*[^\s\r\n])?(?:\r?\n\r?\n(?=[\s\S]*\S)[\s\S]+)?$'''
+commit_parser = '''^(?P<change_type>(?i:feat|fix|refactor|style|docs|test|build|ci|perf|revert|chore|release|deps))(?:\((?P<scope>[^\s()\r\n](?:[^()\r\n]*[^\s()\r\n])?)\))?(?P<breaking>!)?: (?P<message>[^\s\r\n](?:[^\r\n]*[^\s\r\n])?)(?:\r?\n\r?\n(?P<body>(?=[\s\S]*\S)[\s\S]+))?$'''
+
+# These fields own syntax-only generated exceptions and breaking footer meaning.
+generated_merge_pattern = '''^Merge (?:(?:branch|remote-tracking branch|tag) '[^'\r\n]+'(?: into [^\r\n]+)?|commit '[0-9a-f]{40}'(?: into [^\r\n]+)?|pull request #[1-9][0-9]* from [A-Za-z0-9_.-]+/[^\s\r\n]+)(?:\r?\n\r?\n[\s\S]*)?$'''
+generated_revert_pattern = '''^Revert "[^\r\n]+"\r?\n\r?\nThis reverts commit [0-9a-f]{40}\.(?:\r?\n)?$'''
+breaking_footer_pattern = '''(?:\A|\r?\n\r?\n)(?:[A-Za-z][A-Za-z-]*(?::[ \t]+|[ \t]+#)[^\r\n]*\r?\n)*BREAKING(?: CHANGE|-CHANGE):[ \t]+\S[^\r\n]*'''
+
+changelog_pattern = '^(?i:feat|fix|refactor|style|docs|test|build|ci|perf|revert|chore|release|deps)(\(.+\))?(!)?:'
+change_type_map = { feat = "Feat", fix = "Fix", refactor = "Refactor", style = "Style", docs = "Docs", test = "Test", build = "Build", ci = "CI", perf = "Perf", revert = "Revert", chore = "Chore", release = "Release", deps = "Deps" }
+change_type_order = ["Feat", "Fix", "Perf", "Refactor", "Docs", "Test", "Build", "CI", "Style", "Deps", "Chore", "Release", "Revert"]
+# Commitizen authors/checks messages; versioned-release.py owns version and publication.
+bump_pattern = ""
+bump_map = {}
+
+[[tool.commitizen.customize.questions]]
+type = "list"
+name = "change_type"
+message = "Select the type of change you are committing"
+choices = [
+  { value = "feat", name = "feat: A new feature" },
+  { value = "fix", name = "fix: A bug fix" },
+  { value = "refactor", name = "refactor: Code restructuring without behavior change" },
+  { value = "style", name = "style: Non-functional formatting or style updates" },
+  { value = "docs", name = "docs: Documentation only changes" },
+  { value = "test", name = "test: Add, update, or remove tests" },
+  { value = "build", name = "build: Build system or dependency changes" },
+  { value = "ci", name = "ci: CI workflow or automation changes" },
+  { value = "perf", name = "perf: Performance improvements" },
+  { value = "revert", name = "revert: Revert a previous commit" },
+  { value = "chore", name = "chore: Miscellaneous maintenance work" },
+  { value = "release", name = "release: Version or release changes" },
+  { value = "deps", name = "deps: Dependency updates" },
+]
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "scope"
+message = "Scope (optional, e.g. auth, api, ui)"
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "subject"
+message = "Subject (nonempty Unicode summary; no mandatory case or character-count limit)"
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "body"
+message = "Body (optional; explain what and why; paragraphs or '-' bullets allowed)"
+multiline = true
+
+[[tool.commitizen.customize.questions]]
+type = "input"
+name = "footer"
+message = "Footer (optional; issue references or BREAKING CHANGE)"
+multiline = true

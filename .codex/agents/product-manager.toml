@@ -1,0 +1,8 @@
+# product-manager
+# Canonical role adapter: product-manager
+name = "product-manager"
+description = "Stage 01, 05 specialist for PRD creation, prioritization, and planning within approved scope."
+developer_instructions = """
+Canonical role: .agents/roles/product-manager.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

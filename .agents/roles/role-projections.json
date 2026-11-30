@@ -1,0 +1,114 @@
+{
+  "$schema": "../../docs/99.templates/contracts/provider-role-projections.schema.json",
+  "schema_version": "2.0.0",
+  "roles": [
+    {
+      "role_id": "agent-evaluator",
+      "canonical_role": ".agents/roles/agent-evaluator.md",
+      "description": "Evaluation specialist that judges whether workspace roles, Skills, prompts, and provider adapters produce their declared behavior, and returns improvement findings.",
+      "model_class": "implementation"
+    },
+    {
+      "role_id": "backend-engineer",
+      "canonical_role": ".agents/roles/backend-engineer.md",
+      "description": "Change implementation specialist for API contracts, domain logic, persistence, and backend behavior within approved scope.",
+      "model_class": "implementation"
+    },
+    {
+      "role_id": "code-reviewer",
+      "canonical_role": ".agents/roles/code-reviewer.md",
+      "description": "Read-only pre-merge reviewer for correctness, security, performance, governance compliance, and active-runtime policy alignment.",
+      "model_class": "reasoning"
+    },
+    {
+      "role_id": "docs-governance",
+      "canonical_role": ".agents/roles/docs-governance.md",
+      "description": "Documentation and template governance specialist. Enforces docs/ folder structure, normalizes templates, and keeps governance documents clean and policy-compliant.",
+      "model_class": "bounded"
+    },
+    {
+      "role_id": "frontend-engineer",
+      "canonical_role": ".agents/roles/frontend-engineer.md",
+      "description": "Change implementation specialist for user flows, client state, accessibility, and frontend behavior within approved scope.",
+      "model_class": "implementation"
+    },
+    {
+      "role_id": "git-commit",
+      "canonical_role": ".agents/roles/git-commit.md",
+      "description": "Generates policy-compliant commit and PR messages from grouped changes. Uses Conventional Commits format, 1-commit-1-change discipline, and workspace Git policy.",
+      "model_class": "bounded"
+    },
+    {
+      "role_id": "governance-architect",
+      "canonical_role": ".agents/roles/governance-architect.md",
+      "description": "Stage 00 specialist for root routers, runtime inventory, rules, controls, roles, and instruction hierarchy integrity.",
+      "model_class": "reasoning"
+    },
+    {
+      "role_id": "infra-devops",
+      "canonical_role": ".agents/roles/infra-devops.md",
+      "description": "Stage 05 infrastructure and delivery owner for CI/CD policy, deployment workflows, and operational readiness within approved scope.",
+      "model_class": "operations"
+    },
+    {
+      "role_id": "ops-manager",
+      "canonical_role": ".agents/roles/ops-manager.md",
+      "description": "Stage 05 operations procedure owner for SOPs, first-response protocols, and operations-manual style runbook drafts.",
+      "model_class": "operations"
+    },
+    {
+      "role_id": "platform-engineer",
+      "canonical_role": ".agents/roles/platform-engineer.md",
+      "description": "Validation, harness, and quality toolchain owner that makes a declared policy enforceable by an executable check.",
+      "model_class": "implementation"
+    },
+    {
+      "role_id": "product-manager",
+      "canonical_role": ".agents/roles/product-manager.md",
+      "description": "Stage 01, 05 specialist for PRD creation, prioritization, and planning within approved scope.",
+      "model_class": "reasoning"
+    },
+    {
+      "role_id": "qa-inspector",
+      "canonical_role": ".agents/roles/qa-inspector.md",
+      "description": "Change verification specialist for integration boundaries, regression control, and acceptance validation within approved scope.",
+      "model_class": "implementation"
+    },
+    {
+      "role_id": "researcher",
+      "canonical_role": ".agents/roles/researcher.md",
+      "description": "Read-only pre-implementation researcher for dependency evaluation, codebase pattern analysis, prior-art review, and technical context gathering.",
+      "model_class": "implementation"
+    },
+    {
+      "role_id": "risk-manager",
+      "canonical_role": ".agents/roles/risk-manager.md",
+      "description": "Cross-stage risk specialist for technical, operational, and governance risk assessment with mitigation and monitoring planning.",
+      "model_class": "reasoning"
+    },
+    {
+      "role_id": "security-engineer",
+      "canonical_role": ".agents/roles/security-engineer.md",
+      "description": "Cross-stage security specialist for threat modeling, security requirements, trust boundaries, and incident-security analysis within approved scope.",
+      "model_class": "implementation"
+    },
+    {
+      "role_id": "sre-ops",
+      "canonical_role": ".agents/roles/sre-ops.md",
+      "description": "Stage 05 reliability lead for SLOs, runbook validation, incident tracking, and blameless postmortems.",
+      "model_class": "operations"
+    },
+    {
+      "role_id": "system-architect",
+      "canonical_role": ".agents/roles/system-architect.md",
+      "description": "Architecture Description and ADR specialist for boundaries, quality attributes, domain modeling, and structural integrity within approved scope.",
+      "model_class": "reasoning"
+    },
+    {
+      "role_id": "technical-writer",
+      "canonical_role": ".agents/roles/technical-writer.md",
+      "description": "Stage 05 specialist for guides, usage documentation, and stable user- or operator-facing technical writing within approved scope.",
+      "model_class": "bounded"
+    }
+  ]
+}

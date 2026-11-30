@@ -1,0 +1,96 @@
+name: Bug Report / 버그 리포트
+description: Report a defect with reproducible details / 결함 상세 보고
+title: '[BUG] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue owns the request and priority; Spec owns the approved contract;
+        Task owns execution and evidence; Project is a coordination view.
+        Link those records once. Do not copy their bodies or reverse-write Task status.
+  - type: markdown
+    attributes:
+      value: |
+        버그를 보고해 주셔서 감사합니다. 수정 및 검증을 위해 충분한 정보를 제공해 주세요.
+        Thanks for reporting a bug. Please provide enough detail to reproduce and validate the fix.
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Requested Priority / 요청 우선순위
+      description: Maintainers triage the request; this is not Task execution or acceptance.
+      options:
+        - backlog
+        - normal
+        - high
+        - urgent
+    validations:
+      required: false
+  - type: input
+    id: change_id
+    attributes:
+      label: Related Spec ID / 관련 Spec 식별자
+      description:
+        Optional coordination ID; this report does not grant implementation approval. /
+        선택 사항인 조정용 식별자이며 이 보고서는 구현 승인이 아닙니다.
+      placeholder: SPEC-0001 (if known / 알고 있는 경우)
+    validations:
+      required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary / 개요
+      description: Clear description of the bug / 버그에 대한 명확한 설명
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 재현 경로
+      description: Numbered steps with exact inputs / 상세 재현 순서 (입력값 포함)
+      placeholder: |
+        1. ...로 이동
+        2. ...를 클릭
+        3. ...를 확인
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior / 기대 결과
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior / 실제 현상
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / 실행 환경
+      description: OS, runtime, browser, app version / 운영체제, 런타임, 브라우저 버전 등
+      placeholder: OS and version / runtime and version / browser if applicable
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity / 심각도
+      description: Initial impact estimate / 초기 영향도 추정치
+      options:
+        - low (낮음)
+        - medium (보통)
+        - high (높음)
+        - critical (치명적)
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics / Logs / 진단 정보 및 로그
+      description: Paste relevant logs, trace IDs, or screenshots (redact secrets/PII). /
+        관련 로그, Trace ID, 스크린샷 (민감 정보 제외).
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+# infra-devops
+# Canonical role adapter: infra-devops
+name = "infra-devops"
+description = "Stage 05 infrastructure and delivery owner for CI/CD policy, deployment workflows, and operational readiness within approved scope."
+developer_instructions = """
+Canonical role: .agents/roles/infra-devops.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

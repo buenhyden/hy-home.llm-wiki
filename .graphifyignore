@@ -1,0 +1,20 @@
+# Paths the local knowledge graph never indexes.
+#
+# An entry for local editor, agent, or developer-tool state stands whether or not
+# the directory exists in a given checkout, because it asserts that this kind of
+# state is never repository state. `.rtk/` is listed under that rule: RTK.md was
+# retired as a governance route, and this line keeps a local run of that tool out
+# of the graph rather than recording the retired route.
+
+_workspace/
+.agent/
+.claude/
+.codex/
+.github/
+.gstack/
+.rtk/
+.ruff_cache/
+.vscode/
+.worktrees/
+examples/
+node_modules/

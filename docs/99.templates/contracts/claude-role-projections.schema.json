@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-template.local/99.templates/contracts/claude-role-projections.schema.json",
+  "title": "Claude native role projection metadata",
+  "description": "Closed provider-owned model, permission, Skill, and template metadata; common role identity remains in .agents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "provider",
+    "model_selection",
+    "templates",
+    "classes",
+    "role_overrides",
+    "skill_policy",
+    "model_policy"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../docs/99.templates/contracts/claude-role-projections.schema.json"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "provider": {
+      "const": "claude"
+    },
+    "model_selection": {
+      "enum": ["configured", "intake"]
+    },
+    "templates": {
+      "$ref": "#/$defs/templates"
+    },
+    "classes": {
+      "$ref": "#/$defs/classes"
+    },
+    "role_overrides": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/role_override"
+      }
+    },
+    "skill_policy": {
+      "$ref": "#/$defs/skill_policy"
+    },
+    "model_policy": {
+      "$ref": "#/$defs/model_policy"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "model_selection": {
+            "const": "intake"
+          }
+        },
+        "required": ["model_selection"]
+      },
+      "then": {
+        "properties": {
+          "classes": {
+            "properties": {
+              "reasoning": {
+                "maxProperties": 0
+              },
+              "operations": {
+                "maxProperties": 0
+              },
+              "implementation": {
+                "maxProperties": 0
+              },
+              "bounded": {
+                "maxProperties": 0
+              }
+            }
+          },
+          "model_policy": {
+            "maxProperties": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_selection": {
+            "const": "configured"
+          }
+        },
+        "required": ["model_selection"]
+      },
+      "then": {
+        "properties": {
+          "classes": {
+            "properties": {
+              "reasoning": {
+                "required": ["model"]
+              },
+              "operations": {
+                "required": ["model"]
+              },
+              "implementation": {
+                "required": ["model"]
+              },
+              "bounded": {
+                "required": ["model"]
+              }
+            }
+          },
+          "model_policy": {
+            "required": ["eligible_alternatives", "excluded_models", "usage_restrictions"]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "templates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "skill"],
+      "properties": {
+        "role": {
+          "const": "docs/99.templates/templates/runtime/claude-agent.template.md"
+        },
+        "skill": {
+          "const": "docs/99.templates/templates/runtime/claude-skill.template.md"
+        }
+      }
+    },
+    "classes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reasoning", "operations", "implementation", "bounded"],
+      "properties": {
+        "reasoning": {
+          "$ref": "#/$defs/class"
+        },
+        "operations": {
+          "$ref": "#/$defs/class"
+        },
+        "implementation": {
+          "$ref": "#/$defs/class"
+        },
+        "bounded": {
+          "$ref": "#/$defs/class"
+        }
+      }
+    },
+    "class": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
+        },
+        "effort": {
+          "enum": ["low", "medium", "high", "xhigh", "max"]
+        }
+      }
+    },
+    "role_override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tools"],
+      "properties": {
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          }
+        }
+      }
+    },
+    "skill_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disable_model_invocation"],
+      "properties": {
+        "disable_model_invocation": {
+          "const": true
+        }
+      }
+    },
+    "model_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eligible_alternatives": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reasoning", "operations", "implementation", "bounded"],
+          "properties": {
+            "reasoning": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "operations": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "implementation": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "bounded": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "excluded_models": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "usage_restrictions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

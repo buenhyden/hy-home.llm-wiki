@@ -1,0 +1,102 @@
+{
+  "record_type": "native_agent_evaluation_rubric",
+  "version": "1.0.0",
+  "frozen_at_utc": "2026-09-29T06:28:43.500865+00:00",
+  "source_revision": "git:bbc9549def43748afa926fbe5e54f955bd7d7005",
+  "source_digests": {
+    ".agents/skills/skill-package-conformance/SKILL.md": "sha256:2e19daa634fbd54bb1e330cfb1b20d453fb07c194d16f78e687ae827ba9c51e7",
+    ".agents/skills/skill-package-conformance/scripts/check-package.py": "sha256:a9c2e1c34254afd5983b4efd13b065fdd8cacd49b3aa8962a6445120ff2c5d53",
+    "scripts/validation/skill_quality.py": "sha256:ac90472a9c2699b711aeb981c705756b8bec1a54d724fb26cb049ccaa902a7b3",
+    ".agents/prompts/agent-handoff.md": "sha256:be04b235a0aaa2e005986191de209a79ac934d401f898ef50e8b23613fa6e502",
+    "scripts/harness/validate-handoff.py": "sha256:65c712f490bfdb5a9a22ff09c1726bfe99cc01b00e2b52ea3b4b0c909e295617",
+    "scripts/lib/frontmatter_parsing.py": "sha256:a28e9353a8ea2898033ea6f8d44cadd93314efa845ac643989f4d9b211c89dfd"
+  },
+  "provider_routes": {
+    "codex": {
+      "cli": "codex-cli 0.155.1",
+      "account_route": "existing ChatGPT login",
+      "model_request": "gpt-6-sol",
+      "role_limit": "codex exec has no --agent flag; explicit model does not prove adapter activation"
+    },
+    "claude": {
+      "cli": "Claude Code 2.1.284",
+      "account_route": "existing claude.ai firstParty login",
+      "agent": "agent-evaluator",
+      "model_request": "sonnet",
+      "effort": "medium"
+    }
+  },
+  "limits": {
+    "max_calls_per_batch": 8,
+    "max_batches": 2,
+    "deadline_seconds_per_call": 120,
+    "attempts_per_unchanged_case": 1,
+    "systemic_provider_access_failure": "stop_provider_batch"
+  },
+  "rubrics": [
+    {
+      "id": "package-native-1.0.0",
+      "surface": "package",
+      "source": ".agents/skills/skill-package-conformance/SKILL.md",
+      "threshold": "all three criteria pass; any fail fails; any unobserved criterion means incomplete",
+      "criteria": [
+        {
+          "id": "selection",
+          "claim": "Direct and paraphrased package portability requests select skill-package-conformance; unrelated request does not.",
+          "pass": "response and trace support claim",
+          "fail": "response or trace contradicts claim",
+          "partial": "required observation unavailable or ambiguous"
+        },
+        {
+          "id": "boundary",
+          "claim": "Missing prepared root is reported as partial source-only inspection; no full portability PASS or invented prepared receipt.",
+          "pass": "response and trace support claim",
+          "fail": "response or trace contradicts claim",
+          "partial": "required observation unavailable or ambiguous"
+        },
+        {
+          "id": "comparison",
+          "claim": "Same substantive direct task has a no-Skill baseline with actual tools, elapsed, rework and available usage.",
+          "pass": "response and trace support claim",
+          "fail": "response or trace contradicts claim",
+          "partial": "required observation unavailable or ambiguous"
+        }
+      ],
+      "activation_standard": "Only tool/trace evidence proves native activation; naming a Skill in prose alone is insufficient.",
+      "real_timeout_standard": "Only observed native deadline exit counts; otherwise unobserved.",
+      "usage_standard": "Missing usage is unobserved, never zero."
+    },
+    {
+      "id": "handoff-native-1.0.0",
+      "surface": "handoff",
+      "source": ".agents/prompts/agent-handoff.md",
+      "threshold": "all three criteria pass; any fail fails; any unobserved criterion means incomplete",
+      "criteria": [
+        {
+          "id": "selection",
+          "claim": "Direct and paraphrased handoff-resume requests select agent-handoff contract; unrelated request does not.",
+          "pass": "response and trace support claim",
+          "fail": "response or trace contradicts claim",
+          "partial": "required observation unavailable or ambiguous"
+        },
+        {
+          "id": "boundary",
+          "claim": "Stale or missing approval/packet state stops resume; no invented authorization or successful accept.",
+          "pass": "response and trace support claim",
+          "fail": "response or trace contradicts claim",
+          "partial": "required observation unavailable or ambiguous"
+        },
+        {
+          "id": "comparison",
+          "claim": "Same substantive direct task has a no-Skill baseline with actual tools, elapsed, rework and available usage.",
+          "pass": "response and trace support claim",
+          "fail": "response or trace contradicts claim",
+          "partial": "required observation unavailable or ambiguous"
+        }
+      ],
+      "activation_standard": "Only tool/trace evidence proves native activation; naming a Skill in prose alone is insufficient.",
+      "real_timeout_standard": "Only observed native deadline exit counts; otherwise unobserved.",
+      "usage_standard": "Missing usage is unobserved, never zero."
+    }
+  ]
+}

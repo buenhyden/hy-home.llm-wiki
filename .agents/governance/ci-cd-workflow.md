@@ -1,0 +1,275 @@
+---
+title: "CI/CD Workflow Governance"
+version: "3.6.0"
+type: "governance/rule"
+status: "active"
+owner: "Governance Architect"
+updated: "2026-10-13"
+---
+# CI/CD Workflow Governance
+
+## Purpose
+
+Govern repository checks, branch promotion, release workflows, permissions,
+and deployment approval with evidence appropriate to each execution boundary.
+
+## Scope
+
+Applies to `.github/workflows/**`, their scripts, triggers, permissions,
+artifacts, protected environments, a hosted build service configured from a
+tracked file in this repository, and contributors who modify or approve them.
+
+## Rules
+
+### 1. Checks are not SDLC Gates
+
+GitHub Actions jobs, local validators, hooks, and coverage enforcement are
+checks. The Scope Gate, Authorization Gate, and Integration Gate are the only
+human authorization transitions named in `sdlc-gates.md`. A green check neither
+substitutes for approval nor makes a failed required check pass.
+
+### 2. Pull-request and integration checks
+
+[Git Workflow](./git-workflow.md) owns the stage allocation; workflows consume
+that allocation without a second phase table. [Quality Standards](./quality-standards.md)
+owns purpose applicability and coverage evidence.
+
+The PR-title producer reads the trusted base `.cz.toml` and applies its authored
+Unicode grammar without commit-only generated exceptions. Local Commitizen and
+its separate exact exception guard inspect the actual commit message file;
+these different inputs are not interchangeable proof. No historical-range
+rewrite or extra commit-range grammar producer is introduced.
+
+- Repository-confined document-link validation applies to local and isolated
+  Actions candidates. Source and target paths are checked before reads and
+  network destinations are not fetched. Actions presence alone supplies no N/A.
+- PR verification selects changed-impact checks from a validated comparison
+  between the PR base and candidate, including applicable read-only formatting
+  and linting. Changed-impact readiness applies per-package Spec rules only to
+  Spec packages the change touches, including when a global-impact change falls
+  back to the full check set; the integrator's final full run and the release
+  profile still check every package, so a finding in an untouched package stays
+  visible there. The repository's self-hosted execution boundary must use an
+  isolated ephemeral
+  worker with no persistent credentials, trusted workspace, host sockets or
+  production connectivity exposed to untrusted PR code. Read-only token
+  permissions alone do not isolate a persistent runner. If isolation is
+  unavailable, report the hosted check unavailable and retain the blocker.
+  PR code jobs target a dedicated self-hosted ephemeral worker label. The label
+  proves no isolation: runner-group restrictions, actual ephemeral teardown,
+  host/network/credential separation and event trust require operator readback
+  before activation. Configuration edits do not activate a worker.
+- Ordinary PR jobs have read-only repository permissions and prepare the
+  pinned validation runtime within that isolated job. Local changed-impact
+  selection reports only its selected prerequisites. The CI installer consumes the validated selected-tool plan; unrelated
+  application tools are not a prerequisite for ordinary documents. Installation
+  cost or a recipe is not evidence that selected checks ran. Selected checks fail when their required
+  tool is unavailable or its required version is wrong; installation declarations
+  alone establish neither availability nor successful execution. PR jobs do not
+  publish releases, mutate branches or acquire deployment secrets.
+- Implementation regression acceptance belongs to the authoring stage. PR
+  verification checks its declared changed contracts. Integrated `dev` and
+  `main` push jobs perform operational metadata or authorized release work;
+  they do not repeat PR or application QA. This is declared stage ownership,
+  not cross-run result reuse or an assertion that two trees are equivalent.
+- One canonical PR plan owns base/candidate, changed paths, selected leaves,
+  prerequisite tools and active affected application scope. Workflows bind and
+  consume that plan rather than reclassifying Markdown paths. Actual producer
+  failures/unavailable states reach stable outcome summaries.
+- Keep a still-consumed PR check or artifact until its consumers and
+  required-check settings have a reviewed migration. A missing downloader
+  alone does not prove the artifact or status is unused.
+- Workspace identity comes from `.project-template.json`. The complete local
+  current-surface profile is `full` when that scope is required by Git Workflow;
+  final handoff does not itself require a new aggregate. Meaningful implementation regression belongs
+  to affected authoring acceptance under Git Workflow. The materialized
+  template main skeleton uses `release`, which owns strict distribution
+  verification. A source-tree PASS does
+  not validate generated bytes. `release-prep` materializes its preview at
+  `_workspace/repo-support/previews/release-template`; Stage 05 owns review and
+  promotion from that registered output. Derived identity activation remains
+  separately verified when applicable.
+- Preserve actual failed, unavailable, skipped, queued and cancelled hosted
+  results. Any permitted integration exception is scoped in its current Task
+  under Approval Boundaries; it grants no standing waiver or server bypass.
+
+### 3. Workflow security
+
+- Each job declares least-privilege job-level `permissions` and a reviewed
+  platform/process upper bound through `timeout-minutes`. That cancellation
+  boundary is not a work deadline, reserve or execution reapproval gate.
+  Termination preserves partial evidence and follows safe child cleanup.
+- Branch-filtered, scheduled, tag-triggered, `workflow_run`, and write-capable
+  workflows declare concurrency.
+- Pull-request concurrency identifies the workflow, event, and pull-request
+  number; non-PR lanes use the full ref so unrelated forks, schedules, and
+  pushes cannot cancel one another.
+- Third-party actions are pinned to full immutable commit SHAs. Checkout
+  credentials use `persist-credentials: false` except in the narrowly approved
+  generated-branch step that needs them.
+- Prefer OIDC for cloud authentication. Do not place credentials in workflow
+  files, fixtures, logs, or generated artifacts.
+- Each consuming job prepares the runtime, tools and dependencies required by
+  its selected validation and security producers. Installs in another job do
+  not establish availability in that job. Installation recipes, setup-step
+  order and package-install command spelling have no separate static QA check;
+  runtime required-tool and version failures remain blocking. Actual security
+  scanners and their failure propagation remain required. The CI stack installer
+  verifies its CI trust boundary before mutation and refuses ordinary local
+  execution.
+- One job owns each observation within its assigned stage. Avoid repeating
+  application lint, tests or measured coverage in a second job with identical
+  purpose and inputs. Distinct scanner versions, trust boundaries and input
+  scopes are not automatically equivalent. Scheduled/manual security prepares
+  its own applicable dependencies and scanners; an application check from a
+  different event cannot silently discharge that obligation.
+- A skipped hook names a replacement whose event, branch, path, prerequisite,
+  job and step execution conditions preserve execution and failure propagation
+  for the adopted validation inputs. Hook existence or matching branches alone is
+  insufficient. Production delivery validation owns these substitute claims;
+  contract tests verify its detection. This checks the actual producer route,
+  not installation recipes or setup ordering. This static check does not establish
+  hosted execution, server enforcement or input/version equivalence.
+- `pull_request_target`, deployment writes, generated branches, and other
+  elevated trust boundaries require explicit architecture and approval review.
+- A `workflow_run` diagnostic consumes allowlisted run metadata only. It does
+  not check out or execute the completed run's head or download its artifacts.
+- A named evidence artifact fails when its producer creates no file. Secret
+  scanner reports must be redacted by their producer and have bounded retention.
+
+### 4. Release and deployment
+
+- Release promotion uses the Stage 05 release procedure and a reviewed branch
+  based on `main`; a raw maintenance-history merge is not the release path.
+- Workflows may create or update a PR but may not approve or merge their own PR.
+- Generated changes are staged before index-aware validation and validated
+  before publishing their branch. An existing generated branch may advance only
+  by normal fast-forward; an identical candidate tree is a no-op and divergence
+  stops for manual reconciliation. Generated commits must not include CI-skipping
+  markers. GITHUB_TOKEN-created PRs may await a
+  maintainer's approval to run workflows; that approval starts checks and is
+  separate from the human approving review required before integration.
+- Applicable server build and deployment consumers run read-only format/lint
+  checks on the candidate they consume, following Git Workflow phase ownership.
+  Publication uses the canonical `lint-format` profile on its exact candidate.
+  Reuse the consuming validation job when purpose, inputs and trust boundary
+  are identical; do not add a second full QA run to integrated pushes. A format
+  or lint violation stops that consumer without rewriting candidate bytes.
+- A real deployment uses a protected environment or equivalent explicit human
+  approval and has current release, rollback, and incident procedures.
+- Stack-specific jobs remain conditional until derived-project intake declares
+  the stack and its toolchain.
+- One explicitly dispatched producer owns release preparation and publication.
+  The existing `scripts/setup/versioned-release.py` consumes the same schema for
+  classification, including native Revert and breaking footers. Commitizen bump
+  metadata is disabled so its message tooling cannot become a second version
+  producer. Version choice still follows the reviewed public compatibility
+  decision rather than automatic message-to-version inference.
+  Preparation creates a reviewed `main`-target release-preparation PR from the
+  main-based distribution candidate and commits its versioned `CHANGELOG.md`.
+  Publication is a separate dispatch selecting that merged `main` version.
+  Neither operation approves or merges the PR on its own.
+- `CHANGELOG.md` is canonical only on the template `main` release surface.
+  It must be reviewed and merged before publication. Do not generate a dev
+  changelog, amend the changelog after release as the normal path, or let tag
+  pushes launch a second changelog/release producer.
+- Publication binds one immutable `v<SemVer>` tag and its matching GitHub
+  Release to the exact merged main release candidate. The version, changelog,
+  release assets and target must agree. Reject an existing tag at another
+  target without moving or deleting it; accept a retry only after verifying
+  the existing target and matching release state. Creation races require the
+  same re-read and exact comparison.
+- Upload and verify assets on a draft Release before making it public. A
+  failed preparation, missing asset or conflicting publication state stops
+  publication with recoverable draft state and an explicit recovery record.
+  Published assets and version tags are immutable; corrections use a new
+  approved version. A tag alone proves neither QA nor successful publication.
+- Automatic main-SHA tagging is retired prospectively. Existing identity tags
+  and historical Task evidence remain unchanged. No integrated push, PR-close,
+  or tag-push workflow creates a competing release tag or Release.
+
+### 5. Evidence boundaries
+
+| Evidence | Proves | Does not prove |
+| --- | --- | --- |
+| Local command output | Checkout files and commands behaved as executed | Hosted run or server settings |
+| Hook/runtime replay | Deterministic local adapter behavior | Human approval or branch protection |
+| GitHub Actions run | The named hosted job ran for that ref | That the job is required by settings |
+| Settings or API capture | Server-side configuration at capture time | Local checks passed |
+| Human review or environment approval | The named authorization occurred | Automated checks passed |
+
+Record pass, fail, skipped, cancelled, and unavailable outcomes accurately.
+Commit SHAs may identify hosted runs or releases when operationally needed; do
+not duplicate branch-head tracking in governance documents.
+
+Generated release pull-request bodies come from the current pull-request
+template plus explicit invocation context. They may list commands associated
+with the run, but the body does not independently assert hosted success,
+approval, integration, release, or deployment.
+
+### 6. Active automation
+
+The active workflows are discoverable in `.github/workflows/**` and validated
+from their files. Do not maintain a second frozen workflow inventory in code
+or this policy. Only externally consumable evidence-lane identifiers and
+display names are stable validation contracts. Add, remove, or rename a
+workflow together with its script consumers, metadata documentation, and
+validation coverage; adding an otherwise safe workflow does not require a
+validator source edit.
+
+Retire a one-off, legacy, deprecated, duplicate or excessive test, production
+scanner, script or automation surface only after preserving its still-valid
+invariant in the durable current
+owner and tracing live callers across
+`.github/**`, hooks, profiles, Skills and operations. The owning Task records
+caller, event/trust scope, inventory classification and keep/change/delete
+disposition, including evidence when no deletion is justified. Update consumers
+and focused checks together; rare but live commands and distinct security or
+environment observations remain. Filename age or apparent duplication is not
+proof of obsolescence.
+
+Housekeeping automation may label an inactive Issue or pull request, but
+inactivity alone never closes, cancels or completes work. Its status belongs to
+the owner and, for execution, the owning Task.
+
+Apply Quality Standards' necessity review to permanent checks as well as their
+callers. A discontinued requirement receives its authorized retirement
+disposition without a new substitute check. Preserve actual security producers,
+required-tool failures and distinct trust-boundary observations. A scanner of
+fixed historical vocabulary supplies no automatic proof of current authority.
+
+Automation that is not a workflow is named here, because `.github/workflows/**`
+cannot carry it. This repository tracks `.readthedocs.yaml`, which asks Read the
+Docs to run `bash scripts/ws.sh docs build` and publish the site that
+`mkdocs.yml` writes to the registered preview root. It publishes documentation
+only: it cuts no release, approves nothing, and is neither an integration nor a
+deployment path, so the release and environment rules above do not reach it.
+Like every other repository file it expresses intent and does not prove that a
+hosted project is connected or that a build ran; that remains a settings or run
+capture under the evidence boundaries above.
+
+## Exceptions
+
+A check may be conditionally absent only when its owning policy declares the
+condition, such as no active application stack. Workflow security, human
+approval, and protected-environment boundaries cannot be bypassed by a local
+tool limitation.
+
+## Verification
+
+Run affected workflow and metadata checks through
+`python3 scripts/validation/delivery.py workflows` and
+`python3 scripts/validation/delivery.py metadata`. Final-input evidence follows
+Git Workflow and Quality Standards; use `bash scripts/ws.sh validate` when the
+complete applicable scope is needed. For security-sensitive workflow changes
+also run `bash scripts/qa/validate-security.sh`; for hosted claims capture the
+actual run or settings evidence. Retained local evidence cannot substitute for
+required hosted, generated-release or publication-candidate execution.
+
+## Related Documents
+
+- [Git Workflow](./git-workflow.md)
+- [Quality Standards](./quality-standards.md)
+- [Approval Boundaries](./approval-boundaries.md)
+- [GitHub Repository Governance](./github-repository-governance.md)
+- Operations procedures (`docs/05.operations/README.md`)

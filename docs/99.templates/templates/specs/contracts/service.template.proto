@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package __PACKAGE_NAME__;
+
+service __SERVICE_NAME__ {
+  rpc __METHOD_NAME__(__REQUEST_MESSAGE__) returns (__RESPONSE_MESSAGE__);
+}
+
+message __REQUEST_MESSAGE__ {
+  string id = 1;
+}
+
+message __RESPONSE_MESSAGE__ {
+  string id = 1;
+}

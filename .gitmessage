@@ -1,0 +1,12 @@
+# 커밋 문법·허용 타입·breaking 의미은 .cz.toml의 Commitizen schema를 따릅니다.
+# 이 파일은 작성 안내이며 독립된 문법이나 승인 원본이 아닙니다.
+# 예시 제목: feat(auth): 로그인 지원 추가
+# 예시 제목: fix: handle a missing input.
+# Unicode 제목과 scope를 사용하며 case·72자·마침표는 승인 gate가 아닙니다.
+# Git이 생성한 merge/revert 예외의 정확한 형식은 .cz.toml과 설치된 hook이 검사합니다.
+<type>(<scope>): <subject>
+
+# 본문에는 변경 이유와 실제 검증을 적습니다. 위 예시와 placeholder는 제거합니다.
+# 결과를 관측하지 않은 테스트·승인·배포는 완료로 작성하지 않습니다.
+
+# 선택적 footer: 확인된 Issue 참조 또는 BREAKING CHANGE 설명

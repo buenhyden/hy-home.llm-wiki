@@ -1,0 +1,8 @@
+# docs-governance
+# Canonical role adapter: docs-governance
+name = "docs-governance"
+description = "Documentation and template governance specialist. Enforces docs/ folder structure, normalizes templates, and keeps governance documents clean and policy-compliant."
+developer_instructions = """
+Canonical role: .agents/roles/docs-governance.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

@@ -1,0 +1,8 @@
+# agent-evaluator
+# Canonical role adapter: agent-evaluator
+name = "agent-evaluator"
+description = "Evaluation specialist that judges whether workspace roles, Skills, prompts, and provider adapters produce their declared behavior, and returns improvement findings."
+developer_instructions = """
+Canonical role: .agents/roles/agent-evaluator.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

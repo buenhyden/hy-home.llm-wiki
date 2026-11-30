@@ -1,0 +1,9 @@
+# git-commit
+# Canonical role adapter: git-commit
+name = "git-commit"
+description = "Generates policy-compliant commit and PR messages from grouped changes. Uses Conventional Commits format, 1-commit-1-change discipline, and workspace Git policy."
+sandbox_mode = "read-only"
+developer_instructions = """
+Canonical role: .agents/roles/git-commit.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

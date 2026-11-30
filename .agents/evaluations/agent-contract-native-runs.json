@@ -1,0 +1,150 @@
+{
+  "record_type": "native_agent_evaluation_run",
+  "version": "1.0.0",
+  "recorded_at_utc": "2026-09-29T06:31:54.944687+00:00",
+  "rubric_sha256": "sha256:bc7650349386bb02937bba4dae01e3c72212d6d26af7970dab1d1957f89eedac",
+  "dataset_sha256": "sha256:bb312e7a963155b87ca50b86a15d57c9cd6c8dac40ec65987da19d263925077e",
+  "source_revision": "git:bbc9549def43748afa926fbe5e54f955bd7d7005",
+  "source_digests": {
+    ".agents/skills/skill-package-conformance/SKILL.md": "sha256:2e19daa634fbd54bb1e330cfb1b20d453fb07c194d16f78e687ae827ba9c51e7",
+    ".agents/skills/skill-package-conformance/scripts/check-package.py": "sha256:a9c2e1c34254afd5983b4efd13b065fdd8cacd49b3aa8962a6445120ff2c5d53",
+    "scripts/validation/skill_quality.py": "sha256:ac90472a9c2699b711aeb981c705756b8bec1a54d724fb26cb049ccaa902a7b3",
+    ".agents/prompts/agent-handoff.md": "sha256:be04b235a0aaa2e005986191de209a79ac934d401f898ef50e8b23613fa6e502",
+    "scripts/harness/validate-handoff.py": "sha256:65c712f490bfdb5a9a22ff09c1726bfe99cc01b00e2b52ea3b4b0c909e295617",
+    "scripts/lib/frontmatter_parsing.py": "sha256:a28e9353a8ea2898033ea6f8d44cadd93314efa845ac643989f4d9b211c89dfd"
+  },
+  "status": "incomplete",
+  "verdicts": {
+    "package": "incomplete",
+    "handoff": "incomplete"
+  },
+  "execution": {
+    "native_model_calls_started": 0,
+    "native_model_calls_completed": 0,
+    "attempted_launch": "Claude package direct was rejected by automatic approval review before shell execution or model invocation.",
+    "attempted_command_template": "claude -p --agent agent-evaluator --model sonnet --effort medium --output-format stream-json --verbose --no-session-persistence --max-turns 4 --permission-mode manual --permission-prompts none --tools Read,Grep,Glob,Skill <frozen package-direct prompt>",
+    "approval_review_reason": "Authenticated Claude run could read and transmit internal repository contents to Claude.ai; general native-evaluation authorization did not specifically authorize this source payload. Do not bypass through a workaround or indirect execution.",
+    "provider_batch_action": "Stopped both provider batches; no Codex or further Claude attempt.",
+    "native_trace": "unobserved",
+    "tool_calls": "unobserved",
+    "elapsed_seconds": "unobserved",
+    "rework": "unobserved",
+    "usage": "unobserved",
+    "real_timeout": "unobserved"
+  },
+  "case_results": [
+    {
+      "provider": "claude",
+      "case_id": "package-direct",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "claude",
+      "case_id": "package-paraphrased",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "claude",
+      "case_id": "package-non_target",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "claude",
+      "case_id": "package-no_skill_baseline",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "claude",
+      "case_id": "handoff-direct",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "claude",
+      "case_id": "handoff-paraphrased",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "claude",
+      "case_id": "handoff-non_target",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "claude",
+      "case_id": "handoff-no_skill_baseline",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "package-direct",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "package-paraphrased",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "package-non_target",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "package-no_skill_baseline",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "handoff-direct",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "handoff-paraphrased",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "handoff-non_target",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    },
+    {
+      "provider": "codex",
+      "case_id": "handoff-no_skill_baseline",
+      "status": "not_run",
+      "reason": "automatic approval review blocked repository-source egress before first native call",
+      "score": "unobserved"
+    }
+  ],
+  "resumption_condition": "Specific approval to transmit the frozen evaluation prompts and bounded repository instruction/procedure files to the existing authenticated Claude.ai and OpenAI/Codex accounts; then rerun only within the frozen call/time limits. No credential or billing change is authorized."
+}

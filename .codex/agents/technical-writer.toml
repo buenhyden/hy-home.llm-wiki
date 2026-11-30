@@ -1,0 +1,8 @@
+# technical-writer
+# Canonical role adapter: technical-writer
+name = "technical-writer"
+description = "Stage 05 specialist for guides, usage documentation, and stable user- or operator-facing technical writing within approved scope."
+developer_instructions = """
+Canonical role: .agents/roles/technical-writer.md
+Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.
+"""

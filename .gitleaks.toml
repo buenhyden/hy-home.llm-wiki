@@ -1,0 +1,14 @@
+title = "Project-Template gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exact non-secret placeholders and generated baselines"
+paths = [
+  '''^\.secrets\.baseline$''',
+]
+regexes = [
+  '''security@example\.com''',
+  '''your-github-username-or-team''',
+]

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-template.local/99.templates/contracts/provider-role-projections.schema.json",
+  "title": "Common role projection intent",
+  "description": "Closed provider-neutral role identity and capability class contract. Native choices belong to provider manifests.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "roles"],
+  "properties": {
+    "$schema": {
+      "const": "../../docs/99.templates/contracts/provider-role-projections.schema.json"
+    },
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/role"
+      }
+    }
+  },
+  "$defs": {
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role_id", "canonical_role", "description", "model_class"],
+      "properties": {
+        "role_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "canonical_role": {
+          "type": "string",
+          "pattern": "^\\.agents/roles/[a-z][a-z0-9-]*\\.md$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_class": {
+          "enum": ["reasoning", "operations", "implementation", "bounded"]
+        }
+      }
+    }
+  }
+}

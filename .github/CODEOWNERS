@@ -1,0 +1,51 @@
+# CODEOWNERS — Project-Template
+#
+# ⚠️  PLACEHOLDER STATE: Replace @your-org/* with real GitHub users or teams before
+#     enabling "Require review from Code Owners" in branch protection settings.
+#     Enforcement with placeholder owners silently skips reviews.
+#     See .agents/governance/github-repository-governance.md §2.
+#
+# Bootstrap step (derived projects): Run `bash scripts/ws.sh bootstrap` and replace
+# every @your-org/<team> entry below with real GitHub team slugs or @username handles.
+# Example: @your-org/maintainers → @acme-corp/platform-team or @alice @bob
+#
+# Owners must have explicit write access to this repository.
+
+# Default: all files require maintainer review
+* @your-org/maintainers
+
+# Governance layer — requires architect/governance owner review
+.agents/** @your-org/architects
+docs/99.templates/**        @your-org/architects
+AGENTS.md                   @your-org/architects
+CLAUDE.md                   @your-org/architects
+README.md                   @your-org/architects
+CONTRIBUTING.md             @your-org/architects
+DESIGN.md                   @your-org/architects
+mkdocs.yml                  @your-org/architects
+.claude/**                  @your-org/architects
+.codex/**                   @your-org/architects
+
+# Requirements, architecture, and Spec Packages
+docs/01.requirements/**                  @your-org/planners
+docs/02.architecture/descriptions/**     @your-org/architects
+docs/02.architecture/decisions/**        @your-org/architects
+docs/03.specs/**                         @your-org/planners
+
+# Reviewed reference and Archive evidence
+docs/90.references/** @your-org/architects
+docs/98.archive/**    @your-org/architects
+
+# Infrastructure & operations layer
+docs/05.operations/**  @your-org/devops
+.github/**            @your-org/maintainers
+.github/workflows/**  @your-org/devops
+.github/checks/**      @your-org/devops
+.github/scripts/**    @your-org/devops
+.github/zizmor.yml    @your-org/devops
+scripts/**            @your-org/devops
+scripts/validation/** @your-org/devops
+.pre-commit-config.yaml @your-org/devops
+
+# Security incidents override the broad Operations owner through CODEOWNERS last-match semantics
+docs/05.operations/incidents/** @your-org/security
